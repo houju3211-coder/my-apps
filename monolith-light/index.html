@@ -63,7 +63,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 .eyebrow{font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:var(--ink3);}
 /* caption (museum label) */
 #caption{position:fixed;left:calc(var(--sal) + 14px);top:calc(var(--sat) + 14px);width:min(320px,calc(100vw - 92px));padding:14px 16px 12px;border-radius:3px;}
-#caption .no{display:flex;justify-content:space-between;align-items:baseline;}
+#caption .no{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px;}
+#endSwitch{margin-left:auto;}
 #capNo{font-size:10px;letter-spacing:.32em;color:var(--ink2);}
 #capTitle{font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:.12em;margin:6px 0 6px;}
 #capText{font-size:11.5px;line-height:1.75;color:var(--ink2);letter-spacing:.04em;}
@@ -86,7 +87,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 .ib.off svg .w{display:none;}
 .rule{width:1px;height:14px;background:var(--line);margin-right:20px;}
 .vb{font-size:10px;letter-spacing:.2em;padding:7px 10px;border-radius:14px;min-width:54px;text-align:center;color:var(--ink2);}
-.vb.on{color:var(--ink);border-color:rgba(0,0,0,.35);}
+.vb{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.vb span{font-size:7.5px;letter-spacing:.3em;color:var(--ink3);}
+.ib.on{background:rgba(29,29,28,.86);} .ib.on svg{stroke:#f5f4f0;}
+.sym{font-size:10px;letter-spacing:.08em;color:var(--ink);margin-left:2px;}
 #modeBtn{font-size:9px;letter-spacing:.25em;padding:8px 10px;border-radius:14px;}
 /* bottom */
 #bottom{position:fixed;left:0;right:0;bottom:calc(var(--sab) + 14px);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;}
@@ -112,6 +116,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
   background:rgba(255,255,255,.35);}
 .btn.primary{background:var(--ink);color:#f5f4f0;border-color:var(--ink);}
 .btn:active{transform:scale(.985);}
+.btn:disabled{opacity:.35;}
 .row{display:flex;gap:10px;} .row .btn{flex:1;}
 .small{font-size:10.5px;line-height:1.8;color:var(--ink3);margin-top:18px;letter-spacing:.06em;}
 #loadErr{color:#a33;font-size:12px;margin-top:10px;}
@@ -121,6 +126,23 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 .st .t{font-family:var(--serif);font-size:12.5px;margin:4px 0 6px;letter-spacing:.06em;line-height:1.35;}
 .st .s{font-size:10px;letter-spacing:.12em;}
 .st.lock{opacity:.35;}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.seg button{font-size:8.5px;letter-spacing:.2em;padding:4px 8px;color:var(--ink3);}
+.seg button.on{background:var(--ink);color:#f5f4f0;}
+#capMode:empty{display:none;}
+#codeRow{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:10px;letter-spacing:.12em;color:var(--ink3);flex-wrap:wrap;}
+#codeRow b{font-family:ui-monospace,Menlo,monospace;font-weight:400;color:var(--ink);letter-spacing:.04em;font-size:10.5px;user-select:text;-webkit-user-select:text;}
+#codeRow button{font-size:9.5px;letter-spacing:.12em;padding:3px 7px;border:1px solid var(--line);border-radius:10px;color:var(--ink2);}
+#codeIn{width:100%;padding:12px;border:1px solid rgba(30,30,28,.35);border-radius:2px;background:rgba(255,255,255,.6);font:14px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;user-select:text;-webkit-user-select:text;touch-action:auto;}
+#genBusy{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+#genBusy div{padding:14px 22px;border-radius:3px;font-family:var(--serif);letter-spacing:.35em;font-size:14px;display:flex;align-items:center;gap:12px;}
+#genBusy i{width:14px;height:14px;border:1px solid var(--ink2);border-top-color:transparent;border-radius:50%;animation:spinb .9s linear infinite;}
+@keyframes spinb{to{transform:rotate(360deg);}}
+.chap.ex span{font-weight:600;}
+.chap{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:10px 0 0;padding-bottom:5px;border-bottom:1px solid var(--line);}
+.chap span{font-family:var(--serif);font-size:14px;letter-spacing:.3em;}
+.chap em{font-style:normal;font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:var(--ink3);}
+.chap i{font-style:normal;margin-left:auto;font-size:10px;letter-spacing:.15em;color:var(--ink2);}
 .st.cur{border-color:var(--ink);}
 .bigStars{font-size:30px;letter-spacing:.35em;margin:14px 0 6px -.35em;}
 .cleared{font-size:10px;letter-spacing:.5em;color:var(--ink3);}
@@ -138,23 +160,24 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 
 <div id="hud" class="hidden">
   <div id="caption" class="glass">
-    <div class="no"><span id="capNo">No. 01 / 14</span><span class="eyebrow" id="capMode">Campaign</span></div>
+    <div class="no"><span id="capNo">No. 01 / 14</span><span class="eyebrow" id="capMode">Campaign</span><span id="endSwitch" class="seg hidden"><button data-v="std">STANDARD</button><button data-v="mon">MONUMENT</button></span></div>
     <div id="capTitle">—</div>
     <div id="capText"></div>
     <div id="goals"></div>
+    <div id="codeRow" class="hidden"><span>盤面</span><b id="codeTxt">—</b><button id="bCopy">コピー</button><button id="bCodeIn">番号で呼び出す</button></div>
     <hr>
     <div id="capStats"><span>手数<b id="mv">0</b></span><span>最少<b id="par">0</b></span><span class="stars" id="capStars">★★★</span></div>
   </div>
   <div id="rail">
     <button class="ib glass" id="bMenu" title="ステージ一覧" aria-label="ステージ一覧"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button>
     <button class="ib glass" id="bUndo" title="1手戻す (Z)" aria-label="1手戻す"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+    <button class="ib glass" id="bHelp" title="ヒント・解答 (H)" aria-label="ヒント・解答"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.9" r=".4"/></svg></button>
     <button class="ib glass" id="bRetry" title="リトライ (R)" aria-label="リトライ"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M5 4v4h4"/></svg></button>
     <button class="ib glass" id="bMute" title="ミュート (M)" aria-label="ミュート"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+    <button class="ib glass" id="bSym" title="記号表示（色覚サポート）" aria-label="記号表示"><svg viewBox="0 0 24 24"><path d="M6 4.5l3 5H3z"/><circle cx="16.5" cy="7" r="2.6"/><rect x="9.4" y="14" width="5.2" height="5.2"/></svg></button>
     <button class="glass" id="modeBtn" title="モード切替">ENDLESS</button>
     <div class="rule"></div>
-    <button class="vb glass" data-view="iso">斜め</button>
-    <button class="vb glass" data-view="top">真上</button>
-    <button class="vb glass" data-view="front">正面</button>
+    <button class="vb glass" id="bView" title="視点切替 (1/2/3)"><span>視点</span>斜め</button>
   </div>
   <div id="bottom">
     <div id="prevNote"></div>
@@ -173,6 +196,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
   <button class="btn primary" id="tStart">はじめる</button>
   <button class="btn" id="tSelect">ステージ選択</button>
   <button class="btn" id="tEndless">エンドレス</button>
+  <button class="btn" id="tMonument">モニュメント（大型）</button>
   <p class="small">ブロックをタップして選び、下のボタンで回転。<br>何もない所をドラッグで視点を回転、ピンチ／ホイールで拡大縮小。<br>PC：Q / E・矢印キーで回転、Tabで選択切替、1-3で視点。</p>
   <p id="loadErr"></p>
 </div></div>
@@ -194,6 +218,23 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;tou
 </div></div>
 
 <div id="toast" class="glass"></div>
+<div id="helpSheet" class="screen hidden"><div class="card glass">
+  <div class="eyebrow">Guidance</div>
+  <div class="clTitle" style="margin:6px 0 16px">ヒントと解答</div>
+  <button class="btn" id="hHint">ヒント（一手ずつ）</button>
+  <button class="btn" id="hShow">解答を見る</button>
+  <button class="btn" id="hApply">解答を適用する</button>
+  <p class="small" id="helpNote"></p>
+  <button class="btn" id="hClose" style="margin-top:6px">閉じる</button>
+</div></div>
+<div id="genBusy" class="hidden"><div class="glass"><i></i>構成中…</div></div>
+<div id="codeDlg" class="screen hidden"><div class="card glass">
+  <div class="eyebrow">Board code</div>
+  <div class="clTitle" style="margin:6px 0 14px">盤面番号で呼び出す</div>
+  <input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：M6-1A2B3C-4F-CDLP+">
+  <p class="small" id="codeErr" style="margin-top:8px"></p>
+  <div class="row"><button class="btn" id="codeClose">閉じる</button><button class="btn primary" id="codeGo">呼び出す</button></div>
+</div></div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -214,6 +255,11 @@ const store = {
   set(v){ try { localStorage.setItem('monolithLight.v1', JSON.stringify(v)); } catch (e) {} }
 };
 let save = store.get(); save.cleared = save.cleared || {}; save.endlessBest = save.endlessBest || 0; save.endlessN = save.endlessN || 1;
+if (save.v !== 2){ // v1 stored clears by stage index → map onto stable stage ids
+  const OLD_ORDER = ['mirror1', 'mirror2', 'detour', 'rise', 'corridor', 'split', 'twin', 'mix', 'rgb', 'highmix', 'splitmix', 'whitecyan'];
+  const nc = {}; for (const k in save.cleared){ const id = OLD_ORDER[+k]; if (id) nc[id] = save.cleared[k]; }
+  save.cleared = nc; save.v = 2; store.set(save);
+}
 const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
 const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const canVibrate = typeof navigator.vibrate === 'function' && !isIOS;
@@ -245,131 +291,310 @@ const ORIS = [], ORI_KEY = new Map();
 const TRANS = ORIS.map(M => { const t = {}; for (const g of GENS) t[g] = ORI_KEY.get(mmul(ROT[g], M).join(',')); return t; });
 const ORI_QUAT = ORIS.map(M => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().set(M[0], M[1], M[2], 0, M[3], M[4], M[5], 0, M[6], M[7], M[8], 0, 0, 0, 0, 1)));
 const N0 = [1, 0, 1], Z0 = [0, 0, 1];
+const mT = M => [M[0], M[3], M[6], M[1], M[4], M[7], M[2], M[5], M[8]];
 function canonN(n){ const i = n.findIndex(x => x !== 0); return n[i] < 0 ? vneg(n) : n; }
 function sigOf(type, ori){
-  if (type === 'M' || type === 'S') return canonN(mvec(ORIS[ori], N0)).join(',');
-  if (type === 'P' || type === 'E') return mvec(ORIS[ori], Z0).join(',');
+  if (type === 'M' || type === 'S' || type === 'D') return canonN(mvec(ORIS[ori], N0)).join(',');
+  if (type === 'P' || type === 'E' || type === 'A') return mvec(ORIS[ori], Z0).join(',');
   return '0';
 }
-function oriForVec(type, v){ const key = (type === 'M' || type === 'S') ? canonN(v).join(',') : v.join(','); for (let i = 0; i < 24; i++) if (sigOf(type, i) === key) return i; return 0; }
-function distToSig(type, sig){ // multi-source BFS over the 6 generators
+function oriForVec(type, v){ const key = (type === 'M' || type === 'S' || type === 'D') ? canonN(v).join(',') : v.join(','); for (let i = 0; i < 24; i++) if (sigOf(type, i) === key) return i; return 0; }
+function bfsDist(isTarget){ // multi-source BFS over the button rotations
   const dist = new Array(24).fill(Infinity); const q = [];
-  for (let i = 0; i < 24; i++) if (sigOf(type, i) === sig){ dist[i] = 0; q.push(i); }
+  for (let i = 0; i < 24; i++) if (isTarget(i)){ dist[i] = 0; q.push(i); }
   while (q.length){ const i = q.shift(); for (const g of PLAY_GENS){ const j = TRANS[i][g]; if (dist[j] === Infinity){ dist[j] = dist[i] + 1; q.push(j); } } }
   return dist;
 }
+const distToSig = (type, sig) => bfsDist(i => sigOf(type, i) === sig);
 const parseV = s => { const v = [0, 0, 0]; const re = /([+-])([xyz])/g; let m; while ((m = re.exec(s))) v['xyz'.indexOf(m[2])] = m[1] === '+' ? 1 : -1; return v; };
 
-/* simulate(level): returns beam segments, bounce events, goal/prism inputs, solved flag */
-function simulate(L){
-  const [W, H, D] = L.size; const grid = new Array(W * H * D).fill(null);
+const MAX_WARPS = 8, MAX_SETTLE = 5;
+function partnersOf(L){
+  if (L._partners) return L._partners;
+  const m = new Map(), by = {};
+  for (const b of L.blocks) if (b.type === 'A') (by[b.pair] = by[b.pair] || []).push(b);
+  for (const k in by){ const [a, c] = by[k]; if (a && c){ m.set(a, c); m.set(c, a); } }
+  return (L._partners = m);
+}
+const COLUMN = { type: 'C' };   // concrete column under a raised lift: blocks light
+const isLift = b => b.mv && b.mv.to[1] !== b.pos[1];
+/* effective cell of a block for a given set of active sensor groups */
+const effPos = (b, active) => (b.mv && active.has(b.mv.gid)) ? b.mv.to : b.pos;
+/* ---------- optics ----------
+   M mirror (two-sided; parallel beam blocked)   S splitter (straight + 90°)   D dichroic (target colour 90°, rest straight)
+   P prism (mix → opening)   G crystal (exact colour)   N sensor (any light → its group becomes active)
+   T monolith (sinks while active)   A portal arch (warp; dormant arches are just hollow → light passes)
+   E emitter (dormant emitters with .act emit only while active)   W stone
+   Sensor outputs: gate (T), act (E/A start), mv (block moves to mv.to: lift = 1 layer, slide = 1-2 cells on a rail)
+   Settling: every evaluation starts from "all at rest", iterates up to MAX_SETTLE times; groups that keep flipping
+   (oscillation, or chains deeper than 4) stay at rest and are reported as jammed.                                   */
+function simulate(L, fixedActive){
+  const [W, H, D] = L.size; const n3 = W * H * D;
   const idx = p => (p[1] * D + p[2]) * W + p[0];
-  for (const b of L.blocks) grid[idx(b.pos)] = b;
   const inB = p => p[0] >= 0 && p[0] < W && p[1] >= 0 && p[1] < H && p[2] >= 0 && p[2] < D;
-  let prismOut = new Map(), res;
-  for (let iter = 0; iter < 12; iter++){
-    const segs = [], bounces = [], goalIn = new Map(), prismIn = new Map(), seen = new Set(), queue = [];
-    for (const b of L.blocks) if (b.type === 'E') queue.push({ p: b.pos, d: mvec(ORIS[b.ori], Z0), c: b.color, depth: 0 });
-    for (const [b, m] of prismOut) if (m) queue.push({ p: b.pos, d: mvec(ORIS[b.ori], Z0), c: m, depth: 0, fromPrism: b });
-    let guard = 0;
-    while (queue.length && guard++ < 400){
-      const bm = queue.shift(); let p = bm.p, d = bm.d; const start = p;
-      for (let step = 0; step < 64; step++){
-        const np = vadd(p, d);
-        if (!inB(np)){ segs.push({ a: start, b: p, endOff: 0.95, d, c: bm.c, out: true }); break; }
-        p = np; const blk = grid[idx(p)]; if (!blk) continue;
-        const key = idx(p) * 6 + dirIdx(d) + ':' + bm.c;
-        const t = blk.type;
-        if (t === 'M' || t === 'S'){
-          const n = mvec(ORIS[blk.ori], N0); const dn = vdot(d, n);
-          if (t === 'M' && dn === 0){ segs.push({ a: start, b: p, endOff: -0.43, d, c: bm.c }); break; }
-          segs.push({ a: start, b: p, endOff: 0, d, c: bm.c });
-          if (seen.has(key)) break; seen.add(key);
-          bounces.push({ p, depth: bm.depth + 1, c: bm.c, blk });
-          if (dn !== 0){ const r = vsub(d, [n[0] * dn, n[1] * dn, n[2] * dn]); queue.push({ p, d: r, c: bm.c, depth: bm.depth + 1 }); }
-          if (t === 'S') queue.push({ p, d, c: bm.c, depth: bm.depth + 1 });
-          break;
+  const partner = partnersOf(L);
+  const sensors = L.blocks.filter(b => b.type === 'N');
+  const nPrism = L.blocks.filter(b => b.type === 'P').length;
+  function traceAll(active){
+    const grid = new Array(n3).fill(null), eff = new Map();
+    for (const b of L.blocks){ const p = effPos(b, active); eff.set(b, p); grid[idx(p)] = b; }
+    for (const b of L.blocks) if (isLift(b)){ const p = eff.get(b), low = Math.min(b.pos[1], b.mv.to[1]);
+      if (p[1] > low) grid[idx([p[0], low, p[2]])] = COLUMN; }
+    const on = b => !b.act || active.has(b.act);
+    const portalOn = b => { const B = partner.get(b); return !!B && on(b) && on(B); };
+    let prismOut = new Map(), r;
+    for (let iter = 0; iter < Math.min(12, nPrism + 2); iter++){
+      const segs = [], bounces = [], goalIn = new Map(), prismIn = new Map(), sensorIn = new Map(), portalLit = new Map(), dichroLit = new Map(), dichroUse = new Set(), seen = new Set(), queue = [];
+      for (const b of L.blocks) if (b.type === 'E' && on(b)) queue.push({ p: eff.get(b), d: mvec(ORIS[b.ori], Z0), c: b.color, depth: 0, warps: 0 });
+      for (const [b, m] of prismOut) if (m) queue.push({ p: eff.get(b), d: mvec(ORIS[b.ori], Z0), c: m, depth: 0, warps: 0 });
+      const or = (map, k, c) => map.set(k, (map.get(k) || 0) | c);
+      let guard = 0;
+      while (queue.length && guard++ < 600){
+        const bm = queue.shift(); let p = bm.p, d = bm.d; const start = p;
+        for (let step = 0; step < 64; step++){
+          const np = vadd(p, d);
+          if (!inB(np)){ segs.push({ a: start, b: p, endOff: 0.95, d, c: bm.c, out: true }); break; }
+          p = np; const blk = grid[idx(p)]; if (!blk) continue;
+          const t = blk.type;
+          if (t === 'T' && active.has(blk.gid)) continue;                 // sunk monolith
+          if (t === 'A' && !portalOn(blk)) continue;                        // dormant arch is hollow
+          const key = idx(p) * 6 + dirIdx(d) + ':' + bm.c;
+          const face = () => segs.push({ a: start, b: p, endOff: -0.43, d, c: bm.c });
+          const center = () => segs.push({ a: start, b: p, endOff: 0, d, c: bm.c });
+          if (t === 'M' || t === 'S' || t === 'D'){
+            const n = mvec(ORIS[blk.ori], N0); const dn = vdot(d, n);
+            if (t === 'M' && dn === 0){ face(); break; }
+            center(); if (seen.has(key)) break; seen.add(key);
+            const rdir = dn !== 0 ? vsub(d, [n[0] * dn, n[1] * dn, n[2] * dn]) : null;
+            if (t === 'D'){
+              const refl = dn !== 0 ? bm.c & blk.tc : 0, pass = bm.c & ~refl;
+              or(dichroLit, blk, bm.c); if (pass && (bm.c & ~blk.tc)) dichroUse.add(blk);
+              if (refl){ bounces.push({ p, d, depth: bm.depth + 1, c: refl, blk }); queue.push({ p, d: rdir, c: refl, depth: bm.depth + 1, warps: bm.warps }); }
+              if (pass) queue.push({ p, d, c: pass, depth: bm.depth, warps: bm.warps });
+              break;
+            }
+            bounces.push({ p, d, depth: bm.depth + 1, c: bm.c, blk });
+            if (rdir) queue.push({ p, d: rdir, c: bm.c, depth: bm.depth + 1, warps: bm.warps });
+            if (t === 'S') queue.push({ p, d, c: bm.c, depth: bm.depth + 1, warps: bm.warps });
+            break;
+          }
+          if (t === 'P'){
+            const out = mvec(ORIS[blk.ori], Z0);
+            if (veq(d, vneg(out))){ face(); break; }
+            center(); or(prismIn, blk, bm.c); break;
+          }
+          if (t === 'G'){ center(); or(goalIn, blk, bm.c); break; }
+          if (t === 'N'){ center(); or(sensorIn, blk, bm.c); break; }
+          if (t === 'A'){
+            const fA = mvec(ORIS[blk.ori], Z0); const dd = vdot(d, fA);
+            if (dd === 0){ face(); break; }
+            center(); or(portalLit, blk, bm.c);
+            const B = partner.get(blk);
+            if (bm.warps >= MAX_WARPS || seen.has(key)) break; seen.add(key);
+            const fB = mvec(ORIS[B.ori], Z0); or(portalLit, B, bm.c);
+            queue.push({ p: eff.get(B), d: [fB[0] * dd, fB[1] * dd, fB[2] * dd], c: bm.c, depth: bm.depth, warps: bm.warps + 1 });
+            break;
+          }
+          face(); break;                                                     // wall / emitter / column / closed gate
         }
-        if (t === 'P'){
-          const out = mvec(ORIS[blk.ori], Z0);
-          if (veq(d, vneg(out))){ segs.push({ a: start, b: p, endOff: -0.43, d, c: bm.c }); break; }
-          segs.push({ a: start, b: p, endOff: 0, d, c: bm.c }); prismIn.set(blk, (prismIn.get(blk) || 0) | bm.c); break;
-        }
-        if (t === 'G'){ segs.push({ a: start, b: p, endOff: 0, d, c: bm.c }); goalIn.set(blk, (goalIn.get(blk) || 0) | bm.c); break; }
-        segs.push({ a: start, b: p, endOff: -0.43, d, c: bm.c }); break; // wall / emitter
       }
+      r = { segs, bounces, goalIn, prismIn, sensorIn, portalLit, dichroLit, dichroUse, eff };
+      let same = prismIn.size === prismOut.size; if (same) for (const [b, m] of prismIn) if (prismOut.get(b) !== m){ same = false; break; }
+      if (same) break; prismOut = prismIn;
     }
-    res = { segs, bounces, goalIn, prismIn };
-    let same = prismIn.size === prismOut.size; if (same) for (const [b, m] of prismIn) if (prismOut.get(b) !== m){ same = false; break; }
-    if (same) break; prismOut = prismIn;
+    return r;
   }
+  const litGroups = r => { const s = new Set(); for (const n of sensors) if (r.sensorIn.get(n)) s.add(n.gid); return s; };
+  const sameSet = (a, b) => a.size === b.size && [...a].every(x => b.has(x));
+  let active = new Set(), prev = null, res, settled = false, jam = new Set(); const stage = new Map();
+  if (fixedActive){ active = new Set(fixedActive); res = traceAll(active); settled = true; }   // trace one given state (staged reveal)
+  for (let it = 0; it < MAX_SETTLE && !settled; it++){
+    res = traceAll(active); const lit = litGroups(res);
+    for (const g of lit) if (!active.has(g) && !stage.has(g)) stage.set(g, it + 1);   // relay order: which step woke each group
+    if (sameSet(lit, active)){ settled = true; break; }
+    prev = active; active = lit;
+  }
+  if (!settled){                                   // groups that differ between the last two states keep flipping → stay at rest
+    for (const g of new Set([...active, ...prev])) if (active.has(g) !== prev.has(g)) jam.add(g);
+    active = new Set([...active].filter(g => prev.has(g)));
+    res = traceAll(active);
+  }
+  res.active = active; res.jam = jam; res.stage = stage;
+  res.open = new Set(L.blocks.filter(b => b.type === 'T' && active.has(b.gid)));
   const goals = L.blocks.filter(b => b.type === 'G');
-  res.solved = goals.length > 0 && goals.every(g => res.goalIn.get(g) === g.color);
+  res.solved = goals.length > 0 && jam.size === 0 && goals.every(g => res.goalIn.get(g) === g.color);
   return res;
+}
+/* which side of each mirror plane was used (±1 relative to the mirror normal) */
+function mirrorSides(res){
+  const m = new Map();
+  for (const bo of res.bounces){ if (bo.blk.type !== 'M') continue; const n = mvec(ORIS[bo.blk.ori], N0);
+    if (!m.has(bo.blk)) m.set(bo.blk, new Set()); m.get(bo.blk).add(Math.sign(-vdot(bo.d, n))); }
+  return m;
+}
+/* static checks: movers need empty destinations / rails, every output needs a sensor */
+function validateLevel(L){
+  const [W, H, D] = L.size; const K = p => p.join(',');
+  const inB = p => p[0] >= 0 && p[0] < W && p[1] >= 0 && p[1] < H && p[2] >= 0 && p[2] < D;
+  const rest = new Set(L.blocks.map(b => K(b.pos))); if (rest.size !== L.blocks.length) return false;
+  const groups = new Set(L.blocks.filter(b => b.type === 'N').map(b => b.gid)); const claimed = new Set();
+  for (const b of L.blocks){
+    if (!inB(b.pos)) return false;
+    if (b.type === 'D' && (![1, 2, 4].includes(b.tc) || b.link)) return false;
+    if (b.link && b.type !== 'M') return false;
+    if (b.act && (!groups.has(b.act) || (b.type !== 'E' && b.type !== 'A'))) return false;
+    if (b.type === 'T' && !groups.has(b.gid)) return false;
+    if (b.mv){
+      const t = b.mv.to; if (!groups.has(b.mv.gid) || !inB(t) || rest.has(K(t)) || claimed.has(K(t))) return false;
+      const dv = vsub(t, b.pos); if (dv.filter(x => x !== 0).length !== 1) return false;
+      if (dv[1] !== 0){ if (Math.abs(dv[1]) !== 1) return false; }                       // lift: one layer
+      else { const len = Math.abs(dv[0] + dv[2]); if (len < 1 || len > 2) return false;  // slide: 1-2 cells on a rail
+        const st = dv.map(Math.sign); for (let c = vadd(b.pos, st); !veq(c, t); c = vadd(c, st)){ if (rest.has(K(c)) || claimed.has(K(c))) return false; claimed.add(K(c)); } }
+      claimed.add(K(t));
+    }
+  }
+  return true;
 }
 
 /* =====================================================================
-   Levels
+   Levels  (stable ids: saves survive inserting new rooms)
    ===================================================================== */
 const CAMPAIGN = [
-  { t: '第一の鏡', d: '鏡をタップして選び、下のボタンで回す。◀▶は手前の面が左右へ、▲▼は上下へ動く。ボタンを長押し（PCはマウスを乗せる）と回した後の光路が見える。', size: [5,1,5], scr: [1,1],
+  { id: 'mirror1', ch: '基本', t: '第一の鏡', d: '鏡をタップして選び、下のボタンで回す。◀▶は手前の面が左右へ、▲▼は上下へ動く。ボタンを長押し（PCはマウスを乗せる）と回した後の光路が見える。', size: [5,1,5], scr: [1,1],
     b: [['E',0,0,2,'+x',1], ['M',3,0,2,'+x+z'], ['G',3,0,0,1]] },
-  { t: '二枚の鏡', d: '反射を重ねて、光の道筋を描く。石の壁は光を遮る。', size: [5,1,5], scr: [1,2],
+  { id: 'mirror2', ch: '基本', t: '二枚の鏡', d: '反射を重ねて、光の道筋を描く。石の壁は光を遮る。', size: [5,1,5], scr: [1,2],
     b: [['E',0,0,0,'+z',2], ['M',0,0,3,'+x-z'], ['M',3,0,3,'+x+z'], ['G',3,0,0,2], ['W',2,0,1]] },
-  { t: '迂回', d: '壁を避けて遠回りする。使わない鏡もひとつ置かれている。', size: [5,1,5], scr: [1,2],
+  { id: 'detour', ch: '基本', t: '迂回', d: '壁を避けて遠回りする。使わない鏡もひとつ置かれている。', size: [5,1,5], scr: [1,2],
     b: [['E',0,0,4,'+x',4], ['M',2,0,4,'+x+z'], ['M',2,0,1,'+x+z'], ['M',4,0,1,'+x+z'], ['G',4,0,0,4], ['W',1,0,2], ['W',3,0,3], ['M',0,0,1,null]] },
-  { t: '上昇', d: '鏡は縦にも傾けられる。「縦回転」で、光を上の層へ送る。', size: [5,3,5], scr: [1,2],
+  { id: 'rise', ch: '基本', t: '上昇', d: '鏡は縦にも傾けられる。「縦回転」で、光を上の層へ送る。', size: [5,3,5], scr: [1,2],
     b: [['E',0,0,2,'+x',1], ['M',2,0,2,'+x-y'], ['M',2,2,2,'+x-y'], ['G',4,2,2,1], ['W',3,0,2]] },
-  { t: '立体の回廊', d: '上下と前後を往き来する光路。視点を回して、奥行きを読む。', size: [5,3,5], scr: [1,3],
+  { id: 'corridor', ch: '基本', t: '立体の回廊', d: '上下と前後を往き来する光路。視点を回して、奥行きを読む。', size: [5,3,5], scr: [1,3],
     b: [['E',0,2,0,'+z',2], ['M',0,2,2,'+y+z'], ['M',0,0,2,'+x+y'], ['M',3,0,2,'+x-y'], ['M',3,2,2,'+y-z'], ['G',3,2,4,2], ['W',2,0,0], ['W',4,0,3], ['M',1,1,4,null]] },
-  { t: '分岐', d: 'スプリッターは斜めの境界面で光を二本に分ける。半分はそのまま直進、半分は境界面で90°曲がる。光の上の小さな矢印が進む向き。', size: [5,1,5], scr: [1,2],
+  { id: 'split', ch: '基本', t: '分岐', d: 'スプリッターは透明なガラスの中の斜めの半透明膜で光を二本に分ける。半分は直進、半分は膜で90°曲がる。光の上の小さな矢印が進む向き。', size: [5,1,5], scr: [1,2],
     b: [['E',0,0,2,'+x',1], ['S',2,0,2,'+x+z'], ['G',4,0,2,1], ['G',2,0,0,1]] },
-  { t: '二つの結晶', d: '分けた光を、それぞれの結晶へ。片方は上の層にある。', size: [5,2,5], scr: [1,3],
+  { id: 'twin', ch: '基本', t: '二つの結晶', d: '分けた光を、それぞれの結晶へ。片方は上の層にある。', size: [5,2,5], scr: [1,3],
     b: [['E',0,0,0,'+z',4], ['S',0,0,2,'+x-z'], ['M',0,0,4,'+x-z'], ['G',3,0,4,4], ['M',2,0,2,'+x-y'], ['M',2,1,2,'+y+z'], ['G',2,1,0,4], ['W',4,0,1]] },
-  { t: '色の合成', d: 'プリズムは入った光をすべて混ぜ、石の開口から放つ。赤と緑で、黄。', size: [5,1,5], scr: [1,2],
+  { id: 'twoface', ch: '基本', t: '表と裏', d: '鏡は表も裏も鏡面。一枚の鏡で、左右から来る二つの光を同時に別々の結晶へ曲げる。', size: [5,1,5], scr: [1,2],
+    b: [['E',0,0,2,'+x',1], ['M',2,0,2,'+x+z'], ['G',2,0,0,1], ['E',4,0,2,'-x',4], ['G',2,0,4,4], ['W',4,0,4]] },
+  { id: 'mix', ch: '色', t: '色の合成', d: 'プリズムは入った光をすべて混ぜ、石の開口から放つ。赤と緑で、黄。', size: [5,1,5], scr: [1,2],
     b: [['E',0,0,1,'+x',1], ['E',2,0,4,'-z',2], ['P',2,0,1,'+x'], ['G',4,0,1,3]] },
-  { t: '三原色', d: '赤・緑・青。三つを一点に集めると、白い光になる。', size: [5,1,5], scr: [1,3],
+  { id: 'rgb', ch: '色', t: '三原色', d: '赤・緑・青。三つを一点に集めると、白い光になる。', size: [5,1,5], scr: [1,3],
     b: [['E',0,0,2,'+x',1], ['E',4,0,0,'-x',2], ['M',2,0,0,'+x+z'], ['E',0,0,4,'+x',4], ['M',2,0,4,'+x+z'], ['P',2,0,2,'+x'], ['G',4,0,2,7]] },
-  { t: '高みでの合成', d: '赤と青でマゼンタ。異なる高さから、光を上層のプリズムへ集める。', size: [5,3,5], scr: [1,3],
+  { id: 'crossing', ch: '色', t: '両面の交差', d: '中央の鏡を、緑の光は表で、青の光は裏で使う。一枚の向きが二つの光路を同時に決める。', size: [5,2,5], scr: [1,3],
+    b: [['E',0,0,0,'+x',2], ['M',2,0,0,'+x-z'], ['M',2,0,2,'+x-z'], ['M',4,0,2,'+x-y'], ['G',4,1,2,2], ['E',2,1,4,'-y',4], ['M',2,0,4,'+y-z'], ['G',0,0,2,4], ['W',0,0,4], ['W',3,0,0], ['W',1,1,1]] },
+  { id: 'highmix', ch: '色', t: '高みでの合成', d: '赤と青でマゼンタ。異なる高さから、光を上層のプリズムへ集める。', size: [5,3,5], scr: [1,3],
     b: [['E',0,0,0,'+y',1], ['M',0,2,0,'+x-y'], ['M',2,2,0,'+x-z'], ['E',4,0,2,'-x',4], ['M',2,0,2,'+x+y'], ['P',2,2,2,'+z'], ['G',2,2,4,5], ['W',1,0,1], ['W',3,1,3], ['M',4,1,4,null]] },
-  { t: '分光と合成', d: '一つの光を分け、もう一方を別の光と重ねる。', size: [5,3,5], scr: [1,3],
+  { id: 'splitmix', ch: '色', t: '分光と合成', d: '一つの光を分け、もう一方を別の光と重ねる。', size: [5,3,5], scr: [1,3],
     b: [['E',0,0,2,'+x',1], ['S',1,0,2,'+x-z'], ['G',1,0,4,1], ['P',2,0,2,'+x'], ['G',4,0,2,3], ['E',4,2,0,'-x',2], ['M',2,2,0,'+x+z'], ['M',2,2,2,'+y+z']] },
-  { t: '白とシアン', d: '三つの光源、二つのスプリッター、二つのプリズム。', size: [6,3,6], scr: [1,3],
+  { id: 'whitecyan', ch: '色', t: '白とシアン', d: '三つの光源、二つのスプリッター、二つのプリズム。', size: [6,3,6], scr: [1,3],
     b: [['E',0,0,3,'+x',1], ['P',3,0,3,'+x'], ['G',5,0,3,7], ['E',3,0,0,'+z',2], ['S',3,0,1,'+y-z'], ['M',3,2,1,'+x+y'], ['P',1,2,1,'-y'], ['G',1,0,1,6],
         ['E',3,0,5,'-z',4], ['S',3,0,4,'+y+z'], ['M',3,2,4,'+x+y'], ['M',1,2,4,'+x-z']] },
-  { t: '総合 Ⅰ', d: 'これまでのすべてを使う。光源から結晶まで、光路を逆にたどってみる。', gen: [1301, 5] },
-  { t: '総合 Ⅱ', d: '最後の部屋。石と光の構成を読み解く。', gen: [1402, 6] }
+  { id: 'dichro1', ch: '色', t: '色選別', d: 'ダイクロイックミラーは、刻まれた色だけを90°反射し、他の色は素通しする。赤はこの板で曲がり、青は向きに関係なく通り抜ける。', size: [5,2,5], scr: [1,2],
+    b: [['E',0,1,2,'+x',1], ['M',2,1,2,'+x+y'], ['D',2,0,2,'+x+y',1], ['G',4,0,2,1], ['E',2,0,0,'+z',4], ['G',2,0,4,4], ['W',0,0,4]] },
+  { id: 'dichro2', ch: '色', t: '分光', d: 'プリズムで混ぜた黄を、赤のダイクロイックで再び赤と緑に分ける。', size: [6,1,5], scr: [1,3],
+    b: [['E',0,0,1,'+x',1], ['P',2,0,1,'+x'], ['E',4,0,4,'-x',2], ['M',2,0,4,'+x-z'], ['D',4,0,1,'+x-z',1], ['G',4,0,3,1], ['G',5,0,1,2], ['W',1,0,3]] },
+  { id: 'gate', ch: '仕掛け', t: '光感応ゲート', d: '受光センサーに光が当たっている間だけ、床の刻印でつながった石柱が沈み、光が通れる。', size: [6,1,5], scr: [1,2],
+    b: [['E',0,0,0,'+x',1], ['M',2,0,0,'+x-z'], ['N',2,0,2,1], ['E',0,0,3,'+x',4], ['T',3,0,3,1], ['M',5,0,3,'+x+z'], ['G',5,0,1,4], ['W',4,0,1]] },
+  { id: 'linked', ch: '仕掛け', t: '連動ミラー', d: '台座に二重の刻印がある二枚の鏡は、片方を回すともう片方も同じ軸・同じ角度で回る。', size: [5,1,5], scr: [1,3],
+    b: [['E',0,0,1,'+x',1], ['M',2,0,1,'+x-z',{ link: 1 }], ['M',2,0,3,'+x+z',{ link: 1 }], ['G',0,0,3,1], ['E',4,0,0,'-x',2], ['M',1,0,0,'+x+z'], ['G',1,0,4,2]] },
+  { id: 'portal', ch: '仕掛け', t: '導光ポータル', d: '石のアーチをくぐった光は、対のアーチから出てくる。くさび石のある面が正面。', size: [5,1,5], scr: [1,2],
+    b: [['E',0,0,0,'+z',1], ['M',0,0,2,'+x-z'], ['A',2,0,2,'+x',1], ['A',4,0,0,'+z',1], ['M',4,0,3,'+x+z'], ['G',2,0,3,1], ['W',3,0,2], ['W',1,0,4]] },
+  { id: 'gatelink', ch: '仕掛け', t: '開門と連動', d: '連動する鏡の表で赤をセンサーへ、裏で青を結晶へ。センサーが開いた門の先で、もう一枚の連動ミラーが緑を曲げる。', size: [6,2,6], scr: [1,3],
+    b: [['E',0,0,1,'+x',1], ['M',2,0,1,'+x-z',{ link: 1 }], ['N',2,0,3,1], ['E',5,0,1,'-x',4], ['G',2,0,0,4],
+        ['E',0,0,2,'+z',2], ['M',0,0,4,'+x-z'], ['T',4,0,4,1], ['M',5,0,4,'+x+z',{ link: 1 }], ['G',5,0,2,2], ['W',4,0,2], ['W',1,1,2], ['W',3,1,5]] },
+  { id: 'portalmix', ch: '仕掛け', t: '門と合成', d: 'ポータルで運んだ緑と、両面鏡で曲げた赤をプリズムで重ねる。鏡の裏は青の道。', size: [6,2,6], scr: [1,3],
+    b: [['P',3,0,3,'+x'], ['G',5,0,3,3], ['E',1,0,0,'+z',1], ['M',1,0,3,'+x-z'], ['A',3,0,0,'+x',1], ['A',3,0,5,'+z',1],
+        ['E',5,1,0,'-y',2], ['M',5,0,0,'+x-y'], ['E',1,0,5,'-z',4], ['G',0,0,3,4], ['W',2,0,1], ['W',4,1,4]] },
+  { id: 'activate', ch: '仕掛け', t: '起動', d: 'スリットが石で塞がれた光源は休止中。受光センサーに光が当たっている間だけ、刻印でつながった光源が灯る。', size: [5,1,5], scr: [1,2],
+    b: [['E',0,0,0,'+x',1], ['M',2,0,0,'+x-z'], ['N',2,0,2,1], ['E',4,0,4,'-x',4,{ act: 1 }], ['M',1,0,4,'+x-z'], ['G',1,0,1,4], ['W',3,0,2]] },
+  { id: 'lift', ch: '仕掛け', t: '昇降', d: 'センサーが光を受けている間、鏡を載せた柱が一段せり上がる。上がった鏡の下は柱で塞がる。', size: [5,2,5], scr: [1,2],
+    b: [['E',0,0,0,'+x',2], ['M',2,0,0,'+x-z'], ['N',2,0,2,1], ['E',0,1,2,'+x',1], ['M',3,0,2,'+x-z',{ mv: [1, [3,1,2]] }], ['G',3,1,4,1], ['W',1,0,3]] },
+  { id: 'slide', ch: '仕掛け', t: '滑走', d: '床に彫られた溝に沿って、センサーが光を受けている間だけ鏡が滑る。溝の端の四角が行き先。', size: [5,1,5], scr: [1,2],
+    b: [['E',0,0,0,'+x',1], ['M',2,0,0,'+x-z'], ['N',2,0,2,1], ['E',3,0,1,'+z',4], ['M',1,0,3,'+x-z',{ mv: [1, [3,0,3]] }], ['G',4,0,3,4], ['W',0,0,2]] },
+  { id: 'combo1', ch: '応用', t: '一色で押さえる', d: '黄から赤だけを抜き取り、センサーを押さえ続ける。残った緑は、目覚めたポータルをくぐって結晶へ。', size: [6,1,6], scr: [1,3],
+    b: [['E',0,0,1,'+x',1], ['P',2,0,1,'+x'], ['E',2,0,4,'-z',2], ['D',4,0,1,'+x-z',1], ['N',4,0,3,1], ['M',5,0,1,'+x-z'],
+        ['A',5,0,3,'+z',1,{ act: 1 }], ['A',0,0,5,'+x',1,{ act: 1 }], ['G',2,0,5,2], ['W',3,0,3], ['W',0,0,3]] },
+  { id: 'combo2', ch: '応用', t: '表裏と昇降', d: '中央の両面鏡で、赤はセンサーへ、緑は結晶へ。センサーが青い光源を灯し、鏡の柱を持ち上げる。', size: [6,2,6], scr: [1,3],
+    b: [['E',2,0,0,'+z',1], ['M',2,0,2,'+x-z'], ['N',4,0,2,1], ['E',2,0,5,'-z',2], ['G',0,0,2,2], ['E',0,1,4,'+x',4,{ act: 1 }],
+        ['M',4,0,4,'+x-z',{ mv: [1, [4,1,4]] }], ['G',4,1,5,4], ['W',5,0,3], ['W',1,1,1]] },
+  { id: 'combo3', ch: '応用', t: '青の両面', d: '青のダイクロイックを表と裏で使う。片方の青がセンサーを押さえる間、上の層の鏡が溝を滑って緑を受け止める。', size: [6,2,6], scr: [1,3],
+    b: [['E',0,0,3,'+x',4], ['D',3,0,3,'+x+z',4], ['N',3,0,0,1], ['E',5,0,3,'-x',4], ['G',3,0,5,4], ['E',3,1,0,'+z',2],
+        ['M',1,1,5,'+x+z',{ mv: [1, [3,1,5]] }], ['G',0,1,5,2], ['W',1,0,1], ['W',4,1,2]] },
+  { id: 'final1', ch: '応用', t: '総合 Ⅰ', d: '両面鏡と導光ポータル。光源から結晶まで、光路を逆にたどってみる。', gen: [1301, 5, ['portal'], { needTwoSided: true }] },
+  { id: 'final2d', ch: '応用', t: '総合 Ⅱ', d: '最後の部屋。混ぜた光を、色ごとに選り分ける。', gen: [1402, 6, ['prism', 'dichroic']] },
+  { id: 'ex01', ch: 'EX', t: '目覚める塔', d: '一階の一本の赤から始まる。センサーが光を受けるたびに、眠る光源が灯り、鏡の柱がせり上がり、塔が下から上へ目覚めていく。並行する青の道は、最初の目覚めで門が開く。', size: [7,3,7], scr: [1,2],
+    b: [['E',0,0,0,'+x',1], ['M',3,0,0,'+x-z'], ['N',3,0,2,1],
+        ['E',6,0,4,'-x',2,{ act: 1 }], ['M',3,0,4,'+x+y'], ['M',3,1,4,'+y+z'], ['N',3,1,1,2],
+        ['E',0,0,6,'+x',4], ['T',3,0,6,1], ['M',5,0,6,'+x+z'], ['G',5,0,5,4],
+        ['E',0,2,1,'+x',1], ['M',1,1,1,'+x-z',{ mv: [2, [1,2,1]] }], ['N',1,2,4,3],
+        ['E',6,2,6,'-x',2,{ act: 3 }], ['M',3,2,6,'+x-z'], ['G',3,2,4,2],
+        ['W',5,0,2], ['W',1,0,3], ['M',5,1,3,null]] },
+  { id: 'ex02', ch: 'EX', t: '分光と再会', d: '赤・緑・青を一度白に混ぜ、青だけを抜いてセンサーへ。残る黄をさらに赤と緑に分け、赤は両面鏡の裏を、緑は開いた門をくぐって、最上層のプリズムで再び出会う。', size: [7,3,7], scr: [1,2],
+    b: [['E',0,0,3,'+x',1], ['P',1,0,3,'+x'], ['E',1,0,0,'+z',2], ['E',1,0,6,'-z',4],
+        ['D',2,0,3,'+x-y',4], ['M',2,1,3,'+y+z'], ['N',2,1,0,1],
+        ['D',3,0,3,'+x-y',1], ['M',3,1,3,'+y-z'], ['M',3,1,6,'+x+z'], ['M',2,1,6,'+x-z'],
+        ['T',4,0,3,1], ['M',5,0,3,'+x-y'], ['M',5,2,3,'+x+y'],
+        ['M',2,2,3,'+x-y'], ['P',3,2,3,'-z'], ['G',3,2,0,3],
+        ['W',5,0,5], ['W',0,1,1], ['M',4,1,1,null]] },
+  { id: 'ex03', ch: 'EX', t: '双子の回廊', d: '二重刻印の双子の鏡。片方を赤と青のために正しく向けると、もう片方は緑を壁へ送ってしまう。青がセンサーを押さえる間に双子の片割れを溝で運び、赤はポータルで最上層へ。最後に二色が出会う。', size: [7,3,7], scr: [2,3],
+    b: [['E',0,0,3,'-z',1], ['M',0,0,1,'+x+z'], ['M',3,0,1,'+x-z',{ link: 1 }], ['E',6,0,3,'-z',4], ['M',6,0,1,'+x-z'], ['N',3,0,0,1],
+        ['A',3,0,4,'+z',1], ['A',2,2,5,'-x',1], ['P',0,2,5,'+z'], ['G',0,2,6,3],
+        ['E',6,1,3,'-z',2], ['M',6,1,1,'+x-z'], ['M',2,1,1,'+x+z',{ link: 1, mv: [1, [0,1,1]] }], ['M',0,1,5,'+y-z'],
+        ['W',2,1,4], ['W',5,0,4], ['W',4,2,2], ['M',5,2,5,null], ['M',4,1,5,null]] }
 ];
 const CNAME = { 1: '赤', 2: '緑', 4: '青', 3: '黄', 6: 'シアン', 5: 'マゼンタ', 7: '白' };
 const CCSS = { 1: '#ff4b5c', 2: '#2fca72', 4: '#4c7dff', 3: '#ffc933', 6: '#2fcfe3', 5: '#e35cf0', 7: '#ffffff' };
+/* colour-vision support: red △, green ○, blue □ ; mixtures are combinations */
+const SYM = { 1: '△', 2: '○', 4: '□' };
+const symOf = m => [1, 2, 4].filter(c => m & c).map(c => SYM[c]).join('');
 
 function descFromSpec(s){
   return { size: s.size.slice(), blocks: s.b.map(a => {
+    const opt = a.length && typeof a[a.length - 1] === 'object' && !Array.isArray(a[a.length - 1]) ? a[a.length - 1] : null;
     const [type, x, y, z] = a; const blk = { type, pos: [x, y, z], fixed: true, color: 0, sol: null };
     if (type === 'E'){ blk.sol = parseV(a[4]); blk.color = a[5]; }
     else if (type === 'G') blk.color = a[4];
-    else if (type === 'M' || type === 'S' || type === 'P'){ blk.fixed = false; blk.sol = a[4] ? parseV(a[4]) : null; }
+    else if (type === 'M' || type === 'S' || type === 'P' || type === 'D'){ blk.fixed = false; blk.sol = a[4] ? parseV(a[4]) : null; if (type === 'D') blk.tc = a[5]; }
+    else if (type === 'N' || type === 'T') blk.gid = a[4];
+    else if (type === 'A'){ blk.sol = parseV(a[4]); blk.pair = a[5]; }
+    if (opt){ if (opt.link) blk.link = opt.link; if (opt.act) blk.act = opt.act; if (opt.mv) blk.mv = { gid: opt.mv[0], to: opt.mv[1].slice() }; }
     return blk; }) };
 }
+/* rotation groups: linked mirrors always turn together */
+function rotGroups(blocks){
+  const groups = [], by = {};
+  for (const b of blocks){ if (b.fixed) continue; if (b.link) (by[b.link] = by[b.link] || []).push(b); else groups.push([b]); }
+  for (const k in by) groups.push(by[k]);
+  return groups;
+}
+/* A two-sided mirror looks identical in 4 of the 24 orientations. Linked mirrors are only fair when "first one correct"
+   always implies "partner correct" — true exactly when both mirror planes contain the same cube axis
+   (parallel, or perpendicular around that shared hinge). Otherwise a hidden, unseeable state can block the solution. */
+const hingeAxis = n => n.findIndex(x => x === 0);
+function linkFair(grp){ const h = hingeAxis(grp[0].sol); return grp.every(b => b.type === 'M' && hingeAxis(b.sol) === h); }
 /* Turn a descriptor (with solution vectors) into a playable level: scramble + par */
 function prepare(desc, seed, scr){
   const R = mulberry(seed);
-  const L = { size: desc.size, blocks: desc.blocks.map(b => ({ ...b, pos: b.pos.slice() })) };
-  for (const b of L.blocks){
-    b.solOri = b.sol ? oriForVec(b.type, b.sol) : 0;
-    b.ori = b.solOri;
-  }
-  const sol = simulate(L);
-  if (!sol.solved) return null;
-  for (let tries = 0; tries < 60; tries++){
+  const L = { size: desc.size, blocks: desc.blocks.map(b => { const c = { ...b, pos: b.pos.slice() }; delete c.sides; delete c.fwdIn; return c; }) };
+  for (const b of L.blocks){ b.solOri = b.sol ? oriForVec(b.type, b.sol) : 0; b.ori = b.solOri; }
+  if (!validateLevel(L)) return null;
+  const solRes = simulate(L); if (!solRes.solved || solRes.jam.size) return null;
+  const groups = rotGroups(L.blocks);
+  if (groups.some(g => g.length > 1 && g.some(b => !b.sol))) return null;
+  if (groups.some(g => g.length > 1 && !linkFair(g))) return null;
+  for (let tries = 0; tries < 80; tries++){
     let par = 0;
-    for (const b of L.blocks){
-      if (b.fixed) continue;
-      if (!b.sol){ b.ori = Math.floor(R() * 24); continue; }
-      const dist = distToSig(b.type, sigOf(b.type, b.solOri));
+    for (const grp of groups){
+      const a = grp[0];
+      if (grp.length === 1 && !a.sol){ a.ori = Math.floor(R() * 24); continue; }
+      // every member keeps a fixed relative rotation to the first one: M(b) = M(a)·rel
+      const rel = grp.map(b => mmul(mT(ORIS[a.solOri]), ORIS[b.solOri]));
+      const oriOf = (o, i) => ORI_KEY.get(mmul(ORIS[o], rel[i]).join(','));
+      const dist = bfsDist(o => grp.every((b, i) => sigOf(b.type, oriOf(o, i)) === sigOf(b.type, b.solOri)));
       let opts = []; for (let i = 0; i < 24; i++) if (dist[i] >= scr[0] && dist[i] <= scr[1]) opts.push(i);
-      if (!opts.length) for (let i = 0; i < 24; i++) if (dist[i] > 0) opts.push(i);
-      b.ori = opts[Math.floor(R() * opts.length)]; par += dist[b.ori];
+      if (!opts.length) for (let i = 0; i < 24; i++) if (dist[i] > 0 && dist[i] < Infinity) opts.push(i);
+      const o = opts[Math.floor(R() * opts.length)];
+      grp.forEach((b, i) => { b.ori = oriOf(o, i); }); par += dist[o];
     }
     if (!simulate(L).solved){ for (const b of L.blocks) b.init = b.ori; L.par = par; return L; }
   }
@@ -377,91 +602,288 @@ function prepare(desc, seed, scr){
 }
 
 /* ---------- Procedural generator: always solvable by construction ---------- */
-function generate(seed, diff){
-  for (let at = 0; at < 400; at++){
-    const R = mulberry(seed * 31 + at * 977 + 7);
-    const desc = tryGen(R, diff); if (!desc) continue;
-    const L = prepare(desc, seed * 13 + at, [1, diff >= 4 ? 3 : 2]);
-    if (L && L.par >= 2) return L;
-  }
-  return prepare(descFromSpec(CAMPAIGN[1]), 1, [1, 2]);
+/* two-sided mirror use is a normal mirror property, not a gimmick: it is never counted against the cap */
+const GIMMICK_NAMES = { split: '分岐', prism: '色の合成', linked: '連動ミラー', portal: '導光ポータル', dichroic: 'ダイクロイック', sensor: '感光スイッチ' };
+const SENSOR_KIND_NAMES = { gate: '門', activate: '光源の起動', slide: '滑走', lift: '昇降' };
+const ENDLESS_MAX_GIMMICKS = 2;                 // a generated room never mixes more than this many gimmick kinds
+const GIMMICKS_BY_DIFF = [0, 0, 1, 1, 2, 2, 2]; // index = difficulty 1..6
+/* Balanced choice: kinds that have appeared least often so far come first (ties broken at random).
+   counts = { kind: times seen } kept in the save, so every gimmick gets its turn over a session. */
+function pickGimmicks(R, diff, counts){
+  const pool = [];
+  if (diff >= 2) pool.push('portal', 'sensor', 'split');
+  if (diff >= 3) pool.push('linked', 'dichroic');
+  if (diff >= 4) pool.push('prism');
+  counts = counts || {};
+  const keyed = pool.map(g => [g, (counts[g] || 0) + R() * 0.9]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
+  return keyed.slice(0, Math.min(ENDLESS_MAX_GIMMICKS, GIMMICKS_BY_DIFF[Math.min(diff, 6)]));
 }
-function tryGen(R, diff){
+function gimmicksPresent(L){ // what the solution really uses
+  const keep = L.blocks.map(b => b.ori); for (const b of L.blocks) if (b.sol) b.ori = b.solOri;
+  const r = simulate(L); const sides = mirrorSides(r); L.blocks.forEach((b, i) => { b.ori = keep[i]; });
+  const s = new Set();
+  if (L.blocks.some(b => b.type === 'S')) s.add('split');
+  if (L.blocks.some(b => b.type === 'P')) s.add('prism');
+  if (L.blocks.some(b => b.link)) s.add('linked');
+  if (r.portalLit.size) s.add('portal');
+  if (r.dichroUse.size) s.add('dichroic');
+  if (L.blocks.some(b => b.type === 'N') && r.active.size) s.add('sensor');   // a dichroic only counts when it really separates or lets another colour through
+  for (const v of sides.values()) if (v.size > 1) s.add('twoSided');
+  return s;
+}
+/* MONUMENT: 3-4 optical gimmicks per room, balanced by their own counts (independent of STANDARD) */
+const OPTICAL5 = ['split', 'prism', 'linked', 'portal', 'dichroic'];
+function pickMonument(R, counts){
+  counts = counts || {}; const k = R() < 0.5 ? 3 : 4;
+  return OPTICAL5.map(g => [g, (counts[g] || 0) + R() * 0.9]).sort((x, y) => x[1] - y[1]).map(x => x[0]).slice(0, k);
+}
+/* one deterministic attempt — the same (seed, at, diff, gimmicks, flags) always gives the same room */
+function genOnce(seed, at, diff, gims, wantTwo, big){
+  const R = mulberry(seed * 31 + at * 977 + 7);
+  const desc = tryGen(R, diff, gims, big ? 3 : wantTwo ? 2 : 1, big); if (!desc) return null;
+  const L = prepare(desc, seed * 13 + at, big ? [1, 2] : [1, diff >= 4 ? 3 : 2]);
+  if (L) L.sensorKind = desc.sensorKind;
+  return L;
+}
+function generate(seed, diff, forced, opts){
+  opts = opts || {}; const big = !!opts.big;
+  const R0 = mulberry(seed ^ 0x5bd1e995);
+  let gims = forced ? forced.slice() : big ? pickMonument(R0, opts.counts) : pickGimmicks(R0, diff, opts.counts);
+  const sensorExtra = big && !forced && R0() < 0.4;   // MONUMENT: sometimes one monotone switch (gate / wake-up), not counted
+  // not a gimmick, but most rooms try to make one mirror work on both faces (MONUMENT: always)
+  const wantTwo = opts.needTwoSided || big || (!forced && diff >= 2 && R0() < 0.65);
+  const maxAt = big ? 2600 : 1500, relaxAt = big ? 900 : 700, twoUntil = big ? 700 : 200, minGims = big ? 3 : 0;
+  // relax in order: first the (uncounted) two-sided preference, much later a gimmick itself
+  for (let at = 0; at < maxAt; at++){
+    if (!forced && at > 0 && at % relaxAt === 0 && gims.length > minGims) gims = gims.slice(0, -1);   // drop the most-seen
+    const g2 = sensorExtra && at < 1300 ? [...gims, 'sensor'] : gims;
+    const L = genOnce(seed, at, diff, g2, wantTwo, big);
+    if (!L || L.par < (big ? 6 : 2)) continue;
+    const have = gimmicksPresent(L), twoSided = have.delete('twoSided');
+    if (!twoSided && (opts.needTwoSided || (wantTwo && at < twoUntil))) continue;
+    if (g2.every(g => have.has(g)) && [...have].every(g => g2.includes(g))){
+      L.gimmicks = [...have]; L.twoSided = twoSided; L.big = big; L.genInfo = { seed, diff, at, gims: g2, wantTwo, big }; return L; }
+  }
+  const L = prepare(descFromSpec(CAMPAIGN[1]), 1, [1, 2]); L.gimmicks = []; L.fallback = true; return L;
+}
+const GIM_CH = { split: 'S', prism: 'C', linked: 'L', portal: 'P', dichroic: 'D', sensor: 'W' };
+function boardCode(info){
+  const g = info.gims.map(x => GIM_CH[x]).sort().join('');
+  return `${info.big ? 'M' : 'S'}${info.diff}-${info.seed.toString(36)}-${info.at.toString(36)}-${g}${info.wantTwo ? '+' : ''}`.toUpperCase();
+}
+function fromBoardCode(code){
+  const m = /^([SM])([1-6])-([0-9A-Z]+)-([0-9A-Z]+)-([SCLPDW]*)(\+?)$/i.exec(String(code).trim().replace(/\s+/g, ''));
+  if (!m) return null;
+  const big = m[1].toUpperCase() === 'M', diff = +m[2], seed = parseInt(m[3], 36), at = parseInt(m[4], 36);
+  const rev = {}; for (const k in GIM_CH) rev[GIM_CH[k]] = k;
+  const gims = [...m[5].toUpperCase()].map(c => rev[c]); const wantTwo = m[6] === '+';
+  if (!isFinite(seed) || !isFinite(at)) return null;
+  const L = genOnce(seed, at, diff, gims, wantTwo, big); if (!L) return null;
+  const have = gimmicksPresent(L), twoSided = have.delete('twoSided');
+  L.gimmicks = [...have]; L.twoSided = twoSided; L.big = big; L.genInfo = { seed, diff, at, gims, wantTwo, big };
+  return L;
+}
+function tryGen(R, diff, gims, minPaths, big){
+  const has = g => gims.includes(g);
   const ri = (a, b) => a + Math.floor(R() * (b - a + 1)); const pick = a => a[Math.floor(R() * a.length)];
-  const H = diff <= 1 ? 1 : diff <= 3 ? 2 : 3;
-  const W = ri(4, diff >= 4 ? 6 : 5), D = ri(4, diff >= 4 ? 6 : 5);
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const H = big ? 3 : diff <= 1 ? 1 : diff <= 3 ? 2 : 3;
+  const W = big ? ri(6, 7) : ri(4, diff >= 4 ? 6 : 5) + (has('portal') || has('sensor') ? 1 : 0), D = big ? ri(6, 7) : ri(4, diff >= 4 ? 6 : 5);
   const blocks = [], occ = new Map(), lanes = new Set();
   const K = p => p.join(','); const inB = p => p[0] >= 0 && p[0] < W && p[1] >= 0 && p[1] < H && p[2] >= 0 && p[2] < D;
   const add = b => { occ.set(K(b.pos), b); blocks.push(b); return b; };
   const free = p => inB(p) && !occ.has(K(p)) && !lanes.has(K(p));
-  const dirs = H > 1 ? DIRV : DIRV.filter(d => d[1] === 0);
+  const dirs = H > 1 ? DIRV : DIRV.filter(d => d[1] === 0), hdirs = DIRV.filter(d => d[1] === 0);
   const randFree = () => { for (let i = 0; i < 60; i++){ const p = [ri(0, W - 1), ri(0, H - 1), ri(0, D - 1)]; if (free(p)) return p; } return null; };
-  const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  function walk(start, d, nM, endFn, mirrorsOut){
+  let portalLeft = has('portal') ? 1 : 0, reuseOK = false, curRec = null; const recs = [];
+  const laneAdd = q => { lanes.add(K(q)); if (curRec) curRec.lanes.push(q); };
+  const dMode = has('dichroic') ? (has('prism') ? 'sep' : 'cross') : null; let dLeft = dMode === 'cross' ? 1 : 0, crossOK = false; const dList = [];
+  // a dichroic cell is transparent for beams that contain none of its target colour
+  const passable = (o, color) => o && o.type === 'D' && color && (color & o.tc) === 0;
+  const blocked = (c, color) => occ.has(K(c)) && !passable(occ.get(K(c)), color);
+  // look straight ahead for a dichroic of another colour to pass through (crossing pattern)
+  function tryCross(cur, d, color){
+    const cells = []; let c = cur;
+    for (let k = 0; k < 4; k++){
+      c = vadd(c, d); if (!inB(c)) return null;
+      const o = occ.get(K(c));
+      if (o){ if (!passable(o, color)) return null; const q = vadd(c, d); if (!inB(q) || blocked(q, color)) return null; return { cells, cell: c }; }
+      cells.push(c);
+    }
+    return null;
+  }
+  // look straight ahead for an existing mirror whose *unused* face can turn this path
+  function tryReuse(cur, d, color){
+    const cells = []; let c = cur;
+    for (let k = 0; k < 5; k++){
+      c = vadd(c, d); if (!inB(c)) return null;
+      const o = occ.get(K(c));
+      if (passable(o, color)) continue;
+      if (o){
+        if (o.type !== 'M' || !o.sol || !o.sides) return null;
+        const n = o.sol, dn = vdot(d, n); if (dn === 0) return null;
+        const side = Math.sign(-dn); if (o.sides.has(side)) return null;
+        const e = vsub(d, [n[0] * dn, n[1] * dn, n[2] * dn]); const q = vadd(c, e);
+        if (!inB(q) || occ.has(K(q))) return null;
+        return { cells, cell: c, e, o, side };
+      }
+      cells.push(c);
+    }
+    return null;
+  }
+  function walk(start, d, nM, endFn, mirrorsOut, color){
     let cur = start;
     for (let m = 0; m <= nM; m++){
+      if (crossOK && dList.length && R() < 0.85){
+        const x = tryCross(cur, d, color); if (x){ for (const q of x.cells) laneAdd(q); cur = x.cell; }
+      }
+      if (m < nM && reuseOK){
+        const r = tryReuse(cur, d, color);
+        if (r && R() < 0.9){ for (const q of r.cells) laneAdd(q); r.o.sides.add(r.side); cur = r.cell; d = r.e; continue; }
+      }
       let done = false;
       for (const len of shuffle([0, 1, 1, 2, 2, 3])){
         let c = cur, ok = true; const cells = [];
-        for (let i = 0; i < len; i++){ c = vadd(c, d); if (!inB(c) || occ.has(K(c))){ ok = false; break; } cells.push(c); }
+        for (let i = 0; i < len; i++){ c = vadd(c, d); if (!inB(c) || blocked(c, color)){ ok = false; break; } cells.push(c); }
         if (!ok) continue;
         const nx = vadd(c, d); if (!free(nx)) continue;
         if (m < nM){
+          if (portalLeft && d[1] === 0 && R() < 0.5){
+            const fA = R() < 0.5 ? d : vneg(d), dd = vdot(d, fA); let placed = false;
+            for (let t = 0; t < 30 && !placed; t++){
+              const bp = randFree(); if (!bp || veq(bp, nx) || cells.some(q => veq(q, bp))) continue;
+              const fB = pick(hdirs), out = [fB[0] * dd, 0, fB[2] * dd], q = vadd(bp, out);
+              if (!inB(q) || occ.has(K(q)) || veq(q, nx)) continue;
+              for (const q2 of cells) laneAdd(q2);
+              add({ type: 'A', pos: nx, fixed: true, sol: fA, pair: 1 }); add({ type: 'A', pos: bp, fixed: true, sol: fB, pair: 1 });
+              portalLeft--; cur = bp; d = out; placed = true;
+            }
+            if (placed){ done = true; break; }
+          }
           const e = shuffle(dirs.filter(v => vdot(v, d) === 0)).find(v => { const q = vadd(nx, v); return inB(q) && !occ.has(K(q)); });
           if (!e) continue;
-          for (const q of cells) lanes.add(K(q));
-          const mb = add({ type: 'M', pos: nx, fixed: false, sol: vsub(d, e), fwdIn: vneg(e) });
+          for (const q of cells) laneAdd(q);
+          if (dLeft && !crossOK && [1, 2, 4].includes(color) && (R() < 0.5 || m === nM - 1)){   // this turn becomes a dichroic
+            dList.push(add({ type: 'D', pos: nx, fixed: false, sol: vsub(d, e), tc: color })); dLeft--; cur = nx; d = e; done = true; break;
+          }
+          const mb = add({ type: 'M', pos: nx, fixed: false, sol: vsub(d, e), fwdIn: vneg(e), sides: new Set([-1]) });
           if (mirrorsOut) mirrorsOut.push(mb);
           cur = nx; d = e;
-        } else { for (const q of cells) lanes.add(K(q)); endFn(nx, d); }
+        } else { for (const q of cells) laneAdd(q); endFn(nx, d); }
         done = true; break;
       }
       if (!done) return false;
     }
     return true;
   }
-  const emitterEnd = c => (cell, d) => add({ type: 'E', pos: cell, fixed: true, sol: vneg(d), color: c });
+  const emitterEnd = c => (cell, d) => { const e = add({ type: 'E', pos: cell, fixed: true, sol: vneg(d), color: c }); if (curRec) curRec.emitter = e; return e; };
   const goalEnd = c => (cell) => add({ type: 'G', pos: cell, fixed: true, color: c });
-  const nMir = () => ri(diff <= 1 ? 1 : 2, diff <= 2 ? 2 : diff <= 4 ? 3 : 4);
+  const nMir = () => big ? ri(3, 5) : ri(diff <= 1 ? 1 : 2, diff <= 2 ? 2 : diff <= 4 ? 3 : 4);
   const plan = [];
-  if (diff <= 2) plan.push('path');
-  else if (diff === 3) plan.push('split');
-  else if (diff === 4) plan.push(R() < 0.5 ? 'prism2' : 'split', 'path');
-  else if (diff === 5) plan.push('prism2', R() < 0.5 ? 'split' : 'path');
-  else plan.push('prism3', 'split');
+  if (has('prism')) plan.push(dMode === 'sep' ? 'prismSep' : diff >= 6 ? 'prism3' : 'prism2');
+  if (has('split')) plan.push('split');
+  const want = Math.max(minPaths || 1, big ? 3 : diff >= 4 || dMode === 'cross' ? 2 : 1);   // a 2nd light path lets mirrors be used on both faces / cross a dichroic
+  while (plan.length < want) plan.push('path');
+  if (has('sensor') && !plan.includes('path')) plan.push('path');
   const usedColors = [];
-  for (const kind of plan){
+  for (let oi = 0; oi < plan.length; oi++){
+    const kind = plan[oi]; reuseOK = oi > 0; crossOK = oi > 0;
     const g = randFree(); if (!g) return null;
     if (kind === 'path' || kind === 'split'){
       const c = pick([1, 2, 4].filter(x => !usedColors.includes(x)).concat(usedColors.length > 2 ? [1] : []));
       usedColors.push(c);
       add({ type: 'G', pos: g, fixed: true, color: c });
       const mirrors = [];
-      if (!walk(g, pick(dirs), nMir(), emitterEnd(c), mirrors)) return null;
+      curRec = { kind, lanes: [], mirrors, emitter: null }; recs.push(curRec);
+      const okW = walk(g, pick(dirs), nMir(), emitterEnd(c), mirrors, c); curRec = null;
+      if (!okW) return null;
       if (kind === 'split'){
-        if (!mirrors.length) return null;
-        const sp = pick(mirrors); sp.type = 'S';
-        if (!walk(sp.pos, sp.fwdIn, ri(0, 2), goalEnd(c))) return null;
+        const cand = mirrors.filter(m => m.type === 'M' && m.sides.size === 1); if (!cand.length) return null;
+        const sp = pick(cand); sp.type = 'S';
+        if (!walk(sp.pos, sp.fwdIn, ri(0, 2), goalEnd(c), null, c)) return null;
+      }
+    } else if (kind === 'prismSep'){
+      // separation: emitters → prism → (mix) → dichroic → target colour turns, the rest goes straight
+      const pair = pick([[1, 2], [2, 4], [1, 4]]); const [a, b2] = R() < 0.5 ? pair : [pair[1], pair[0]];
+      const dp = randFree(); if (!dp) return null;
+      const din = pick(dirs), rr = pick(dirs.filter(v => vdot(v, din) === 0));
+      add({ type: 'D', pos: dp, fixed: false, sol: vsub(din, rr), tc: a });
+      if (!walk(dp, rr, ri(0, 1), goalEnd(a), null, a)) return null;
+      if (!walk(dp, din, ri(0, 1), goalEnd(b2), null, b2)) return null;
+      let prism = null;
+      if (!walk(dp, vneg(din), ri(0, 1), (cell, d) => { prism = add({ type: 'P', pos: cell, fixed: false, sol: vneg(d) }); }, null, a | b2)) return null;
+      const used = [];
+      for (const c of [a, b2]){
+        const opts = dirs.filter(e => !veq(e, prism.sol) && !used.some(u => veq(u, e)));
+        if (!opts.length) return null; const e = pick(opts); used.push(e);
+        if (!walk(prism.pos, e, ri(1, 2), emitterEnd(c), null, c)) return null;
       }
     } else {
       const cols = kind === 'prism3' ? [1, 2, 4] : pick([[1, 2], [2, 4], [1, 4]]);
-      const mix = cols.reduce((a, b) => a | b, 0);
-      add({ type: 'G', pos: g, fixed: true, color: mix });
+      add({ type: 'G', pos: g, fixed: true, color: cols.reduce((a, b) => a | b, 0) });
       let prism = null;
-      if (!walk(g, pick(dirs), ri(0, 2), (cell, d) => { prism = add({ type: 'P', pos: cell, fixed: false, sol: vneg(d) }); })) return null;
+      if (!walk(g, pick(dirs), ri(0, 2), (cell, d) => { prism = add({ type: 'P', pos: cell, fixed: false, sol: vneg(d) }); }, null, cols.reduce((a, b) => a | b, 0))) return null;
       const used = [];
       for (const c of cols){
         const opts = dirs.filter(e => !veq(e, prism.sol) && !used.some(u => veq(u, e)));
         if (!opts.length) return null; const e = pick(opts); used.push(e);
-        if (!walk(prism.pos, e, ri(1, diff >= 6 ? 3 : 2), emitterEnd(c))) return null;
+        if (!walk(prism.pos, e, ri(1, diff >= 6 ? 3 : 2), emitterEnd(c), null, c)) return null;
       }
     }
   }
-  const nDecoy = ri(diff >= 3 ? 1 : 0, Math.min(3, diff));
+  /* ---- light-sensitive switch (single stage only: one sensor drives one output, so it can never chain or jam in the solution)
+     the output is attached to a finished light path; the sensor gets its own independent light path built afterwards. */
+  let sensorKind = null;
+  if (has('sensor')){
+    const main = recs.find(r => r.kind === 'path'); if (!main) return null;
+    const RES = { type: 'X' };                     // reserved cell: rails / destinations stay empty
+    const others = new Set(recs.filter(r => r !== main).flatMap(r => r.lanes.map(K)));
+    const kinds = shuffle((big ? ['gate', 'activate'] : ['gate', 'activate', 'slide', 'lift']).filter(k => k !== 'lift' || H > 1));   // MONUMENT: monotone outputs only
+    for (const kind of kinds){
+      if (kind === 'gate'){
+        const cand = shuffle(main.lanes.filter(q => !others.has(K(q)) && !occ.has(K(q))));
+        if (!cand.length) continue;
+        add({ type: 'T', pos: cand[0], fixed: true, gid: 1 }); sensorKind = kind; break;
+      }
+      if (kind === 'activate'){ if (!main.emitter) continue; main.emitter.act = 1; sensorKind = kind; break; }
+      // movers: a mirror of the main path rests elsewhere and moves into its working cell while the sensor is lit
+      const mbs = shuffle(main.mirrors.filter(m => m.type === 'M' && m.sides && m.sides.size === 1));
+      let done = false;
+      for (const mb of mbs){
+        const opts = kind === 'slide' ? shuffle(hdirs.flatMap(h => [1, 2].map(n => [h, n]))) : shuffle([[[0, 1, 0], 1], [[0, -1, 0], 1]]);
+        for (const [h, n] of opts){
+          const cells = []; let ok = true;
+          for (let i = 1; i <= n; i++){ const c = vadd(mb.pos, h.map(x => x * i)); if (!free(c)){ ok = false; break; } cells.push(c); }
+          if (!ok) continue;
+          const target = mb.pos, rest = cells[cells.length - 1];
+          occ.delete(K(target)); mb.mv = { gid: 1, to: target.slice() }; mb.pos = rest; occ.set(K(rest), mb);
+          occ.set(K(target), RES); for (const c of cells.slice(0, -1)) occ.set(K(c), RES);
+          done = true; break;
+        }
+        if (done) break;
+      }
+      if (done){ sensorKind = kind; break; }
+    }
+    if (!sensorKind) return null;
+    // the sensor's own light path: built after the outputs, never through reserved cells or moving blocks
+    const np = randFree(); if (!np) return null;
+    add({ type: 'N', pos: np, fixed: true, gid: 1 });
+    reuseOK = false; crossOK = false;
+    if (!walk(np, pick(dirs), ri(1, 2), emitterEnd(pick([1, 2, 4])), null, 0)) return null;
+  }
+  if (has('linked')){
+    const cand = shuffle(blocks.filter(b => b.type === 'M' && b.sol && !b.mv));
+    let pair = null;
+    for (let i = 0; i < cand.length && !pair; i++) for (let j = i + 1; j < cand.length; j++)
+      if (hingeAxis(cand[i].sol) === hingeAxis(cand[j].sol)){ pair = [cand[i], cand[j]]; break; }
+    if (!pair) return null;
+    pair[0].link = pair[1].link = 1;
+  }
+  const nDecoy = big ? ri(2, 4) : ri(diff >= 3 ? 1 : 0, Math.min(2, diff));
   for (let i = 0; i < nDecoy; i++){ const p = randFree(); if (p) add({ type: 'M', pos: p, fixed: false, sol: null }); }
-  const nWall = ri(1, 2 + Math.floor(diff / 2));
+  const nWall = big ? ri(3, 6) : ri(1, 2 + Math.floor(diff / 2));
   for (let i = 0; i < nWall; i++){ const p = randFree(); if (p) add({ type: 'W', pos: p, fixed: true }); }
-  return { size: [W, H, D], blocks };
+  return { size: [W, H, D], blocks, sensorKind };
 }
 
 /* =====================================================================
@@ -572,8 +994,12 @@ const MAT = {
   glass: new THREE.MeshPhysicalMaterial({ color: 0xfbfcfd, transmission: 1, roughness: 0.32, ior: 1.5, thickness: 0.7, metalness: 0,
     attenuationColor: new THREE.Color(0xe9f0f3), attenuationDistance: 2.5, specularIntensity: 1, envMapIntensity: 1.1 })
 };
-MAT.glassClear = MAT.glass.clone(); MAT.glassClear.roughness = 0.16;
+MAT.glassSplit = MAT.glass.clone(); Object.assign(MAT.glassSplit, { roughness: 0.04, thickness: 0.25, attenuationDistance: 8, depthWrite: false });   // let the inner film draw through
+if (LOWPOWER){ // phones: replace the transmission pass (heaviest effect) with plain translucent glass
+  for (const m of [MAT.glass, MAT.glassSplit]){ m.transmission = 0; m.transparent = true; m.opacity = m === MAT.glass ? 0.52 : 0.32; m.depthWrite = false; m.needsUpdate = true; } }
+MAT.metalEdge = new THREE.MeshStandardMaterial({ color: 0x3c3f44, metalness: 0.7, roughness: 0.3 });
 const edgeMat = new THREE.LineBasicMaterial({ color: 0x8e8a84, transparent: true, opacity: 0.45 });
+const edgeMatFine = new THREE.LineBasicMaterial({ color: 0x8e8a84, transparent: true, opacity: 0.3 });
 
 /* =====================================================================
    Geometry kit
@@ -599,7 +1025,22 @@ const GEO = {
   diag: new THREE.BoxGeometry(0.74 * Math.SQRT2 * 0.95, 0.7, 0.018)
 };
 const GEDGE = { glassCube: new THREE.EdgesGeometry(new THREE.BoxGeometry(0.78, 0.78, 0.78)), diag: new THREE.EdgesGeometry(new THREE.BoxGeometry(0.74 * Math.SQRT2 * 0.95, 0.7, 0.018)) };
-GEO.notch = new THREE.BoxGeometry(0.05, 0.012, 0.05);
+const FILM_W = 0.74 * Math.SQRT2 * 0.95, FILM_H = 0.7, PLATE_W = S * Math.SQRT2 * 0.9, PLATE_H = S * 0.92;
+Object.assign(GEO, {
+  film: new THREE.PlaneGeometry(FILM_W, FILM_H),
+  filmEdgeH: new THREE.BoxGeometry(FILM_W, 0.018, 0.018), filmEdgeV: new THREE.BoxGeometry(0.018, FILM_H, 0.018),
+  sensorPed: new RoundedBoxGeometry(0.46, 0.32, 0.46, 2, 0.03), sensorOrb: new THREE.SphereGeometry(0.17, 24, 16), sensorCore: new THREE.SphereGeometry(0.07, 16, 12),
+  pillar: new RoundedBoxGeometry(0.8, 0.86, 0.8, 2, 0.03), pillarJoint: new THREE.BoxGeometry(0.806, 0.008, 0.806),
+  archPillar: new RoundedBoxGeometry(0.2, 0.86, 0.34, 2, 0.025), archLintel: new RoundedBoxGeometry(0.84, 0.2, 0.34, 2, 0.025),
+  keystone: new RoundedBoxGeometry(0.14, 0.13, 0.06, 1, 0.01),
+  archGlowV: new THREE.BoxGeometry(0.008, 0.62, 0.3), archGlowH: new THREE.BoxGeometry(0.44, 0.008, 0.3),
+  glyphBar: new THREE.BoxGeometry(0.012, 0.006, 0.1), glyphDot: new THREE.CylinderGeometry(0.02, 0.02, 0.006, 12),
+  ringEng2: new THREE.TorusGeometry(0.31, 0.006, 6, 48),
+  shutter: new RoundedBoxGeometry(0.6, 0.2, 0.05, 1, 0.012),
+  plate: new THREE.BoxGeometry(PLATE_W, PLATE_H, 0.016), plateClip: new RoundedBoxGeometry(0.1, 0.12, 0.07, 1, 0.015),
+  column: new RoundedBoxGeometry(0.8, 1, 0.8, 2, 0.03), symDecal: new THREE.PlaneGeometry(0.17, 0.17)
+});
+GEDGE.plate = new THREE.EdgesGeometry(GEO.plate);
 const diagLineMat = new THREE.LineBasicMaterial({ color: 0x2f2d2b, transparent: true, opacity: 0.9 });
 GEO.crystal.scale(1, 1.5, 1);
 
@@ -666,7 +1107,7 @@ function drawBeams(segs){
 }
 
 /* ---------- floating light motes ---------- */
-const MOTES = LOWPOWER ? 110 : 220;
+const MOTES = LOWPOWER ? 70 : 220;
 const moteGeo = new THREE.BufferGeometry();
 const mPos = new Float32Array(MOTES * 3), mCol = new Float32Array(MOTES * 3), mA = new Float32Array(MOTES), mVel = new Float32Array(MOTES * 3), mLife = new Float32Array(MOTES), mMax = new Float32Array(MOTES);
 moteGeo.setAttribute('position', new THREE.BufferAttribute(mPos, 3)); moteGeo.setAttribute('aColor', new THREE.BufferAttribute(mCol, 3)); moteGeo.setAttribute('aA', new THREE.BufferAttribute(mA, 1));
@@ -692,7 +1133,7 @@ function updateMotes(dt){
     mA[i] = Math.sin(clamp(k, 0, 1) * Math.PI) * 0.9;
   }
   moteGeo.attributes.position.needsUpdate = true; moteGeo.attributes.aA.needsUpdate = true;
-  if (moteSources.length && Math.random() < dt * (LOWPOWER ? 18 : 32)){ const s = moteSources[(Math.random() * moteSources.length) | 0]; spawnMote(s.p, s.c); }
+  if (moteSources.length && Math.random() < dt * (LOWPOWER ? 12 : 32) * (level && level.big ? 0.6 : 1)){ const s = moteSources[(Math.random() * moteSources.length) | 0]; spawnMote(s.p, s.c); }
 }
 
 /* ---------- inner point lights (pool) ---------- */
@@ -741,6 +1182,23 @@ const snd = {
   clear(){ if (!actx) return; const t0 = actx.currentTime + 0.1; const g = actx.createGain(); g.gain.value = 0.5; g.connect(bus); const dry = actx.createGain(); dry.gain.value = 0.3; dry.connect(master);
     [261.63, 329.63, 392, 493.88, 587.33, 783.99, 987.77].forEach((f, i) => { const t = t0 + i * 0.11;
       for (const o of [g, dry]){ osc('sine', f, t, 0.35, 0.09, 3.6, o); osc('triangle', f * 0.5, t, 0.5, 0.035, 3.2, o); osc('sine', f * 2, t, 0.01, 0.03, 1.2, o); } }); },
+  grind(dur){ if (!actx) return; const t = actx.currentTime;   // ゴゴゴ… (filtered low noise + rumble) …コツン
+    nz(t, dur, 0.3, 'lowpass', 120, 260, 3, master, dur * 0.35); nz(t, dur, 0.14, 'bandpass', 75, 60, 4, master, 0.05);
+    osc('sawtooth', 36, t, 0.08, 0.05, dur, master, 29);
+    const t2 = t + dur; const d = actx.createGain(); d.connect(master); const r = actx.createGain(); r.gain.value = 0.25; r.connect(bus);
+    osc('sine', 120, t2, 0.002, 0.5, 0.14, d, 62); osc('sine', 120, t2, 0.002, 0.15, 0.12, r, 62); nz(t2, 0.04, 0.18, 'bandpass', 900, null, 1, d); },
+  slideHeavy(dur){ if (!actx) return; const t = actx.currentTime;   // ズズッ… (heavy stone sliding) …コツン
+    nz(t, dur * 0.45, 0.26, 'bandpass', 380, 210, 2, master, 0.03); nz(t + dur * 0.4, dur * 0.5, 0.2, 'bandpass', 300, 160, 2, master, 0.03);
+    osc('sawtooth', 48, t, 0.04, 0.05, dur, master, 36);
+    const t2 = t + dur; const d = actx.createGain(); d.connect(master); const r = actx.createGain(); r.gain.value = 0.22; r.connect(bus);
+    osc('sine', 150, t2, 0.002, 0.45, 0.12, d, 80); osc('sine', 150, t2, 0.002, 0.14, 0.1, r, 80); nz(t2, 0.035, 0.16, 'bandpass', 1100, null, 1, d); },
+  activate(pitch){ if (!actx) return; const t = actx.currentTime; const pm = pitch || 1;   // quiet resonance as a light source wakes (rises along a relay)
+    const g = actx.createGain(); g.gain.value = 0.5; g.connect(bus);
+    [[220, 0.06], [330, 0.05], [440, 0.035], [659.25, 0.02]].forEach(([f, a], i) => { osc('sine', f * pm, t + i * 0.05, 0.25, a, 1.8, g); osc('sine', f * pm * 1.003, t + i * 0.05, 0.3, a * 0.6, 1.6, g); });
+    nz(t, 0.6, 0.02, 'bandpass', 2400, 5200, 6, g, 0.2); },
+  deactivate(){ if (!actx) return; const t = actx.currentTime; osc('sine', 440, t, 0.01, 0.05, 0.35, bus, 220); },
+  jam(){ if (!actx) return; const t = actx.currentTime;   // stone grinding against stone, three short thuds
+    for (let i = 0; i < 3; i++){ nz(t + i * 0.11, 0.08, 0.2, 'lowpass', 220, 120, 2, master); osc('sine', 70, t + i * 0.11, 0.003, 0.25, 0.07, master, 50); } },
   tick(){ if (!actx) return; const t = actx.currentTime; osc('sine', 1900, t, 0.001, 0.05, 0.04, master); },
   select(){ if (!actx) return; const t = actx.currentTime; osc('sine', 880, t, 0.002, 0.06, 0.12, master); osc('sine', 1320, t + 0.03, 0.002, 0.04, 0.15, bus); }
 };
@@ -751,14 +1209,51 @@ setMuted(muted);
    Level building
    ===================================================================== */
 let level = null, levelGroup = null, mode = 'campaign', stageIdx = 0, moves = 0, busy = false, cleared = false;
-let sim = null, selected = null, selFrame = null, selGuides = null;
+let lastInfoBlock = null;
+let sim = null, selected = null, selFrame = null, selFrames2 = [], selGuides = null;
+let symbolsOn = !!save.symbols;
 function cellCenter(p, out){ const [W, , D] = level.size; return out.set(p[0] - (W - 1) / 2, p[1] + 0.5, p[2] - (D - 1) / 2); }
-function disposeTree(o){ o.traverse(n => { if (n.userData.own){ n.geometry && n.geometry.dispose(); n.material && n.material.dispose && n.material.dispose(); } }); }
+function disposeTree(o){ o.traverse(n => { if (n.userData.ownGeo) n.geometry.dispose(); if (n.userData.own){ n.geometry && n.geometry.dispose(); n.material && n.material.dispose && n.material.dispose(); } }); }
+
+/* --- monochrome symbol sprites (△○□) --- */
+const symMats = {};
+function symMat(m){
+  if (symMats[m]) return symMats[m];
+  const bits = [1, 2, 4].filter(c => m & c), cw = 96, c = document.createElement('canvas'); c.width = cw * bits.length; c.height = cw;
+  const g = c.getContext('2d'); g.lineJoin = 'round';
+  bits.forEach((b, i) => { const x = i * cw + cw / 2, y = cw / 2, r = 26;
+    const path = () => { g.beginPath();
+      if (b === 1){ g.moveTo(x, y - r); g.lineTo(x + r * 0.95, y + r * 0.7); g.lineTo(x - r * 0.95, y + r * 0.7); g.closePath(); }
+      else if (b === 2) g.arc(x, y, r * 0.85, 0, TAU);
+      else g.rect(x - r * 0.78, y - r * 0.78, r * 1.56, r * 1.56); };
+    path(); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 13; g.stroke();
+    path(); g.strokeStyle = '#2a2927'; g.lineWidth = 5; g.stroke(); });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return (symMats[m] = new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }));
+}
+function symSprite(m, y){
+  const sp = new THREE.Sprite(symMat(m)); const n = [1, 2, 4].filter(c => m & c).length;
+  sp.scale.set(0.2 * n, 0.2, 1); sp.position.y = y; sp.renderOrder = 7; sp.visible = symbolsOn; sp.userData.sym = true; sp.userData.mask = m;
+  return sp;
+}
+function setSymMask(sp, m){ sp.material = symMat(m); sp.scale.set(0.2 * [1, 2, 4].filter(c => m & c).length, 0.2, 1); sp.userData.mask = m; }
+
+/* --- engraved pair glyphs on plinths (style: 'bar' gate pairs, 'ring' linked mirrors, 'dot' portals) --- */
+function engrave(g, style, id, yaw){
+  const grp = new THREE.Group(); grp.position.y = -0.428; grp.rotation.y = yaw || 0; g.add(grp);
+  const n = Math.max(1, id | 0);
+  if (style === 'ring'){ const r = new THREE.Mesh(GEO.ringEng2, MAT.engrave); r.rotation.x = Math.PI / 2; grp.add(r); }
+  for (let i = 0; i < n; i++){
+    const off = (i - (n - 1) / 2) * 0.07;
+    const m = new THREE.Mesh(style === 'bar' ? GEO.glyphBar : GEO.glyphDot, MAT.dark); m.position.set(off, 0.002, 0.355); grp.add(m);
+  }
+  return grp;
+}
 
 function makeBlockObj(b){
   const g = new THREE.Group(); const body = new THREE.Group(); g.add(body);
   const parts = { body };
-  const mesh = (geo, mat, cast = true) => { const m = new THREE.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; m.userData.block = b; body.add(m); return m; };
+  const mesh = (geo, mat, cast = true, parent = body) => { const m = new THREE.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = true; m.userData.block = b; parent.add(m); return m; };
   if (b.type === 'W'){ mesh(GEO.cube, MAT.stoneWarm); }
   else if (b.type === 'E'){
     mesh(GEO.cube, MAT.stone);
@@ -766,27 +1261,49 @@ function makeBlockObj(b){
     const col = new THREE.Color(CCSS[b.color]);
     const slitM = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: col, emissiveIntensity: 2.2, roughness: 0.4 }); const slit = mesh(GEO.slit, slitM, false); slit.position.z = S / 2 + 0.004; slit.userData.own = true;
     const beadM = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.6, roughness: 0.25 }); const bead = mesh(GEO.bead, beadM, false); bead.position.set(0, S / 2 + 0.03, S / 2 - 0.16); bead.userData.own = true;
+    parts.sym = symSprite(b.color, 0.66); g.add(parts.sym);
+    parts.slitM = slitM; parts.beadM = beadM;
+    if (b.act){ // dormant emitter: a stone shutter closes the slit until its sensor is lit
+      const sh = mesh(GEO.shutter, MAT.stoneWarm, true); sh.position.z = S / 2 + 0.03; parts.shutter = sh; engrave(g, 'bar', b.act); }
+  }
+  else if (b.type === 'D'){
+    // dichroic: bare, faintly tinted interference glass plate held by small stone clips (turns with the plate)
+    const tint = new THREE.Color(CCSS[b.tc]).lerp(new THREE.Color(0xffffff), 0.5);
+    const pm = new THREE.MeshPhysicalMaterial({ color: tint, transparent: true, opacity: 0.42, roughness: 0.12, metalness: 0, side: THREE.DoubleSide, depthWrite: false,
+      iridescence: 0.9, iridescenceIOR: 1.35, iridescenceThicknessRange: [180, 520], emissive: new THREE.Color(0), emissiveIntensity: 0, envMapIntensity: 1.2 });
+    const plate = new THREE.Group(); plate.rotation.y = Math.PI / 4; body.add(plate);
+    const pl = mesh(GEO.plate, pm, false, plate); pl.userData.own = true; pl.renderOrder = 3;
+    plate.add(new THREE.LineSegments(GEDGE.plate, plateEdgeMat));
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]){ const c = mesh(GEO.plateClip, MAT.stone, true, plate); c.position.set(sx * (PLATE_W / 2 - 0.02), sy * (PLATE_H / 2 - 0.05), 0); }
+    parts.coreM = pm;
+    parts.sym = symSprite(b.tc, 0.66); g.add(parts.sym);
+    const dec = new THREE.Mesh(GEO.symDecal, engraveSymMat(b.tc)); dec.rotation.x = -Math.PI / 2; dec.position.set(0, -0.427, 0.31); g.add(dec);   // always-on engraved symbol
   }
   else if (b.type === 'M'){
+    // opaque stone frame + fully reflective pane
     const pane = mesh(GEO.pane, MAT.mirror); const fr = new THREE.Group(); fr.rotation.y = Math.PI / 4; body.add(fr); pane.rotation.y = Math.PI / 4;
-    for (const s of [-1, 1]){ const h = new THREE.Mesh(GEO.frameH, MAT.stone); h.position.y = s * (S / 2 - 0.035); h.castShadow = h.receiveShadow = true; h.userData.block = b; fr.add(h);
-      const v = new THREE.Mesh(GEO.frameV, MAT.stone); v.position.x = s * (S * Math.SQRT2 / 2 - 0.035); v.castShadow = v.receiveShadow = true; v.userData.block = b; fr.add(v); }
+    for (const s of [-1, 1]){ const h = mesh(GEO.frameH, MAT.stone, true, fr); h.position.y = s * (S / 2 - 0.035);
+      const v = mesh(GEO.frameV, MAT.stone, true, fr); v.position.x = s * (S * Math.SQRT2 / 2 - 0.035); }
   }
-  else if (b.type === 'S' || b.type === 'P'){
-    const gl = mesh(GEO.glassCube, MAT.glass, false);
-    const ed = new THREE.LineSegments(GEDGE.glassCube, edgeMat); body.add(ed);
-    const coreM = new THREE.MeshStandardMaterial({ color: 0xf2f0ec, emissive: new THREE.Color(0), emissiveIntensity: 0, roughness: 0.35, metalness: 0.1 }); coreM.userData = {};
-    if (b.type === 'S'){
-      gl.material = MAT.glassClear;
-      coreM.color.set(0x8e9aa6); coreM.metalness = 0.7; coreM.roughness = 0.16;
-      const dg = mesh(GEO.diag, coreM, false); dg.rotation.y = Math.PI / 4; dg.userData.own = true; parts.core = dg;
-      const ol = new THREE.LineSegments(GEDGE.diag, diagLineMat); ol.rotation.y = Math.PI / 4; body.add(ol);
-    }
-    else {
-      for (const s of [-1, 1]){ const h = mesh(GEO.collarH, MAT.stone); h.position.set(0, s * 0.285, 0.42); const v = mesh(GEO.collarV, MAT.stone); v.position.set(s * 0.285, 0, 0.42); }
-      const c = mesh(GEO.core, coreM, false); c.userData.own = true; parts.core = c;
-    }
-    parts.coreM = coreM; parts.glass = gl;
+  else if (b.type === 'S'){
+    // clear glass cube + thin bluish half-mirror film, outlined by fine metal edges (reads from any angle)
+    mesh(GEO.glassCube, MAT.glassSplit, false);
+    body.add(new THREE.LineSegments(GEDGE.glassCube, edgeMatFine));
+    const filmM = new THREE.MeshStandardMaterial({ color: 0xb4cde2, metalness: 0.8, roughness: 0.1, transparent: true, opacity: 0.62, side: THREE.DoubleSide, depthWrite: false,
+      emissive: new THREE.Color(0), emissiveIntensity: 0 });
+    const film = new THREE.Group(); film.rotation.y = Math.PI / 4; body.add(film);
+    const f = mesh(GEO.film, filmM, false, film); f.userData.own = true; f.renderOrder = 3;
+    for (const s of [-1, 1]){ const h = mesh(GEO.filmEdgeH, MAT.metalEdge, false, film); h.position.y = s * FILM_H / 2;
+      const v = mesh(GEO.filmEdgeV, MAT.metalEdge, false, film); v.position.x = s * FILM_W / 2; }
+    parts.coreM = filmM;
+  }
+  else if (b.type === 'P'){
+    mesh(GEO.glassCube, MAT.glass, false);
+    body.add(new THREE.LineSegments(GEDGE.glassCube, edgeMat));
+    for (const s of [-1, 1]){ const h = mesh(GEO.collarH, MAT.stone); h.position.set(0, s * 0.285, 0.42); const v = mesh(GEO.collarV, MAT.stone); v.position.set(s * 0.285, 0, 0.42); }
+    const coreM = new THREE.MeshStandardMaterial({ color: 0xf2f0ec, emissive: new THREE.Color(0), emissiveIntensity: 0, roughness: 0.35, metalness: 0.1 });
+    const c = mesh(GEO.core, coreM, false); c.userData.own = true; parts.coreM = coreM;
+    parts.sym = symSprite(7, 0.66); parts.sym.visible = false; g.add(parts.sym);
   }
   else if (b.type === 'G'){
     const col = new THREE.Color(CCSS[b.color]);
@@ -797,22 +1314,69 @@ function makeBlockObj(b){
     const ringM = new THREE.MeshStandardMaterial({ color: b.color === 7 ? 0xfafafa : col, roughness: 0.45, metalness: 0.05, emissive: col, emissiveIntensity: 0.12 });
     const ring = new THREE.Mesh(GEO.ring, ringM); ring.rotation.x = Math.PI / 2; ring.position.y = -0.36; ring.userData.own = true; g.add(ring);
     Object.assign(parts, { crystal: cr, core, coreM, ring });
+    parts.sym = symSprite(b.color, 0.98); g.add(parts.sym);
+  }
+  else if (b.type === 'N'){
+    // small frosted-glass light receiver set into a stone pedestal
+    const ped = mesh(GEO.sensorPed, MAT.stone); ped.position.y = -0.28;
+    mesh(GEO.sensorOrb, MAT.glass, false);
+    const coreM = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: new THREE.Color(0xffffff), emissiveIntensity: 0, roughness: 0.3 });
+    const core = mesh(GEO.sensorCore, coreM, false); core.userData.own = true; parts.coreM = coreM;
+    engrave(g, 'bar', b.gid);
+  }
+  else if (b.type === 'T'){
+    // matte concrete monolith with fine horizontal joints
+    const p = mesh(GEO.pillar, MAT.stoneWarm);
+    for (const y of [-0.16, 0.2]){ const j = mesh(GEO.pillarJoint, MAT.engrave, false); j.position.y = y; }
+    engrave(g, 'bar', b.gid); b.openK = 0; b.gateOpen = 0;
+  }
+  else if (b.type === 'A'){
+    // hollow concrete arch; keystone marks the front (local +Z)
+    for (const s of [-1, 1]){ const pl = mesh(GEO.archPillar, MAT.stone); pl.position.x = s * 0.32; }
+    const top = mesh(GEO.archLintel, MAT.stone); top.position.y = 0.32;
+    const key = mesh(GEO.keystone, MAT.stoneWarm); key.position.set(0, 0.33, 0.19);
+    const glowM = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: new THREE.Color(0xffffff), emissiveIntensity: 0, roughness: 0.5 });
+    for (const s of [-1, 1]){ const st = mesh(GEO.archGlowV, glowM, false); st.position.set(s * 0.218, -0.1, 0); }
+    const st = mesh(GEO.archGlowH, glowM, false); st.position.set(0, 0.218, 0);
+    parts.coreM = glowM; glowM.userData.own = true;
+    const f = mvec(ORIS[b.ori], Z0); engrave(g, 'dot', b.pair, Math.atan2(f[0], f[2]));
+    if (b.act) engrave(g, 'bar', b.act, Math.atan2(f[0], f[2]) + Math.PI);
+    const chev = new THREE.Group(); chev.rotation.y = Math.atan2(f[0], f[2]); chev.position.y = -0.426; g.add(chev);
+    for (const s of [-1, 1]){ const c = new THREE.Mesh(GEO.glyphBar, MAT.dark); c.position.set(s * 0.035, 0, 0.26); c.rotation.y = s * 0.7; chev.add(c); }
   }
   // plinth (does not rotate)
   const pl = new THREE.Mesh(GEO.plinth, MAT.plinth); pl.position.y = -0.465; pl.castShadow = pl.receiveShadow = true; pl.userData.block = b; g.add(pl);
   if (!b.fixed){ const e = new THREE.Mesh(GEO.ringEng, MAT.engrave); e.rotation.x = Math.PI / 2; e.position.y = -0.428; g.add(e); }
+  if (b.link) engrave(g, 'ring', b.link);
+  if (b.mv) engrave(g, 'bar', b.mv.gid, Math.PI);
   if (b.pos[1] > 0){
     const lg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -0.5, 0), new THREE.Vector3(0, -0.5 - b.pos[1], 0)]);
     const ln = new THREE.Line(lg, new THREE.LineDashedMaterial({ color: 0x77736d, dashSize: 0.06, gapSize: 0.06, transparent: true, opacity: 0.45 }));
     ln.computeLineDistances(); ln.userData.own = true; g.add(ln);
   }
   body.quaternion.copy(ORI_QUAT[b.ori]);
-  b.obj = g; b.parts = parts; b.floatT = Math.random() * TAU; b.lit = 0;
+  b.obj = g; b.parts = parts; b.floatT = Math.random() * TAU; b.lit = 0; b.targetLit = parts.coreM ? 0 : null;
   return g;
 }
+const engraveLineMat = new THREE.LineDashedMaterial({ color: 0x55524d, dashSize: 0.05, gapSize: 0.04, transparent: true, opacity: 0.4 });
+const plateEdgeMat = new THREE.LineBasicMaterial({ color: 0x8a8680, transparent: true, opacity: 0.6 });
+const railMat = new THREE.MeshStandardMaterial({ color: 0x3a3835, roughness: 0.9 });
+const targetMat = new THREE.LineDashedMaterial({ color: 0x3a3835, dashSize: 0.07, gapSize: 0.05, transparent: true, opacity: 0.55 });
+const engSymMats = {};
+function engraveSymMat(m){ // dark engraved symbol, always visible (independent of the symbol toggle)
+  if (engSymMats[m]) return engSymMats[m];
+  const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d'); const x = 48, y = 50, r = 30; g.lineJoin = 'round';
+  g.beginPath(); if (m === 1){ g.moveTo(x, y - r); g.lineTo(x + r * 0.95, y + r * 0.7); g.lineTo(x - r * 0.95, y + r * 0.7); g.closePath(); }
+  else if (m === 2) g.arc(x, y, r * 0.85, 0, TAU); else g.rect(x - r * 0.78, y - r * 0.78, r * 1.56, r * 1.56);
+  g.strokeStyle = '#3a3835'; g.lineWidth = 6; g.stroke();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return (engSymMats[m] = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, opacity: 0.8 }));
+}
+/* sensor groups: what a sensor drives */
+const targetsOf = (L, gid) => L.blocks.filter(b => (b.type === 'T' && b.gid === gid) || b.act === gid || (b.mv && b.mv.gid === gid));
 function buildLevel(L){
   if (levelGroup){ disposeTree(levelGroup); scene.remove(levelGroup); }
-  clearBeams(); deselect(); for (const l of PL) l.intensity = 0; moteSources.length = 0;
+  clearTimeout(beamTimer); revealTimers.forEach(clearTimeout); revealTimers = []; clearBeams(); deselect(); for (const l of PL) l.intensity = 0; moteSources.length = 0;
   level = L; levelGroup = new THREE.Group(); scene.add(levelGroup);
   const [W, H, D] = L.size;
   const tiles = new THREE.InstancedMesh(GEO.tile, MAT.tile, W * D); tiles.castShadow = tiles.receiveShadow = true;
@@ -821,44 +1385,142 @@ function buildLevel(L){
   levelGroup.add(tiles);
   const slabM = stoneMaterial(TX_SLAB, 0xe3e0da, [(W + 0.6) / 2, 0.35]); const slabG = new RoundedBoxGeometry(W + 0.6, 0.7, D + 0.6, 2, 0.05);
   const slab = new THREE.Mesh(slabG, slabM); slab.position.y = -0.09 - 0.35; slab.castShadow = slab.receiveShadow = true; slab.userData.own = true; levelGroup.add(slab);
-  for (const b of L.blocks){ b.ori = b.init; const o = makeBlockObj(b); cellCenter(b.pos, o.position); levelGroup.add(o); }
+  for (const b of L.blocks){ b.ori = b.init; b.mvOn = b.mvK = 0; b.actOn = b.actK = 0; b.jamT = 0; const o = makeBlockObj(b); cellCenter(b.pos, o.position); levelGroup.add(o); }
+  // movers: slide rails cut into the floor / lift guides, dashed outline of the destination, concrete column for lifts
+  for (const b of L.blocks.filter(x => x.mv)){
+    const a = cellCenter(b.pos, new THREE.Vector3()), t = cellCenter(b.mv.to, new THREE.Vector3());
+    const lift = isLift(b), topY = Math.max(b.pos[1], b.mv.to[1]);
+    const sq = (c, y) => { const h = 0.44; const pts = [[-h, -h], [h, -h], [h, h], [-h, h], [-h, -h]].map(([x, z]) => new THREE.Vector3(c.x + x, y, c.z + z));
+      const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), targetMat); l.computeLineDistances(); l.userData.ownGeo = true; levelGroup.add(l); };
+    if (!lift){
+      const y = b.pos[1] + 0.003, len = a.distanceTo(t);
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.008, len + 0.1), railMat); rail.userData.own = false; rail.userData.ownGeo = true;
+      rail.position.set((a.x + t.x) / 2, b.pos[1] === 0 ? 0.003 : b.pos[1] - 0.02, (a.z + t.z) / 2); rail.lookAt(t.x, rail.position.y, t.z);
+      if (b.pos[1] > 0){ rail.scale.y = 4; }   // floating layers: a thin stone rail
+      levelGroup.add(rail); sq(t, y + 0.004);
+    } else {
+      sq(t, topY + 0.006);
+      const col = new THREE.Mesh(GEO.column, MAT.stoneWarm); col.castShadow = col.receiveShadow = true; col.visible = false; col.userData.block = b;
+      col.position.set(a.x, 0, a.z); levelGroup.add(col); b.column = col;
+    }
+  }
+  // engraved floor lines: sensor → everything it drives
+  for (const s of L.blocks.filter(b => b.type === 'N')) for (const t of targetsOf(L, s.gid)){
+    const a = cellCenter(s.pos, new THREE.Vector3()), c = cellCenter(t.pos, new THREE.Vector3()); a.y = c.y = 0.004;
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, new THREE.Vector3(c.x, 0.004, a.z), c]), engraveLineMat);
+    ln.computeLineDistances(); ln.userData.ownGeo = true; levelGroup.add(ln);
+  }
   moves = 0; cleared = false; busy = false; history.length = 0;
+  helpState = { hints: 0, hinted: new Set(), answer: false }; autoQueue = null;   // help is per room (retry keeps it)
   const span = Math.max(W, D) * 0.75 + H * 0.4;
   Object.assign(sun.shadow.camera, { left: -span - 2, right: span + 2, top: span + 2, bottom: -span - 2 }); sun.shadow.camera.updateProjectionMatrix();
-  controls.target.set(0, H * 0.32, 0);
+  controls.target.set(0, H * 0.32, 0);   // (portrait offset applied after fitDist below)
   fitDist = (Math.max(W, D) * 1.45 + H * 0.9 + 4.2) * (camera.aspect < 1 ? 1 + (1 - camera.aspect) * 1.25 : 1);
-  controls.minDistance = fitDist * 0.45; controls.maxDistance = fitDist * 2.2;
+  // everything that depends on board size: fog band, zoom range, shadow resolution, render scale
+  L.big = L.big || W * H * D >= 100;
+  if (camera.aspect < 1) controls.target.y += fitDist * 0.07;   // portrait: board sits lower, clear of the caption card
+  scene.fog.near = fitDist * 1.05; scene.fog.far = fitDist * 3.3;
+  controls.minDistance = fitDist * 0.4; controls.maxDistance = Math.min(fitDist * 2.1, scene.fog.far * 0.72);
+  camera.far = Math.max(200, fitDist * 6); camera.updateProjectionMatrix();
+  const wantMap = LOWPOWER ? 1024 : L.big ? 3072 : 2048;
+  if (sun.shadow.mapSize.x !== wantMap){ sun.shadow.mapSize.set(wantMap, wantMap); if (sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map = null; } }
+  if (LOWPOWER) renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, L.big ? 1.35 : 1.6));
   setView('iso', true);
   sim = simulate(level); applySim(sim, true);
   updateCaption();
 }
 let fitDist = 12;
 
-/* apply simulation result to visuals */
-let prevSolvedGoals = new Set();
+/* apply simulation result to visuals. Monoliths that open sink first, then the light is drawn through them. */
+let prevSolvedGoals = new Set(), beamTimer = 0;
+function gateTransform(b, e){ // ground monoliths sink into the slab; upper ones retract into their plinth
+  if (b.pos[1] === 0){ b.parts.body.position.y = -e * 0.88; b.parts.body.scale.y = 1; }
+  else { b.parts.body.scale.y = 1 - e * 0.92; b.parts.body.position.y = -e * 0.92 * 0.43; }
+}
+function placeMover(b, k){
+  const a = cellCenter(b.pos, _A), t = cellCenter(b.mv.to, _B); b.obj.position.lerpVectors(a, t, k);
+  if (b.column){ const low = Math.min(b.pos[1], b.mv.to[1]), h = (b.obj.position.y - 0.5) - low;
+    b.column.visible = h > 0.01; b.column.scale.y = Math.max(0.001, h - 0.06); b.column.position.y = low + (h - 0.06) / 2; }
+}
+function actTransform(b, e){
+  if (b.type === 'E'){ b.parts.slitM.emissiveIntensity = 2.2 * e; b.parts.beadM.emissiveIntensity = 0.6 * e;
+    if (b.parts.shutter){ b.parts.shutter.position.y = -0.24 * e; b.parts.shutter.visible = e < 0.98; } }
+}
+let revealTimers = []; const relayLog = [];
+/* which sensor groups currently drive something (read from the blocks themselves, so an interrupted relay stays consistent) */
+function shownActive(){ const a = new Set(); for (const b of level.blocks){ if (b.type === 'T' && b.gateOpen) a.add(b.gid); if (b.mv && b.mvOn) a.add(b.mv.gid); if (b.act && b.actOn) a.add(b.act); } return a; }
+function setOutputs(active, silent, step){
+  const kinds = new Set();
+  for (const b of level.blocks){
+    if (b.type === 'T'){ const o = active.has(b.gid) ? 1 : 0; if (b.gateOpen !== o){ kinds.add(o ? 'gate' : 'gateClose'); b.gateOpen = o; } if (silent){ b.openK = o; gateTransform(b, o); } }
+    if (b.mv){ const o = active.has(b.mv.gid) ? 1 : 0; if (b.mvOn !== o){ kinds.add('move'); b.mvOn = o; } if (silent){ b.mvK = o; placeMover(b, o); } }
+    if (b.act){ const o = active.has(b.act) ? 1 : 0; if (b.actOn !== o){ kinds.add(o ? 'on' : 'off'); b.actOn = o; } if (silent){ b.actK = o; actTransform(b, o); } }
+  }
+  if (!silent){
+    if (kinds.has('gate') || kinds.has('gateClose')) snd.grind(0.55);
+    if (kinds.has('move')) snd.slideHeavy(0.6);
+    if (kinds.has('on')) setTimeout(() => snd.activate(1 + (step || 0) * 0.25), 120); else if (kinds.has('off')) snd.deactivate();
+  }
+  return kinds;
+}
+function drawPartial(active){ const r = simulate(level, active); drawBeams(r.segs);
+  for (const b of level.blocks) if (b.type === 'N'){ const m = r.sensorIn.get(b) || 0; b.targetLit = m ? 1 : 0; b.parts.coreM.emissive.set(m ? (m === 7 ? 0xfff6e8 : CCSS[m]) : 0xffffff); } }
 function applySim(res, silent){
+  revealTimers.forEach(clearTimeout); revealTimers = []; clearTimeout(beamTimer);
+  if (silent){ setOutputs(res.active, true); applyVisual(res, true); return; }
+  if (res.jam.size){
+    for (const b of level.blocks) if (((b.type === 'N' || b.type === 'T') && res.jam.has(b.gid)) || res.jam.has(b.act) || (b.mv && res.jam.has(b.mv.gid))) b.jamT = 1.3;
+    snd.jam(); toast('仕掛けが噛み合わず止まった（詰まり）');
+  }
+  const prev = shownActive(), fin = res.active;
+  const keep = new Set([...prev].filter(g => fin.has(g)));
+  const newly = [...fin].filter(g => !prev.has(g));
+  const k0 = setOutputs(keep, false, 0);                         // what switches off does so at once
+  const steps = [...new Set(newly.map(g => res.stage.get(g) || 1))].sort((x, y) => x - y);
+  if (!steps.length){
+    if (k0.has('move')){ clearBeams(); beamTimer = setTimeout(() => applyVisual(res, false), 640); } else applyVisual(res, false);
+    return;
+  }
+  // relay: each newly woken step animates in turn (≈0.6 s apart) and its light appears before the next step wakes
+  if (k0.has('move')) clearBeams(); else drawPartial(keep);
+  // each step schedules the next one only after it has run, so steps stay ~0.6 s apart even when frames are slow
+  const cur = new Set(keep), STEP = 620;
+  const run = i => {
+    const st = steps[i];
+    for (const g of newly) if ((res.stage.get(g) || 1) === st) cur.add(g);
+    setOutputs(cur, false, i); relayLog.push([Math.round(performance.now()), [...cur].sort()]);
+    revealTimers.push(setTimeout(() => { if (i === steps.length - 1) applyVisual(res, false); else drawPartial(new Set(cur)); }, 600));
+    if (i + 1 < steps.length) revealTimers.push(setTimeout(() => run(i + 1), STEP));
+  };
+  run(0);
+}
+function applyVisual(res, silent){
   drawBeams(res.segs);
   moteSources.length = 0; let li = 0;
   for (const bo of res.bounces){ const p = cellCenter(bo.p, new THREE.Vector3()); moteSources.push({ p, c: CCSS[bo.c] }); }
   const nowSolved = new Set();
+  const light = (b, col, strength) => { if (li < PL.length){ PL[li].color.set(col); PL[li].position.copy(b.obj.position); PL[li].userData.target = strength; PL[li].userData.blk = b; li++; } };
   for (const b of level.blocks){
     if (b.type === 'G'){
       const got = res.goalIn.get(b) || 0; const ok = got === b.color; if (ok) nowSolved.add(b);
       b.targetLit = ok ? 1 : 0; b.partial = !ok && got ? got : 0;
       b.parts.coreM.emissive.set(CCSS[ok ? b.color : (got || b.color)]);
-      if (ok){ moteSources.push({ p: b.obj.position.clone(), c: CCSS[b.color] }); if (li < PL.length){ PL[li].color.set(b.color === 7 ? 0xfff8ee : CCSS[b.color]); PL[li].position.copy(b.obj.position); PL[li].userData.target = 2.2; PL[li].userData.blk = b; li++; } }
+      if (ok){ moteSources.push({ p: b.obj.position.clone(), c: CCSS[b.color] }); light(b, b.color === 7 ? 0xfff8ee : CCSS[b.color], 2.2); }
     } else if (b.type === 'P' || b.type === 'S'){
       let m = 0;
       if (b.type === 'P') m = res.prismIn.get(b) || 0;
       else for (const bo of res.bounces) if (bo.blk === b) m |= bo.c;
       b.targetLit = m ? 1 : 0; if (m) b.parts.coreM.emissive.set(m === 7 ? 0xfff6e8 : CCSS[m]);
-      if (m && b.type === 'P' && li < PL.length){ PL[li].color.set(m === 7 ? 0xfff6e8 : CCSS[m]); PL[li].position.copy(b.obj.position); PL[li].userData.target = 1.4; PL[li].userData.blk = b; li++; }
+      if (b.type === 'P'){ if (m) setSymMask(b.parts.sym, m); b.parts.sym.userData.on = !!m; b.parts.sym.visible = symbolsOn && !!m;
+        if (m) light(b, m === 7 ? 0xfff6e8 : CCSS[m], 1.4); }
+    } else if (b.type === 'N' || b.type === 'A' || b.type === 'D'){
+      const m = (b.type === 'N' ? res.sensorIn.get(b) : b.type === 'A' ? res.portalLit.get(b) : res.dichroLit.get(b)) || 0;
+      b.targetLit = m ? 1 : 0; b.parts.coreM.emissive.set(m ? (m === 7 ? 0xfff6e8 : CCSS[m]) : 0xffffff);
     }
   }
   for (; li < PL.length; li++){ PL[li].userData.target = 0; PL[li].userData.blk = null; }
   if (!silent){
     let newly = 0; for (const g of nowSolved) if (!prevSolvedGoals.has(g)) newly++;
-    // resonant chimes: one ascending pentatonic note per reflection depth
     const depths = [...new Set(res.bounces.map(b => b.depth))].sort((a, b) => a - b).slice(0, 9);
     depths.forEach((d, i) => snd.chime(i, 0.05 + i * 0.12));
     if (newly){ setTimeout(() => { snd.bell(PENTA[Math.min(depths.length + 2, PENTA.length - 1)] / 2); vibrate([25, 40, 50]); }, 80 + depths.length * 120); }
@@ -871,42 +1533,78 @@ function applySim(res, silent){
    Selection & rotation
    ===================================================================== */
 const DESC = {
-  M: ['MIRROR', '鏡 — 斜めの鏡面で光を90°曲げる。'],
-  S: ['SPLITTER', 'スプリッター — 斜めの境界面で「直進」と「90°反射」の二本に分ける。'],
+  M: ['MIRROR', '鏡 — 石の枠に収めた両面鏡。表でも裏でも光を90°曲げる。'],
+  S: ['SPLITTER', 'スプリッター — 透明なガラスの中の半透明膜。光を「直進」と「90°反射」に分ける。'],
   P: ['PRISM', 'プリズム — 入った光を混ぜ、開口から放つ。'],
-  E: ['SOURCE', '光源 — 固定'], G: ['CRYSTAL', '結晶 — 固定'], W: ['STONE', '石 — 光を遮る。固定']
+  E: ['SOURCE', '光源 — 固定'], G: ['CRYSTAL', '結晶 — 固定'], W: ['STONE', '石 — 光を遮る。固定'],
+  N: ['SENSOR', '受光センサー — 光が当たる間、刻印でつながった石柱が床へ沈む。固定'],
+  T: ['MONOLITH', '遮蔽モノリス — 対のセンサーが光を受けると沈み、光を通す。固定'],
+  A: ['PORTAL', '導光ポータル — くぐった光は対のアーチから出る。くさび石の面が正面。固定'],
+  D: ['DICHROIC', 'ダイクロイック']
 };
+const symHtml = m => symbolsOn ? ` <span class="sym">${symOf(m)}</span>` : '';
+const groupOf = b => b.link ? level.blocks.filter(x => x.link === b.link) : [b];
+function relatedOf(b){
+  const out = new Set();
+  if (b.link) level.blocks.forEach(x => { if (x !== b && x.link === b.link) out.add(x); });
+  if (b.type === 'A') level.blocks.forEach(x => { if (x !== b && x.type === 'A' && x.pair === b.pair) out.add(x); });
+  if (b.type === 'N') targetsOf(level, b.gid).forEach(x => out.add(x));
+  const g = b.type === 'T' ? b.gid : b.act || (b.mv && b.mv.gid);
+  if (g) level.blocks.forEach(x => { if (x !== b && ((x.type === 'N' && x.gid === g) || targetsOf(level, g).includes(x))) out.add(x); });
+  return [...out];
+}
 function deselect(){
-  selected = null;
-  if (selFrame){ selFrame.parent && selFrame.parent.remove(selFrame); }
+  selected = null; lastInfoBlock = null;
+  if (selFrame && selFrame.parent) selFrame.parent.remove(selFrame);
+  for (const f of selFrames2) f.parent && f.parent.remove(f); selFrames2 = [];
   if (selGuides){ selGuides.traverse(n => { if (n.geometry) n.geometry.dispose(); }); scene.remove(selGuides); selGuides = null; }
   $('rotBar').classList.add('dis'); $('selInfo').innerHTML = isTouch ? 'ブロックをタップして選択' : 'ブロックをクリックして選択（Tabで切替）';
   if (typeof GZ !== 'undefined'){ GZ.visible = false; clearPreview(); }
 }
 const frameGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.02, 1.02, 1.02));
 const frameMat = new THREE.LineBasicMaterial({ color: 0x1d1d1c, transparent: true, opacity: 0.7 });
+const frameMat2 = new THREE.LineBasicMaterial({ color: 0x1d1d1c, transparent: true, opacity: 0.3 });
+function relationArcs(b){ // thin dashed arcs in space between related blocks
+  for (const o of relatedOf(b)){
+    const p1 = b.obj.position.clone(), p2 = o.obj.position.clone(); const mid = p1.clone().add(p2).multiplyScalar(0.5); mid.y += 0.8 + p1.distanceTo(p2) * 0.18;
+    const pts = new THREE.QuadraticBezierCurve3(p1, mid, p2).getPoints(40);
+    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: 0x2a2927, dashSize: 0.08, gapSize: 0.06, transparent: true, opacity: 0.55 }));
+    l.computeLineDistances(); selGuides.add(l);
+    const f = new THREE.LineSegments(frameGeo, frameMat2); o.obj.add(f); selFrames2.push(f);
+  }
+}
 function select(b){
   if (!b) return deselect();
   const info = DESC[b.type];
+  deselect(); lastInfoBlock = b;
+  selGuides = new THREE.Group(); scene.add(selGuides);
   if (b.fixed){
-    deselect();
-    $('selInfo').innerHTML = `<b>${info[0]}</b>${b.type === 'G' ? `結晶 — ${CNAME[b.color]}の光を待つ。固定` : b.type === 'E' ? `光源 — ${CNAME[b.color]}。固定` : info[1]}`;
+    let txt = info[1];
+    if (b.type === 'G') txt = `結晶 — ${CNAME[b.color]}${symHtml(b.color)} の光を待つ。固定`;
+    else if (b.type === 'E') txt = `光源 — ${CNAME[b.color]}${symHtml(b.color)}。${b.act ? 'スリットは石で塞がれ休止中。センサーが受光している間だけ灯る。' : ''}固定`;
+    else if (b.type === 'A' && b.act) txt = info[1] + ' 休止中は空洞のアーチとして光を素通しする。';
+    else if (b.type === 'N'){ const k = targetsOf(level, b.gid).map(x => x.type === 'T' ? '門' : x.mv ? (isLift(x) ? '昇降' : '滑走') : x.type === 'E' ? '光源' : 'ポータル'); txt = `${info[1].split('—')[0]}— 光が当たる間：${[...new Set(k)].join('・')}が作動。固定`; }
+    $('selInfo').innerHTML = `<b>${info[0]}</b>${txt}`;
+    if (relatedOf(b).length) relationArcs(b);
     return;
   }
-  deselect(); selected = b; snd.select();
+  selected = b; snd.select();
   if (!selFrame){ selFrame = new THREE.Group(); const f = new THREE.LineSegments(frameGeo, frameMat); selFrame.add(f);
     const tick = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.12, 0.001, 1.12)), new THREE.LineBasicMaterial({ color: 0x1d1d1c, transparent: true, opacity: 0.35 }));
     tick.position.y = -0.51; selFrame.add(tick); }
   b.obj.add(selFrame);
   const [W, H, D] = level.size; const c = b.obj.position;
-  selGuides = new THREE.Group();
   const mk = (a, z, col) => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, z]), new THREE.LineDashedMaterial({ color: col, dashSize: 0.1, gapSize: 0.07, transparent: true, opacity: 0.55 })); l.computeLineDistances(); selGuides.add(l); };
   mk(new THREE.Vector3(-W / 2 - 0.4, c.y, c.z), new THREE.Vector3(W / 2 + 0.4, c.y, c.z), 0xb4574f);
   mk(new THREE.Vector3(c.x, 0.02, c.z), new THREE.Vector3(c.x, H + 0.4, c.z), 0x4f8e5b);
   mk(new THREE.Vector3(c.x, c.y, -D / 2 - 0.4), new THREE.Vector3(c.x, c.y, D / 2 + 0.4), 0x4f6db4);
-  scene.add(selGuides);
+  if (b.link) relationArcs(b);
   $('rotBar').classList.remove('dis');
-  $('selInfo').innerHTML = `<b>${info[0]}</b>${info[1]}<br><span style="font-size:10px;color:var(--ink3)">◀▶ 手前の面を左右へ ／ ▲▼ 手前の面を上下へ ／ ${isTouch ? '長押しでプレビュー' : 'ボタンに乗せるとプレビュー'}</span>`;
+  let head = b.link ? `<b>LINKED</b>連動ミラー — 二重刻印の鏡と、同じ軸・同じ角度で一緒に回る。`
+    : b.type === 'D' ? `<b>DICHROIC</b>${CNAME[b.tc]} <span class="sym">${symOf(b.tc)}</span> だけを90°反射し、他の色は透過する。表裏とも有効。`
+    : `<b>${info[0]}</b>${info[1]}`;
+  if (b.mv) head += ` ／ ${isLift(b) ? '柱で一段昇降' : '溝に沿って滑走'}（センサー連動）`;
+  $('selInfo').innerHTML = `${head}<br><span style="font-size:10px;color:var(--ink3)">◀▶ 手前の面を左右へ ／ ▲▼ 手前の面を上下へ ／ ${isTouch ? '長押しでプレビュー' : 'ボタンに乗せるとプレビュー'}</span>`;
   GZ.visible = true; updateGizmo();
 }
 /* Rotation semantics are camera-relative and consistent:
@@ -919,16 +1617,16 @@ function horizAxis(){
     : { ax: 'Z', s: r.z >= 0 ? 1 : -1, v: new THREE.Vector3(0, 0, r.z >= 0 ? 1 : -1) };
 }
 function genFor(kind){
-  if (kind === 'R') return 'Yp';          // Ry(+90°) maps the camera-facing direction onto camera-right
+  if (kind === 'R') return 'Yp';
   if (kind === 'L') return 'Ym';
-  const h = horizAxis(); const plus = kind === 'U' ? h.s < 0 : h.s > 0;   // ▲ = -90° about camera-right
+  const h = horizAxis(); const plus = kind === 'U' ? h.s < 0 : h.s > 0;
   return h.ax + (plus ? 'p' : 'm');
 }
 const AXIS_COL = { Y: 0x3f8a57, X: 0xb0544a, Z: 0x4a68b0 };
 function updateAxisLabel(){ const h = horizAxis(); const t = h.ax + ' AXIS · 90°'; if ($('hAxisLbl').textContent !== t){ $('hAxisLbl').textContent = t;
   $('hAxisLbl').style.color = '#' + AXIS_COL[h.ax].toString(16).padStart(6, '0'); } }
 
-/* ---------- 3D rotation gizmo: turntable arc (Y) + tilt arc (X/Z), arrowheads match the buttons ---------- */
+/* ---------- 3D rotation gizmo ---------- */
 const GZ = new THREE.Group(); GZ.visible = false; scene.add(GZ);
 const gzH = new THREE.Group(), gzV = new THREE.Group(); GZ.add(gzH, gzV);
 const gzMatH = new THREE.MeshBasicMaterial({ color: AXIS_COL.Y, transparent: true, opacity: 0.8, depthWrite: false });
@@ -941,9 +1639,7 @@ function gzArc(group, fn, a0, a1, mat, kA, kB){
     m.position.copy(p); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), q.sub(p).normalize()); m.renderOrder = 5; group.add(m); gzCone[k] = m; };
   mk(a1, 1, kB); mk(a0, -1, kA);
 }
-// turntable ring in front of the block, near its base; local +Z faces the camera
 gzArc(gzH, a => new THREE.Vector3(0.78 * Math.sin(a), -0.36, 0.78 * Math.cos(a)), -0.95, 0.95, gzMatH, 'L', 'R');
-// tilt arc on the right side of the block, in the plane facing you; local +X = your right
 gzArc(gzV, a => new THREE.Vector3(0.6, 0.66 * Math.sin(a), 0.66 * Math.cos(a)), -0.9, 0.9, gzMatV, 'D', 'U');
 function updateGizmo(){
   if (!selected) return;
@@ -955,7 +1651,7 @@ function updateGizmo(){
 function hl(kind, on){ const m = gzCone[kind]; if (!m) return; m.userData.hot = on;
   m.material.color.set(on ? 0x1d1d1c : (kind === 'L' || kind === 'R') ? AXIS_COL.Y : AXIS_COL[horizAxis().ax]); m.scale.setScalar(on ? 1.45 : 1); }
 
-/* ---------- preview: ghost of the next orientation + the light path it would produce ---------- */
+/* ---------- preview: ghosts of the next orientation (whole linked group) + resulting light ---------- */
 const prevGroup = new THREE.Group(); scene.add(prevGroup);
 const ghostMat = new THREE.MeshBasicMaterial({ color: 0x1d1d1c, transparent: true, opacity: 0.1, depthWrite: false });
 const ghostLine = new THREE.LineBasicMaterial({ color: 0x1d1d1c, transparent: true, opacity: 0.35 });
@@ -963,22 +1659,36 @@ const prevMats = {}; const prevArrows = [], prevArrowPool = [];
 function prevMat(c){ if (!prevMats[c]){ prevMats[c] = new THREE.MeshBasicMaterial({ color: new THREE.Color(c === 7 ? '#8d94c4' : CCSS[c]).multiplyScalar(0.8), transparent: true, opacity: 0.85, depthWrite: false, toneMapped: false }); } return prevMats[c]; }
 let previewKind = null, hoverKind = null;
 function clearPreview(){
-  for (const ch of [...prevGroup.children]){ if (ch.userData.ghost) prevGroup.remove(ch); else if (ch.userData.pbeam){ prevGroup.remove(ch); } }
+  for (const ch of [...prevGroup.children]) if (ch.userData.ghost || ch.userData.pbeam) prevGroup.remove(ch);
   for (const a of prevArrows){ a.visible = false; prevArrowPool.push(a); } prevArrows.length = 0;
   beamDim.value = 1; coreMat.opacity = 1; for (const k in arrowMats) arrowMats[k].opacity = 1;
   $('prevNote').textContent = '';
   previewKind = null;
 }
+const ghostOf = o => { const n = o.isMesh ? new THREE.Mesh(o.geometry, ghostMat) : o.isLineSegments ? new THREE.LineSegments(o.geometry, ghostLine)
+    : o.isLine ? new THREE.Line(o.geometry, ghostLine) : new THREE.Group();
+  n.position.copy(o.position); n.quaternion.copy(o.quaternion); n.scale.copy(o.scale); for (const ch of o.children) n.add(ghostOf(ch)); return n; };
 function showPreview(kind){
   if (!selected || busy || cleared) return;
   clearPreview(); previewKind = kind;
-  const b = selected, gen = genFor(kind), old = b.ori, next = TRANS[old][gen];
-  b.ori = next; const r = simulate(level); b.ori = old;
-  const ghostOf = o => { const n = o.isMesh ? new THREE.Mesh(o.geometry, ghostMat) : o.isLineSegments ? new THREE.LineSegments(o.geometry, ghostLine)
-      : o.isLine ? new THREE.Line(o.geometry, ghostLine) : new THREE.Group();
-    n.position.copy(o.position); n.quaternion.copy(o.quaternion); n.scale.copy(o.scale); for (const ch of o.children) n.add(ghostOf(ch)); return n; };
-  const ghost = ghostOf(b.parts.body); ghost.userData.ghost = true;
-  ghost.position.copy(b.obj.position).add(b.parts.body.position); ghost.quaternion.copy(ORI_QUAT[next]); ghost.scale.setScalar(1.06); prevGroup.add(ghost);
+  const grp = groupOf(selected), gen = genFor(kind);
+  const old = grp.map(b => b.ori); grp.forEach(b => { b.ori = TRANS[b.ori][gen]; });
+  const r = simulate(level);
+  // ghosts: the turned block(s) and every block a sensor would move, drawn at their predicted cells
+  const movedNow = level.blocks.filter(b => b.mv && r.active.has(b.mv.gid) !== sim.active.has(b.mv.gid));
+  for (const b of new Set([...grp, ...movedNow])){
+    const ghost = ghostOf(b.parts.body); ghost.userData.ghost = true;
+    cellCenter(r.eff.get(b), ghost.position); ghost.quaternion.copy(ORI_QUAT[b.ori]); ghost.scale.setScalar(1.06); prevGroup.add(ghost);
+  }
+  grp.forEach((b, i) => { b.ori = old[i]; });
+  const changes = [];
+  for (const b of level.blocks){
+    const was = g => sim.active.has(g), now = g => r.active.has(g);
+    if (b.type === 'T' && was(b.gid) !== now(b.gid)) changes.push(now(b.gid) ? '門が開く' : '門が閉じる');
+    if (b.mv && was(b.mv.gid) !== now(b.mv.gid)) changes.push(isLift(b) ? (now(b.mv.gid) ? '柱が上がる' : '柱が下がる') : (now(b.mv.gid) ? '鏡が滑る' : '鏡が戻る'));
+    if (b.act && was(b.act) !== now(b.act)) changes.push((b.type === 'E' ? '光源' : 'ポータル') + (now(b.act) ? 'が起動' : 'が休止'));
+  }
+  if (r.jam.size) changes.push('詰まる');
   for (const sg of r.segs){
     const len = segPoints(sg, _A, _B); if (len < 0.02) continue;
     const m = new THREE.Mesh(beamGeo, prevMat(sg.c)); m.userData.pbeam = true; m.renderOrder = 6;
@@ -987,141 +1697,300 @@ function showPreview(kind){
   }
   beamDim.value = 0.25; coreMat.opacity = 0.25; for (const k in arrowMats) arrowMats[k].opacity = 0.25;
   const goals = level.blocks.filter(x => x.type === 'G'); const lit = goals.filter(g => r.goalIn.get(g) === g.color).length;
-  $('prevNote').textContent = `プレビュー：回すと結晶 ${lit} / ${goals.length} 点灯${r.solved ? ' — 完成' : ''}`;
+  $('prevNote').textContent = `プレビュー：回すと結晶 ${lit} / ${goals.length} 点灯${grp.length > 1 ? '（連動ミラーも回る）' : ''}${changes.length ? ' ／ 仕掛け：' + [...new Set(changes)].join('・') : ''}${r.solved ? ' — 完成' : ''}`;
 }
 
 let anim = null; const history = [];
-function rotateSel(kind){ // kind: 'L','R','U','D'
-  if (!selected || busy || cleared) return;
-  clearPreview(); hl(kind, true); setTimeout(() => hl(kind, false), 380);
-  doRotate(selected, genFor(kind), true);
+/* =====================================================================
+   Hints & answer — uses the stored, verified solution of every room
+   ===================================================================== */
+let helpState = { hints: 0, hinted: new Set(), answer: false }, autoQueue = null;
+const groupWrong = grp => grp.some(b => b.sol && sigOf(b.type, b.ori) !== sigOf(b.type, b.solOri));
+/* shortest button sequence that brings a rotation group (linked mirrors move together) to the solution */
+function groupPath(grp, moveset){
+  const a = grp[0]; const rel = grp.map(b => mmul(mT(ORIS[a.ori]), ORIS[b.ori]));
+  const oriOf = (o, i) => ORI_KEY.get(mmul(ORIS[o], rel[i]).join(','));
+  const ok = o => grp.every((b, i) => !b.sol || sigOf(b.type, oriOf(o, i)) === sigOf(b.type, b.solOri));
+  const prev = new Map([[a.ori, null]]); const q = [a.ori]; let end = null;
+  while (q.length){ const o = q.shift(); if (ok(o)){ end = o; break; }
+    for (const [lab, g] of moveset){ const n = TRANS[o][g]; if (!prev.has(n)){ prev.set(n, [o, lab, g]); q.push(n); } } }
+  if (end == null) return null;
+  const path = []; for (let o = end; prev.get(o); o = prev.get(o)[0]) path.unshift(prev.get(o).slice(1));
+  return { path, oris: grp.map((b, i) => oriOf(end, i)) };
 }
-function doRotate(b, gen, record){
+const viewMoves = () => [['▶', genFor('R')], ['◀', genFor('L')], ['▲', genFor('U')], ['▼', genFor('D')]];
+const anyMoves = GENS.map(g => [g, g]);
+/* groups still wrong, ordered along the light of the solution (upstream first, so a fix visibly moves the light on) */
+function wrongGroups(){
+  const keep = level.blocks.map(b => b.ori); for (const b of level.blocks) if (b.sol) b.ori = b.solOri;
+  const r = simulate(level); level.blocks.forEach((b, i) => { b.ori = keep[i]; });
+  const first = new Map();
+  r.segs.forEach((sg, k) => { for (const b of level.blocks){ if (first.has(b) || sg.endOff) continue; const p = r.eff.get(b); if (p && veq(p, sg.b)) first.set(b, k); } });
+  const ord = g => Math.min(...g.map(b => first.has(b) ? first.get(b) : 1e9));
+  const list = rotGroups(level.blocks).filter(g => g.some(b => b.sol) && groupWrong(g)).sort((x, y) => ord(x) - ord(y));
+  return { list, r };
+}
+const hintGhostMat = new THREE.MeshBasicMaterial({ color: 0x2f6f8f, transparent: true, opacity: 0.3, depthWrite: false });
+function ghostsAt(items){
+  for (const { b, ori } of items){
+    const gh = ghostOf(b.parts.body); gh.userData.ghost = true; gh.traverse(n => { if (n.isMesh) n.material = hintGhostMat; });
+    gh.position.copy(b.obj.position).add(b.parts.body.position); gh.quaternion.copy(ORI_QUAT[ori]); gh.scale.setScalar(1.07); prevGroup.add(gh);
+  }
+}
+function drawPredicted(r){
+  for (const sg of r.segs){
+    const len = segPoints(sg, _A, _B); if (len < 0.02) continue;
+    const m = new THREE.Mesh(beamGeo, prevMat(sg.c)); m.userData.pbeam = true; m.renderOrder = 6;
+    m.position.addVectors(_A, _B).multiplyScalar(0.5); m.lookAt(_B); m.scale.set(0.024, 0.024, len); prevGroup.add(m);
+  }
+  beamDim.value = 0.25; coreMat.opacity = 0.25; for (const k in arrowMats) arrowMats[k].opacity = 0.25;
+}
+function showHint(){
+  if (!level || busy || cleared || autoQueue) return;
+  const { list } = wrongGroups();
+  if (!list.length){ toast('すでに正解例と同じ向きです'); return; }
+  const grp = list[0], res = groupPath(grp, viewMoves()); if (!res) return;
+  if (!helpState.hinted.has(grp[0])){ helpState.hinted.add(grp[0]); helpState.hints++; }   // asking again about the same block is free
+  select(grp[0]); clearPreview(); ghostsAt(grp.map((b, i) => ({ b, ori: res.oris[i] })));
+  $('prevNote').textContent = `ヒント：正解例では、${grp.length > 1 ? '連動する二枚を' : 'このブロックを'}今の視点で ${res.path.map(p => p[0]).join(' ')} と回す（${res.path.length}手）。青い半透明が正解の向き。`;
+  updateCaption(); snd.select();
+}
+function showAnswer(){
+  if (!level || busy || cleared || autoQueue) return;
+  helpState.answer = true; deselect(); clearPreview();
+  const { list, r } = wrongGroups(); const items = [];
+  for (const g of list){ const res = groupPath(g, anyMoves); if (res) g.forEach((b, i) => items.push({ b, ori: res.oris[i] })); }
+  ghostsAt(items); drawPredicted(r);
+  const decoys = level.blocks.filter(b => !b.fixed && !b.sol).length;
+  $('prevNote').textContent = `解答：青い半透明の向きにそろえると完成（直すところ ${list.length} か所${decoys ? `／使わない鏡 ${decoys} 枚` : ''}）。`;
+  updateCaption();
+}
+function applyAnswer(){
+  if (!level || busy || cleared || autoQueue) return;
+  helpState.answer = true; deselect(); clearPreview();
+  const q = []; for (const g of wrongGroups().list){ const res = groupPath(g, anyMoves); if (res) for (const [, gen] of res.path) q.push({ grp: g, gen }); }
+  if (!q.length) return;
+  autoQueue = q; updateCaption(); runAuto();
+}
+function runAuto(){ if (!autoQueue || !autoQueue.length){ autoQueue = null; return; } const { grp, gen } = autoQueue.shift(); doRotate(grp, gen, true); }
+/* star cap from help: 1 hint → ★2 max, 2+ hints → ★1 max, answer → no stars ("解答参照") */
+function effStars(base){ if (helpState.answer) return 0; return helpState.hints >= 2 ? Math.min(base, 1) : helpState.hints === 1 ? Math.min(base, 2) : base; }
+
+function rotateSel(kind){
+  if (!selected || busy || cleared || autoQueue) return;
+  clearPreview(); hl(kind, true); setTimeout(() => hl(kind, false), 380);
+  doRotate(groupOf(selected), genFor(kind), true);
+}
+function doRotate(grp, gen, record){
   const [ax, ay, az, sg] = GEN_AXIS[gen];
   const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(ax, ay, az), sg * Math.PI / 2);
-  const from = b.parts.body.quaternion.clone(); const to = q.multiply(from);
-  const newOri = TRANS[b.ori][gen];
-  if (record){ history.push({ b, gen }); moves++; } else moves = Math.max(0, moves - 1);
+  const items = grp.map(b => ({ b, from: b.parts.body.quaternion.clone(), to: q.clone().multiply(b.parts.body.quaternion), newOri: TRANS[b.ori][gen] }));
+  if (record){ history.push({ grp, gen }); moves++; } else moves = Math.max(0, moves - 1);
   busy = true; updateCaption();
-  const dur = record ? 0.34 : 0.24; anim = { b, from, to, t: 0, dur, newOri };
+  const dur = record ? 0.34 : 0.24; anim = { items, t: 0, dur };
   snd.slide(dur); vibrate(12);
 }
 function undo(){
-  if (busy || cleared || !history.length) return;
+  if (busy || cleared || autoQueue || !history.length) return;
   const h = history.pop(); const inv = h.gen[0] + (h.gen[1] === 'p' ? 'm' : 'p');
-  clearPreview(); doRotate(h.b, inv, false);
+  clearPreview(); doRotate(h.grp, inv, false);
 }
 function finishRotation(){
-  const a = anim; anim = null; a.b.ori = a.newOri; a.b.parts.body.quaternion.copy(ORI_QUAT[a.newOri]);
+  const a = anim; anim = null;
+  for (const it of a.items){ it.b.ori = it.newOri; it.b.parts.body.quaternion.copy(ORI_QUAT[it.newOri]); }
   snd.knock(); busy = false;
   sim = simulate(level); applySim(sim, false);
+  if (autoQueue){ if (sim.solved){ autoQueue = null; onSolved(); } else setTimeout(runAuto, 140); return; }   // answer being applied
   if (sim.solved) onSolved();
   else if (hoverKind) showPreview(hoverKind);
 }
 
 /* =====================================================================
-   Camera views
+   Camera views (one cycling button)
    ===================================================================== */
-let camAnim = null;
-const VIEWS = { iso: { th: 0.62, ph: 0.92 }, top: { th: 0, ph: 0.002 }, front: { th: 0, ph: 1.36 } };
+let camAnim = null, viewName = 'iso';
+const VIEWS = { iso: { th: 0.62, ph: 0.92, label: '斜め' }, top: { th: 0, ph: 0.002, label: '真上' }, front: { th: 0, ph: 1.36, label: '正面' } };
+const VIEW_ORDER = ['iso', 'top', 'front'];
 function setView(name, instant){
-  const v = VIEWS[name]; document.querySelectorAll('.vb').forEach(e => e.classList.toggle('on', e.dataset.view === name));
+  const v = VIEWS[name]; viewName = name; $('bView').innerHTML = `<span>視点</span>${v.label}`;
   const sph = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
   const to = { r: fitDist, th: v.th, ph: v.ph };
   if (instant){ camera.position.setFromSpherical(new THREE.Spherical(to.r, to.ph, to.th)).add(controls.target); controls.update(); return; }
   let dth = to.th - sph.theta; while (dth > Math.PI) dth -= TAU; while (dth < -Math.PI) dth += TAU;
   camAnim = { from: { r: sph.radius, th: sph.theta, ph: sph.phi }, to: { r: to.r, th: sph.theta + dth, ph: to.ph }, t: 0 };
 }
-controls.addEventListener('start', () => { camAnim = null; document.querySelectorAll('.vb').forEach(e => e.classList.remove('on')); });
+controls.addEventListener('start', () => { camAnim = null; $('bView').innerHTML = '<span>視点</span>自由'; });
 
 /* =====================================================================
    UI
    ===================================================================== */
-function starsFor(mv, par){ return mv <= par ? 3 : mv <= par + Math.max(2, Math.ceil(par / 2)) ? 2 : 1; }
+function starsFor(mv, par, big){
+  if (big) return mv <= par + Math.floor(par / 4) ? 3 : mv <= par * 2 + 2 ? 2 : 1;   // large boards: more room before losing a star
+  return mv <= par ? 3 : mv <= par + Math.max(2, Math.ceil(par / 2)) ? 2 : 1; }
 const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const stageId = i => CAMPAIGN[i].id;
 function updateCaption(){
   const isC = mode === 'campaign';
-  $('capNo').textContent = isC ? `No. ${String(stageIdx + 1).padStart(2, '0')} / ${CAMPAIGN.length}` : `ENDLESS No. ${String(save.endlessN).padStart(2, '0')}`;
-  $('capMode').textContent = isC ? 'Campaign' : 'Generated';
+  const exN = isC && CAMPAIGN[stageIdx].ch === 'EX' ? CAMPAIGN.filter(c => c.ch === 'EX').indexOf(CAMPAIGN[stageIdx]) + 1 : 0;
+  $('capNo').textContent = isC ? (exN ? `EX-${String(exN).padStart(2, '0')} · MONUMENT` : `No. ${String(stageIdx + 1).padStart(2, '0')} / ${CAMPAIGN.length - CAMPAIGN.filter(c => c.ch === 'EX').length}`)
+    : level.shared ? `${ev().label} · 共有盤面` : `${ev().label} No. ${String(ev().n).padStart(2, '0')}`;
+  $('capMode').textContent = isC ? 'Campaign · ' + (exN ? '大構成' : CAMPAIGN[stageIdx].ch) : '';
+  $('endSwitch').classList.toggle('hidden', isC);
+  document.querySelectorAll('#endSwitch button').forEach(b => b.classList.toggle('on', b.dataset.v === variant()));
+  $('codeRow').classList.toggle('hidden', isC || !level.genInfo);
+  if (!isC && level.genInfo) $('codeTxt').textContent = boardCode(level.genInfo);
   $('capTitle').textContent = isC ? CAMPAIGN[stageIdx].t : '無名の構成';
-  $('capText').textContent = isC ? CAMPAIGN[stageIdx].d : '自動生成された光路。鏡の向きだけが乱されている。必ず解ける。';
+  if (isC) $('capText').textContent = CAMPAIGN[stageIdx].d;
+  else { const gm = (level.gimmicks || []).map(g => GIMMICK_NAMES[g] + (g === 'sensor' && level.sensorKind ? `（${SENSOR_KIND_NAMES[level.sensorKind]}）` : ''));
+    $('capText').textContent = level.big ? `大型の自動生成。必ず解ける。ギミック：${gm.join('・')}（光学ギミック3〜4種）`
+      : `自動生成された光路。必ず解ける。ギミック：${gm.length ? gm.join('・') : 'なし'}（一部屋につき最大${ENDLESS_MAX_GIMMICKS}種）`; }
   $('mv').textContent = moves; $('par').textContent = level.par;
-  $('capStars').textContent = starStr(starsFor(Math.max(moves, level.par), level.par));
+  $('capStars').textContent = helpState.answer ? '解答参照' : starStr(effStars(starsFor(Math.max(moves, level.par), level.par, level.big))) + (helpState.hints ? ` · ヒント${helpState.hints}` : '');
   $('modeBtn').textContent = isC ? 'ENDLESS' : 'CAMPAIGN';
 }
 function updateGoalsUI(res){
   const goals = level.blocks.filter(b => b.type === 'G');
-  const html = goals.map(g => { const on = res.goalIn.get(g) === g.color;
-    return `<span class="gchip ${on ? 'on' : ''}" style="color:${on ? CCSS[g.color] === '#ffffff' ? '#777' : CCSS[g.color] : ''}"><i style="background:${CCSS[g.color]}"></i><span style="color:var(--ink2)">${CNAME[g.color]}</span></span>`; }).join('');
-  $('goals').innerHTML = html;
+  $('goals').innerHTML = goals.map(g => { const on = res.goalIn.get(g) === g.color;
+    return `<span class="gchip ${on ? 'on' : ''}" style="color:${on ? CCSS[g.color] === '#ffffff' ? '#777' : CCSS[g.color] : ''}"><i style="background:${CCSS[g.color]}"></i><span style="color:var(--ink2)">${CNAME[g.color]}${symHtml(g.color)}</span></span>`; }).join('');
+}
+function setSymbols(on){
+  symbolsOn = on; save.symbols = on; store.set(save); $('bSym').classList.toggle('on', on);
+  if (level) for (const b of level.blocks){ const sp = b.parts && b.parts.sym; if (sp) sp.visible = on && (b.type !== 'P' || !!sp.userData.on); }
+  if (sim) updateGoalsUI(sim);
+  if (selected) select(selected);
 }
 let toastT = 0;
 function toast(msg){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1800); }
 function onSolved(){
   cleared = true; deselect();
-  const stars = starsFor(moves, level.par);
+  const stars = effStars(starsFor(moves, level.par, level.big));
   setTimeout(() => snd.clear(), 350);
   if (mode === 'campaign'){
-    const prev = save.cleared[stageIdx];
-    if (!prev || stars > prev.stars || (stars === prev.stars && moves < prev.moves)) save.cleared[stageIdx] = { stars, moves };
-  } else { save.endlessBest = Math.max(save.endlessBest, save.endlessN); }
+    const id = stageId(stageIdx), prev = save.cleared[id];
+    // an answered clear unlocks the next room but never replaces a real record
+    if (!prev || (!helpState.answer && (stars > prev.stars || (stars === prev.stars && moves < prev.moves) || prev.answer)))
+      save.cleared[id] = helpState.answer ? { stars: 0, moves, answer: true } : { stars, moves, hints: helpState.hints };
+  } else if (!level.shared){
+    const E = ev();
+    if (helpState.answer) E.streak = 0;                          // answer = skip: no best, streak broken
+    else { E.best = Math.max(E.best, E.n); if (helpState.hints) E.streak = 0; else { E.streak++; E.bestStreak = Math.max(E.bestStreak, E.streak); } }
+  }
   store.set(save);
   setTimeout(() => {
-    $('clNo').textContent = mode === 'campaign' ? `No. ${String(stageIdx + 1).padStart(2, '0')} — CLEARED` : `ENDLESS No. ${String(save.endlessN).padStart(2, '0')} — CLEARED`;
+    $('clNo').textContent = mode === 'campaign' ? `${$('capNo').textContent.split(' / ')[0].split(' · ')[0]} — CLEARED` : level.shared ? `${ev().label} · 共有盤面 — CLEARED` : `${ev().label} No. ${String(ev().n).padStart(2, '0')} — CLEARED`;
     $('clTitle').textContent = mode === 'campaign' ? CAMPAIGN[stageIdx].t : '無名の構成';
-    $('clStars').textContent = starStr(stars);
-    $('clStats').textContent = `手数 ${moves} ／ 最少 ${level.par}`;
-    $('cNext').textContent = mode === 'campaign' ? (stageIdx + 1 < CAMPAIGN.length ? '次の部屋へ' : 'エンドレスへ') : '次の構成を生成';
+    $('clStars').textContent = helpState.answer ? '解答参照' : starStr(stars);
+    $('clStats').innerHTML = `手数 ${moves} ／ 最少 ${level.par}${helpState.hints && !helpState.answer ? ` ／ ヒント ${helpState.hints}回` : ''}`
+      + (mode === 'endless' && !level.shared ? `<br>${helpState.answer ? 'スキップ（記録なし）／ ' : ''}ヒントなし連続クリア ${ev().streak}（最高 ${ev().bestStreak}）` : '');
+    $('cNext').textContent = mode === 'campaign' ? (stageIdx + 1 < CAMPAIGN.length && unlocked(stageIdx + 1) ? '次の部屋へ' : stageIdx + 1 < CAMPAIGN.length && CAMPAIGN[stageIdx + 1].ch === 'EX' && !exOpen() ? 'ステージ一覧へ' : 'エンドレスへ') : '次の構成を生成';
     $('clear').classList.remove('hidden');
   }, 1700);
 }
 const levelCache = {};
+function buildStage(i){ const s = CAMPAIGN[i]; return s.gen ? generate(s.gen[0], s.gen[1], s.gen[2], s.gen[3]) : prepare(descFromSpec(s), 1000 * i + 17, s.scr); }
 function loadStage(i){
-  mode = 'campaign'; stageIdx = i; const s = CAMPAIGN[i];
-  let L = levelCache[i];
-  if (!L){ L = s.gen ? generate(s.gen[0], s.gen[1]) : prepare(descFromSpec(s), 1000 * i + 17, s.scr); levelCache[i] = L; }
+  mode = 'campaign'; stageIdx = i;
+  let L = levelCache[stageId(i)]; if (!L){ L = buildStage(i); levelCache[stageId(i)] = L; }
   buildLevel(L);
   hideScreens(); $('hud').classList.remove('hidden');
 }
-function loadEndless(){
-  mode = 'endless'; const n = save.endlessN; const diff = Math.min(6, 1 + Math.floor((n - 1) / 2));
-  const L = generate((Date.now() ^ (n * 2654435761)) >>> 0, diff);
-  buildLevel(L); hideScreens(); $('hud').classList.remove('hidden');
+/* endless variants: STANDARD keeps its original save keys; MONUMENT has its own number / best / gimmick counts */
+save.mon = save.mon || { n: 1, best: 0, gimCount: {} };
+const ENDV = {
+  std: { label: 'ENDLESS', get n(){ return save.endlessN; }, set n(v){ save.endlessN = v; }, get best(){ return save.endlessBest; }, set best(v){ save.endlessBest = v; },
+         get streak(){ return save.endlessStreak || 0; }, set streak(v){ save.endlessStreak = v; }, get bestStreak(){ return save.endlessBestStreak || 0; }, set bestStreak(v){ save.endlessBestStreak = v; },
+         get counts(){ return save.gimCount || (save.gimCount = {}); } },
+  mon: { label: 'MONUMENT', get n(){ return save.mon.n; }, set n(v){ save.mon.n = v; }, get best(){ return save.mon.best; }, set best(v){ save.mon.best = v; },
+         get streak(){ return save.mon.streak || 0; }, set streak(v){ save.mon.streak = v; }, get bestStreak(){ return save.mon.bestStreak || 0; }, set bestStreak(v){ save.mon.bestStreak = v; },
+         get counts(){ return save.mon.gimCount || (save.mon.gimCount = {}); } }
+};
+const variant = () => save.endlessVariant === 'mon' ? 'mon' : 'std';
+const ev = () => ENDV[variant()];
+function withBusy(fn){ $('genBusy').classList.remove('hidden'); setTimeout(() => { try { fn(); } finally { $('genBusy').classList.add('hidden'); } }, 50); }
+function loadEndless(v){
+  if (v) { save.endlessVariant = v; store.set(save); }
+  withBusy(() => {
+    mode = 'endless'; const E = ev(); const n = E.n, big = variant() === 'mon';
+    const diff = big ? 6 : Math.min(6, 1 + Math.floor((n - 1) / 2));
+    const L = generate((Date.now() ^ (n * 2654435761)) >>> 0, diff, null, { counts: E.counts, big });
+    for (const g of L.gimmicks || []) if (!(big && g === 'sensor')) E.counts[g] = (E.counts[g] || 0) + 1;
+    store.set(save);
+    buildLevel(L); hideScreens(); $('hud').classList.remove('hidden');
+  });
+}
+function loadCode(code){
+  const L = fromBoardCode(code); if (!L) return false;
+  save.endlessVariant = L.big ? 'mon' : 'std'; store.set(save);
+  mode = 'endless'; L.shared = true; buildLevel(L); hideScreens(); $('hud').classList.remove('hidden'); return true;
 }
 function retry(){
-  if (!level || busy) return; for (const b of level.blocks){ b.ori = b.init; b.parts.body.quaternion.copy(ORI_QUAT[b.ori]); }
+  if (!level || busy) return; autoQueue = null; for (const b of level.blocks){ b.ori = b.init; b.parts.body.quaternion.copy(ORI_QUAT[b.ori]); }
   moves = 0; cleared = false; history.length = 0; deselect(); sim = simulate(level); applySim(sim, true); updateCaption(); snd.tick(); $('clear').classList.add('hidden');
 }
 function hideScreens(){ ['title', 'select', 'clear'].forEach(id => $(id).classList.add('hidden')); }
-function unlocked(i){ return i === 0 || !!save.cleared[i - 1] || !!save.cleared[i]; }
+const exOpen = () => CAMPAIGN.filter(c => c.ch === '応用').every(c => save.cleared[c.id]);
+function unlocked(i){
+  if (save.cleared[stageId(i)]) return true;
+  if (CAMPAIGN[i].ch === 'EX') return exOpen() && (CAMPAIGN[i - 1].ch !== 'EX' || !!save.cleared[stageId(i - 1)]);
+  return i === 0 || !!save.cleared[stageId(i - 1)];
+}
 function openSelect(){
   const g = $('stGrid'); g.innerHTML = '';
+  let lastCh = null;
+  const CH_EN = { '基本': 'Fundamentals', '色': 'Colour', '仕掛け': 'Mechanisms', '応用': 'Synthesis', 'EX': 'Monument' };
   CAMPAIGN.forEach((s, i) => {
-    const c = save.cleared[i]; const lock = !unlocked(i);
+    if (s.ch !== lastCh){ lastCh = s.ch; const h = document.createElement('div'); h.className = 'chap';
+      const n = CAMPAIGN.filter(x => x.ch === s.ch), done = n.filter(x => save.cleared[x.id]).length;
+      h.innerHTML = `<span>${s.ch === 'EX' ? '大構成' : s.ch}</span><em>${CH_EN[s.ch] || ''}</em><i>${s.ch === 'EX' && !exOpen() ? '応用章をすべてクリアで解放' : done + ' / ' + n.length}</i>`;
+      if (s.ch === 'EX') h.classList.add('ex'); g.appendChild(h); }
+    const c = save.cleared[s.id]; const lock = !unlocked(i);
     const d = document.createElement('button'); d.className = 'st' + (lock ? ' lock' : '') + (mode === 'campaign' && i === stageIdx && level ? ' cur' : '');
-    d.innerHTML = `<div class="n">No.${String(i + 1).padStart(2, '0')}</div><div class="t">${lock ? '———' : s.t}</div><div class="s">${c ? starStr(c.stars) : lock ? '' : '☆☆☆'}</div>`;
+    const exI = s.ch === 'EX' ? CAMPAIGN.filter(c => c.ch === 'EX').indexOf(s) + 1 : 0;
+    d.innerHTML = `<div class="n">${exI ? 'EX-' + String(exI).padStart(2, '0') : 'No.' + String(i + 1).padStart(2, '0')}</div><div class="t">${lock ? '———' : s.t}</div><div class="s">${c ? (c.answer ? '解答参照' : starStr(c.stars)) : lock ? '' : '☆☆☆'}</div>`;
     if (!lock) d.addEventListener('click', () => { initAudio(); snd.tick(); loadStage(i); });
     g.appendChild(d);
   });
   $('select').classList.remove('hidden');
 }
-function firstUnfinished(){ for (let i = 0; i < CAMPAIGN.length; i++) if (!save.cleared[i]) return i; return CAMPAIGN.length - 1; }
+function firstUnfinished(){ for (let i = 0; i < CAMPAIGN.length; i++) if (!save.cleared[stageId(i)] && unlocked(i)) return i; let k = CAMPAIGN.length - 1; while (k > 0 && !unlocked(k)) k--; return k; }
 $('tStart').textContent = Object.keys(save.cleared).length ? '続きから' : 'はじめる';
 $('tStart').addEventListener('click', () => { initAudio(); snd.tick(); loadStage(firstUnfinished()); });
 $('tSelect').addEventListener('click', () => { initAudio(); snd.tick(); $('title').classList.add('hidden'); openSelect(); });
-$('tEndless').addEventListener('click', () => { initAudio(); snd.tick(); loadEndless(); });
+$('tEndless').addEventListener('click', () => { initAudio(); snd.tick(); loadEndless('std'); });
+$('tMonument').addEventListener('click', () => { initAudio(); snd.tick(); loadEndless('mon'); });
+document.querySelectorAll('#endSwitch button').forEach(b => b.addEventListener('click', () => { initAudio(); snd.tick(); if (b.dataset.v !== variant() || level.shared) loadEndless(b.dataset.v); }));
+$('bCopy').addEventListener('click', () => { const c = $('codeTxt').textContent; try { navigator.clipboard.writeText(c).then(() => toast('盤面番号をコピーしました'), () => toast(c)); } catch (e) { toast(c); } });
+$('bCodeIn').addEventListener('click', () => { $('codeErr').textContent = ''; $('codeIn').value = ''; $('codeDlg').classList.remove('hidden'); setTimeout(() => $('codeIn').focus(), 50); });
+$('codeClose').addEventListener('click', () => $('codeDlg').classList.add('hidden'));
+const goCode = () => { const v = $('codeIn').value; $('codeErr').textContent = ''; withBusy(() => { if (loadCode(v)) $('codeDlg').classList.add('hidden'); else $('codeErr').textContent = '盤面番号を読み取れませんでした。例：M6-1A2B3C-4F-CDLP+'; }); };
+$('codeGo').addEventListener('click', goCode);
+$('codeIn').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') goCode(); });
 $('sClose').addEventListener('click', () => { $('select').classList.add('hidden'); if (!level) $('title').classList.remove('hidden'); });
-$('sEndless').addEventListener('click', () => { snd.tick(); loadEndless(); });
+$('sEndless').addEventListener('click', () => { snd.tick(); loadEndless(variant()); });
 $('cNext').addEventListener('click', () => { snd.tick();
-  if (mode === 'campaign'){ if (stageIdx + 1 < CAMPAIGN.length) loadStage(stageIdx + 1); else loadEndless(); }
-  else { save.endlessN++; store.set(save); loadEndless(); } });
+  if (mode === 'campaign'){ const nx = stageIdx + 1;
+    if (nx < CAMPAIGN.length && unlocked(nx)) loadStage(nx); else if (nx < CAMPAIGN.length) { $('clear').classList.add('hidden'); openSelect(); } else loadEndless(); }
+  else { if (!level.shared){ ev().n++; store.set(save); } loadEndless(); } });
 $('cRetry').addEventListener('click', retry);
 $('cSelect').addEventListener('click', () => { $('clear').classList.add('hidden'); openSelect(); });
 $('bMenu').addEventListener('click', () => { initAudio(); snd.tick(); openSelect(); });
 $('bRetry').addEventListener('click', () => { initAudio(); retry(); });
+$('bHelp').addEventListener('click', () => { if (!level) return; initAudio(); snd.tick();
+  $('helpNote').innerHTML = mode === 'endless' && !level.shared
+    ? 'ヒントを使うと「ヒントなし連続クリア」が途切れます。<br>解答を使った部屋はスキップ扱い（最高記録は更新されません）。'
+    : 'ヒント1回で最高★2、2回以上で★1。<br>解答を見る・適用すると記録は「解答参照」になり、次の部屋は解放されます。';
+  $('hApply').disabled = $('hShow').disabled = $('hHint').disabled = !!(cleared || autoQueue);
+  $('helpSheet').classList.remove('hidden'); });
+const closeHelp = () => $('helpSheet').classList.add('hidden');
+$('hClose').addEventListener('click', closeHelp);
+$('hHint').addEventListener('click', () => { closeHelp(); showHint(); });
+$('hShow').addEventListener('click', () => { closeHelp(); showAnswer(); });
+$('hApply').addEventListener('click', () => { closeHelp(); applyAnswer(); });
 $('bMute').addEventListener('click', () => { initAudio(); setMuted(!muted); });
-$('modeBtn').addEventListener('click', () => { initAudio(); snd.tick(); if (mode === 'campaign') loadEndless(); else loadStage(firstUnfinished()); });
-document.querySelectorAll('.vb').forEach(e => e.addEventListener('click', () => { snd.tick(); setView(e.dataset.view); }));
+$('bSym').addEventListener('click', () => { initAudio(); snd.tick(); setSymbols(!symbolsOn); toast(symbolsOn ? '記号表示 ON — 赤△ 緑○ 青□' : '記号表示 OFF'); });
+$('modeBtn').addEventListener('click', () => { initAudio(); snd.tick(); if (mode === 'campaign') loadEndless(variant()); else loadStage(firstUnfinished()); });
+$('bView').addEventListener('click', () => { snd.tick(); setView(VIEW_ORDER[(VIEW_ORDER.indexOf(viewName) + 1) % 3]); });
+setSymbols(symbolsOn);
 function bindRot(id, kind){
   const el = $(id); let lp = null, longFired = false, downOn = false;
   el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse'){ hoverKind = kind; hl(kind, true); showPreview(kind); } });
@@ -1130,7 +1999,7 @@ function bindRot(id, kind){
     if (e.pointerType !== 'mouse'){ hl(kind, true); lp = setTimeout(() => { longFired = true; showPreview(kind); vibrate(8); }, 320); } });
   const end = (e, commit) => { if (lp){ clearTimeout(lp); lp = null; } if (!downOn) return; downOn = false;
     if (e.pointerType !== 'mouse') hl(kind, false);
-    if (longFired){ longFired = false; clearPreview(); return; }   // long-press = look only
+    if (longFired){ longFired = false; clearPreview(); return; }
     if (commit) rotateSel(kind); };
   el.addEventListener('pointerup', e => end(e, true));
   el.addEventListener('pointercancel', e => end(e, false));
@@ -1140,7 +2009,7 @@ bindRot('rYm', 'L'); bindRot('rYp', 'R'); bindRot('rHu', 'U'); bindRot('rHd', 'D
 $('bUndo').addEventListener('click', () => { initAudio(); undo(); });
 
 /* picking: tap without drag */
-const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), V3s = new THREE.Vector3();
 let down = null, activePtrs = 0;
 canvas.addEventListener('pointerdown', e => { activePtrs++; down = activePtrs === 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null; });
 canvas.addEventListener('pointerup', e => {
@@ -1149,16 +2018,26 @@ canvas.addEventListener('pointerup', e => {
   if (dx * dx + dy * dy > 64 || dt > 450 || !level) return;
   initAudio();
   ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
-  const hits = ray.intersectObjects(levelGroup.children, true);
-  const h = hits.find(x => x.object.userData.block);
-  if (h) select(h.object.userData.block); else deselect();
+  const cands = [];
+  for (const h of ray.intersectObjects(levelGroup.children, true)){ const b = h.object.userData.block; if (b && !cands.includes(b)) cands.push(b); }
+  // generous hit area: also blocks whose centre is within ~34 px (phones: 44 px) of the tap, nearest first
+  const rad = (isTouch ? 44 : 34), near = [];
+  for (const b of level.blocks){ V3s.copy(b.obj.position).project(camera); if (V3s.z > 1) continue;
+    const sx = (V3s.x + 1) / 2 * innerWidth, sy = (1 - V3s.y) / 2 * innerHeight, d2 = (sx - e.clientX) ** 2 + (sy - e.clientY) ** 2;
+    if (d2 < rad * rad) near.push([b, d2]); }
+  near.sort((x, y) => x[1] - y[1]); for (const [b] of near) if (!cands.includes(b)) cands.push(b);
+  if (!cands.length) return deselect();
+  // tapping the already selected block again moves the selection to the next candidate under the finger
+  const cur = selected || lastInfoBlock; const k = cands.indexOf(cur);
+  const pick = k >= 0 && cands.length > 1 ? cands[(k + 1) % cands.length] : cands[0];
+  select(pick);
 });
 canvas.addEventListener('pointercancel', () => { activePtrs = Math.max(0, activePtrs - 1); down = null; });
 document.addEventListener('contextmenu', e => e.preventDefault());
 ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 
 window.addEventListener('keydown', e => {
-  if (!level || $('hud').classList.contains('hidden')) return;
+  if (!level || $('hud').classList.contains('hidden') || !$('codeDlg').classList.contains('hidden')) return;
   const k = e.code;
   if (k === 'KeyQ' || k === 'ArrowLeft'){ e.preventDefault(); rotateSel('L'); }
   else if (k === 'KeyE' || k === 'ArrowRight'){ e.preventDefault(); rotateSel('R'); }
@@ -1167,6 +2046,7 @@ window.addEventListener('keydown', e => {
   else if (k === 'Tab'){ e.preventDefault(); const rot = level.blocks.filter(b => !b.fixed); if (rot.length){ const i = rot.indexOf(selected); select(rot[(i + (e.shiftKey ? rot.length - 1 : 1)) % rot.length]); } }
   else if (k === 'Escape') deselect();
   else if (k === 'KeyR') retry();
+  else if (k === 'KeyH') showHint();
   else if (k === 'KeyZ' || k === 'Backspace'){ e.preventDefault(); undo(); }
   else if (k === 'KeyM') setMuted(!muted);
   else if (k === 'Digit1') setView('iso'); else if (k === 'Digit2') setView('top'); else if (k === 'Digit3') setView('front');
@@ -1189,9 +2069,17 @@ function frame(){
     if (camAnim.t >= 1) camAnim = null; }
   controls.update();
   let moving = false;
-  if (anim){ anim.t = Math.min(1, anim.t + dt / anim.dur); anim.b.parts.body.quaternion.slerpQuaternions(anim.from, anim.to, ease(anim.t)); moving = true; if (anim.t >= 1) finishRotation(); }
+  if (anim){ anim.t = Math.min(1, anim.t + dt / anim.dur); for (const it of anim.items) it.b.parts.body.quaternion.slerpQuaternions(it.from, it.to, ease(anim.t)); moving = true; if (anim.t >= 1) finishRotation(); }
   if (level){
     for (const b of level.blocks){
+      if (b.mv && b.mvK !== b.mvOn){ b.mvK = b.mvOn ? Math.min(1, b.mvK + dt / 0.6) : Math.max(0, b.mvK - dt / 0.6); placeMover(b, ease(b.mvK)); moving = true; }
+      if (b.act && b.actK !== b.actOn){ b.actK = b.actOn ? Math.min(1, b.actK + dt / 0.45) : Math.max(0, b.actK - dt / 0.45); actTransform(b, ease(b.actK)); moving = true; }
+      if (b.jamT > 0){ b.jamT -= dt; const k = Math.min(1, b.jamT) * 0.022;   // stone shudder
+        b.parts.body.position.x = (Math.random() - 0.5) * k; b.parts.body.position.z = (Math.random() - 0.5) * k; if (b.jamT <= 0) b.parts.body.position.x = b.parts.body.position.z = 0; moving = true; }
+      if (b.type === 'T' && b.openK !== b.gateOpen){   // monolith sinks into the floor / rises back
+        b.openK = b.gateOpen ? Math.min(1, b.openK + dt / 0.5) : Math.max(0, b.openK - dt / 0.5); gateTransform(b, ease(b.openK));
+        moving = true;
+      }
       if (b.targetLit == null) continue;
       b.lit += (b.targetLit - b.lit) * Math.min(1, dt * 3.5);
       if (b.type === 'G'){
@@ -1200,7 +2088,7 @@ function frame(){
         b.parts.coreM.emissiveIntensity = 0.22 + b.lit * 3.2 + (b.partial ? 0.5 + Math.sin(b.floatT * 9) * 0.3 : 0);
         b.parts.ring.material.emissiveIntensity = 0.12 + b.lit * 1.4;
         if (b.lit > 0.01) moving = true;
-      } else if (b.parts.coreM){ b.parts.coreM.emissiveIntensity = b.lit * (b.type === 'P' ? 2.6 : 1.6); }
+      } else if (b.parts.coreM){ b.parts.coreM.emissiveIntensity = b.lit * (b.type === 'P' ? 2.6 : b.type === 'S' ? 0.9 : b.type === 'N' ? 3 : b.type === 'A' ? 2.2 : b.type === 'D' ? 0.5 : 1.6) + (b.type === 'A' ? 0.25 * (b.act ? b.actK : 1) : 0); }
     }
   }
   for (const l of PL){ const t = l.userData.target || 0; l.intensity += (t - l.intensity) * Math.min(1, dt * 4);
@@ -1212,19 +2100,97 @@ function frame(){
   if (moving || (shadowFrame++ % 20 === 0)) renderer.shadowMap.needsUpdate = true;
   renderer.render(scene, camera);
 }
-/* idle backdrop for the title: show stage 1 behind the card */
-(function(){ const L = prepare(descFromSpec(CAMPAIGN[(Object.keys(save.cleared).length) % 12]), 999, [1, 2]); if (L){ buildLevel(L); } })();
+/* idle backdrop for the title */
+(function(){ const hand = CAMPAIGN.filter(c => !c.gen); const L = prepare(descFromSpec(hand[Object.keys(save.cleared).length % hand.length]), 999, [1, 2]); if (L){ buildLevel(L); } })();
 frame();
 
 /* test / debug hooks */
 window.__ml = {
+  /* exhaustive search from the initial state; gens = button rotations */
+  search(gens){ gens = gens || ['Yp', 'Ym', 'Xp', 'Xm'];
+    const groups = rotGroups(level.blocks).filter(g => g.some(b => b.sol)); const keep = level.blocks.map(b => b.ori);
+    const start = groups.map(g => g[0].init);
+    const rels = groups.map(g => g.map(b => mmul(mT(ORIS[g[0].init]), ORIS[b.init])));
+    const apply = st => groups.forEach((g, gi) => g.forEach((b, i) => { b.ori = ORI_KEY.get(mmul(ORIS[st[gi]], rels[gi][i]).join(',')); }));
+    const key = st => st.join(','); const prev = new Map([[key(start), null]]); let q = [start], found = null, n = 0;
+    while (q.length && !found){ const nq = []; for (const st of q){ apply(st); if (simulate(level).solved){ found = st; break; }
+      for (let gi = 0; gi < groups.length; gi++) for (const g of gens){ const ns = st.slice(); ns[gi] = TRANS[st[gi]][g]; const k = key(ns);
+        if (!prev.has(k)){ prev.set(k, [st, gi, g]); nq.push(ns); } } n++; } q = nq; }
+    const path = []; let cur = found; while (cur && prev.get(key(cur))){ const [p, gi, g] = prev.get(key(cur)); path.unshift([groups[gi].map(b => b.type + '(' + b.pos.join(',') + ')').join('+'), g]); cur = p; }
+    level.blocks.forEach((b, i) => { b.ori = keep[i]; });
+    return { solvable: !!found, moves: path.length, path, explored: prev.size };
+  },
   solve(){ for (const b of level.blocks) if (b.sol){ b.ori = b.solOri; b.parts.body.quaternion.copy(ORI_QUAT[b.ori]); } sim = simulate(level); applySim(sim, false); return sim.solved; },
-  state: () => ({ busy, mode, stageIdx, moves, par: level && level.par, solved: sim && sim.solved, blocks: level && level.blocks.length }),
-  verifyAll(){ const out = []; CAMPAIGN.forEach((s, i) => { const L = s.gen ? generate(s.gen[0], s.gen[1]) : prepare(descFromSpec(s), 1000 * i + 17, s.scr);
-      if (!L){ out.push([i, 'FAIL prepare']); return; } const init = simulate(L).solved; for (const b of L.blocks) b.ori = b.solOri; out.push([i, L.par, init ? 'INIT-SOLVED' : 'ok', simulate(L).solved ? 'solvable' : 'UNSOLVABLE', L.size.join('x'), L.blocks.length]); }); return out; },
-  genTest(n){ let ok = 0; for (let i = 0; i < n; i++){ const L = generate(i * 7 + 3, 1 + (i % 6)); for (const b of L.blocks) b.ori = b.solOri; if (simulate(L).solved) ok++; } return ok + '/' + n; },
-  _dbg: { tryGen, prepare, mulberry, simulate },
-  select: i => select(level.blocks.filter(b => !b.fixed)[i]), rotate: k => rotateSel(k), view: setView, load: loadStage, endless: loadEndless
+  finish(){ if (sim && sim.solved && !cleared){ moves = Math.max(moves, level.par); onSolved(); } },
+  state: () => ({ busy, mode, stageIdx, moves, par: level && level.par, solved: sim && sim.solved, blocks: level && level.blocks.length,
+    open: sim ? sim.open.size : 0, oris: level && level.blocks.filter(b => !b.fixed).map(b => b.ori) }),
+  verifyAll(){ return CAMPAIGN.map((s, i) => { const L = buildStage(i);
+      if (!L) return [s.id, 'FAIL prepare']; const init = simulate(L).solved; const gm = [...gimmicksPresent(L)];
+      for (const b of L.blocks) b.ori = b.solOri; const r = simulate(L);
+      return [s.id, L.par, init ? 'INIT-SOLVED' : 'ok', r.solved ? 'solvable' : 'UNSOLVABLE', L.size.join('x'), L.blocks.length, gm.join('+'), 'active=' + r.active.size, 'jam=' + r.jam.size, 'fairLinks=' + rotGroups(L.blocks).filter(g => g.length > 1).every(linkFair)]; }); },
+  genTest(n){ const out = { ok: 0, overCap: 0, fallback: 0, byGim: {} }; const t0 = performance.now();
+    for (let i = 0; i < n; i++){ const L = generate(i * 7919 + 3, 1 + (i % 6)); const gm = L.gimmicks || [];
+      if (gm.length > ENDLESS_MAX_GIMMICKS) out.overCap++; if (L.fallback) out.fallback++;
+      for (const g of gm) out.byGim[g] = (out.byGim[g] || 0) + 1; if (L.twoSided) out.twoSidedRooms = (out.twoSidedRooms || 0) + 1;
+      for (const b of L.blocks) b.ori = b.solOri; if (simulate(L).solved) out.ok++; }
+    out.ms = Math.round(performance.now() - t0); return out; },
+  jamScan(id){ // exhaustive: every orientation combination of the rotatable groups — no state may jam
+    const i = CAMPAIGN.findIndex(c => c.id === id); const L = buildStage(i); const groups = rotGroups(L.blocks);
+    const rels = groups.map(g => g.map(b => mmul(mT(ORIS[g[0].init]), ORIS[b.init])));
+    let jams = 0, total = 0; const st = groups.map(() => 0);
+    const rec = k => { if (k === groups.length){ total++; groups.forEach((g, gi) => g.forEach((b, j) => { b.ori = ORI_KEY.get(mmul(ORIS[st[gi]], rels[gi][j]).join(',')); }));
+        if (simulate(L).jam.size) jams++; return; }
+      for (let o = 0; o < 24; o++){ st[k] = o; rec(k + 1); } };
+    if (groups.length <= 3) rec(0); return { id, groups: groups.length, total, jams }; },
+  jamSelfTest(){ // a mirror whose own sensor slides it out of the beam: must be detected as a jam, not loop forever
+    const L = descFromSpec({ size: [5,1,5], b: [['E',0,0,0,'+x',1], ['M',2,0,0,'+x-z',{ mv: [1, [3,0,0]] }], ['N',2,0,2,1], ['G',4,0,4,1]] });
+    for (const b of L.blocks) b.ori = b.sol ? oriForVec(b.type, b.sol) : 0;
+    const t0 = performance.now(); const r = simulate(L);
+    return { valid: validateLevel(L), jam: [...r.jam], active: [...r.active], ms: +(performance.now() - t0).toFixed(2) }; },
+  endlessSim(N){ const counts = {}, kinds = {}, byDiff = {}; let ok = 0, fallback = 0, jams = 0; const t0 = performance.now();
+    for (let n = 1; n <= N; n++){ const diff = Math.min(6, 1 + Math.floor((n - 1) / 2));
+      const L = generate(n * 7919 + 11, diff, null, { counts }); if (L.fallback) fallback++;
+      for (const g of L.gimmicks || []){ counts[g] = (counts[g] || 0) + 1; }
+      if (L.sensorKind) kinds[L.sensorKind] = (kinds[L.sensorKind] || 0) + 1;
+      byDiff[diff] = (byDiff[diff] || 0) + (L.gimmicks || []).length;
+      for (const b of L.blocks) b.ori = b.solOri; const r = simulate(L); if (r.solved) ok++; if (r.jam.size) jams++; }
+    return { N, ok, fallback, jams, counts, sensorKinds: kinds, ms: Math.round(performance.now() - t0) }; },
+  relaxRate(diff, kind, n){ const counts = {}; for (const g of Object.keys(GIMMICK_NAMES)) counts[g] = g === kind ? 0 : 99;
+    let relaxed = 0; const t0 = performance.now(); for (let i = 0; i < n; i++){ const L = generate(i * 104729 + 5, diff, null, { counts }); if (!(L.gimmicks || []).includes(kind)) relaxed++; }
+    return { diff, kind, n, relaxed, ms: Math.round(performance.now() - t0) }; },
+  monumentSim(N){ const counts = {}; let ok = 0, fallback = 0, jams = 0, init = 0, maxMs = 0, sensor = 0, codeOK = 0; const sizes = {}, gcount = {}; const t0 = performance.now();
+    for (let n = 1; n <= N; n++){ const t1 = performance.now(); const L = generate(n * 104729 + 17, 6, null, { big: true, counts }); maxMs = Math.max(maxMs, performance.now() - t1);
+      if (L.fallback){ fallback++; continue; }
+      for (const g of L.gimmicks) if (g !== 'sensor') counts[g] = (counts[g] || 0) + 1; if (L.gimmicks.includes('sensor')) sensor++;
+      const k = L.gimmicks.filter(g => g !== 'sensor').length; gcount[k] = (gcount[k] || 0) + 1; sizes[L.size.join('x')] = (sizes[L.size.join('x')] || 0) + 1;
+      if (simulate(L).solved) init++;
+      const code = boardCode(L.genInfo); const L2 = fromBoardCode(code);
+      if (L2 && L2.blocks.length === L.blocks.length && L2.blocks.every((b, i) => b.type === L.blocks[i].type && b.pos.join() === L.blocks[i].pos.join() && b.init === L.blocks[i].init)) codeOK++;
+      for (const b of L.blocks) b.ori = b.solOri; const r = simulate(L); if (r.solved) ok++; if (r.jam.size) jams++; }
+    return { N, ok, initSolved: init, fallback, jams, codeOK, counts, gimmicksPerRoom: gcount, withSensor: sensor, sizes, avgMs: Math.round((performance.now() - t0) / N), maxMs: Math.round(maxMs) }; },
+  jamSample(id, n){ // random orientation states: jams, and movers that can change their own (or an upstream) trigger
+    const i = CAMPAIGN.findIndex(c => c.id === id); const L = buildStage(i); const groups = rotGroups(L.blocks);
+    const rels = groups.map(g => g.map(b => mmul(mT(ORIS[g[0].init]), ORIS[b.init]))); const R = mulberry(77);
+    const movers = [...new Set(L.blocks.filter(b => b.mv).map(b => b.mv.gid))]; const sens = L.blocks.filter(b => b.type === 'N');
+    let jams = 0, feedback = 0;
+    for (let k = 0; k < n; k++){
+      groups.forEach((g, gi) => { const o = Math.floor(R() * 24); g.forEach((b, j) => { b.ori = ORI_KEY.get(mmul(ORIS[o], rels[gi][j]).join(',')); }); });
+      const r = simulate(L); if (r.jam.size) jams++;
+      for (const g of movers){ if (!r.active.has(g)) continue; const sg = r.stage.get(g) || 0;
+        const up = new Set([g, ...[...r.stage].filter(([x, st]) => st < sg).map(([x]) => x)]);
+        const off = simulate(L, new Set([...r.active].filter(x => x !== g)));
+        const lit = rr => { const s2 = new Set(); for (const sn of sens) if (rr.sensorIn.get(sn)) s2.add(sn.gid); return s2; };
+        const a = lit(r), b2 = lit(off); if ([...up].some(x => a.has(x) !== b2.has(x))) feedback++; } }
+    return { id, samples: n, groups: groups.length, jams, moverFeedback: feedback }; },
+  screenPos(i){ const b = level.blocks[i]; const v = b.obj.position.clone().project(camera); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight, type: b.type }; },
+  selectedIndex: () => level.blocks.indexOf(selected || lastInfoBlock),
+  shown: () => [...shownActive()].sort(), relayLog: () => relayLog, hint: () => showHint(), showAnswer: () => showAnswer(), applyAnswer: () => applyAnswer(), help: () => ({ hints: helpState.hints, answer: helpState.answer, auto: !!autoQueue }),
+  note: () => $('prevNote').textContent, stars: () => $('capStars').textContent,
+  twoSidedCheck(){ const L = { size: [5,1,5], blocks: descFromSpec(CAMPAIGN.find(c => c.id === 'twoface')).blocks };
+    for (const b of L.blocks) b.ori = b.sol ? oriForVec(b.type, b.sol) : 0; const r = simulate(L);
+    return { solved: r.solved, sides: [...mirrorSides(r).values()].map(v => [...v]) }; },
+  select: i => select(level.blocks.filter(b => !b.fixed)[i]), selectBlock: t => select(level.blocks.find(b => b.type === t)), rotate: k => rotateSel(k),
+  view: setView, load: loadStage, loadId: id => loadStage(CAMPAIGN.findIndex(c => c.id === id)), endless: loadEndless, symbols: setSymbols
 };
 </script>
 </body>
