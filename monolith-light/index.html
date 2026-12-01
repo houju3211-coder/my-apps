@@ -2094,10 +2094,49 @@ function ttFinger(kind, once){
   f.style.setProperty('--fx', v[0]); f.style.setProperty('--fy', v[1]); void f.offsetWidth; f.classList.add('on');
   if (once) ttFingerT = setTimeout(() => f.classList.remove('on'), 1500 * once);
 }
-function ttEdge(kind, on){ ttEl.querySelectorAll('.tte').forEach(a => a.classList.toggle('hot', !!on && a.dataset.k === kind)); }
+function ttEdge(kind, on){ ringKind = on ? kind : null; ttEl.querySelectorAll('.tte').forEach(a => a.classList.toggle('hot', !!on && a.dataset.k === kind)); }
 function ttRefuse(){
   const b = lastInfoBlock; if (!b || !b.fixed) return;
   b.jamT = 0.45; snd.knock(); vibrate([10, 40, 10]); ttNote('固定 — このブロックは回せない'); setTimeout(() => { if (ttBlock === b) ttNote(''); }, 1500);
+}
+
+/* ---------- board rotation rings: the two swipe axes around the selected block ----------
+   idle: both rings faint · dragging / rim hover / key press: only the active axis, bright, with its arrow.
+   Axes come from genFor() (same hysteresis as the swipe) or, mid-drag, from the locked drag axis. */
+const BR = new THREE.Group(); BR.visible = false; scene.add(BR);
+const brGeo = new THREE.TorusGeometry(0.86, 0.011, 6, 160), brConeGeo = new THREE.ConeGeometry(0.048, 0.15, 14);
+const BR_LIGHT = new THREE.Color('#3b3b39'), BR_DARK = new THREE.Color('#c2f3ff');
+function mkRing(){
+  const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false, fog: false });
+  const ring = new THREE.Mesh(brGeo, mat), cone = new THREE.Mesh(brConeGeo, mat); ring.renderOrder = cone.renderOrder = 7;
+  BR.add(ring, cone); return { ring, cone, mat, a: 0 };
+}
+const brH = mkRing(), brV = mkRing(); let ringKind = null;
+const _brZ = new THREE.Vector3(0, 0, 1), _brY = new THREE.Vector3(0, 1, 0), _brB = new THREE.Vector3(), _brF = new THREE.Vector3(), _brT = new THREE.Vector3();
+const genVec = (g, out) => { const [x, y, z, s] = GEN_AXIS[g]; return out.set(x, y, z).multiplyScalar(s); };
+function placeRing(R, vec, sign){
+  R.ring.quaternion.setFromUnitVectors(_brZ, vec);
+  _brB.set(0, 0, 1).applyQuaternion(camera.quaternion); _brF.copy(_brB).addScaledVector(vec, -_brB.dot(vec));
+  if (_brF.lengthSq() < 1e-4){ R.cone.visible = false; return; }      // looking straight down the axis: no front point
+  R.cone.visible = true; _brF.normalize(); R.cone.position.copy(_brF).multiplyScalar(0.86);
+  _brT.copy(vec).cross(_brF).normalize().multiplyScalar(sign); R.cone.quaternion.setFromUnitVectors(_brY, _brT);   // where the near face goes
+}
+function updateBoardRing(dt){
+  const show = !!selected && !!level && !cleared && base === 'game' && !document.body.classList.contains('viewing');
+  if (!show){ BR.visible = false; brH.a = brV.a = 0; return; }
+  BR.visible = true; selected.obj.getWorldPosition(BR.position);
+  const d = ttDrag && ttDrag.axis ? ttDrag : null;
+  let act = null, hs = 1, vs = 1, hv = null, vv = null;
+  if (d){ act = d.axis; const sg = (d.ang || 0) >= 0 ? 1 : -1; if (act === 'H'){ hv = d.vec.clone().normalize(); hs = sg; } else { vv = d.vec.clone().normalize(); vs = sg; } }
+  else if (ringKind){ act = ringKind === 'R' || ringKind === 'L' ? 'H' : 'V'; if (ringKind === 'L') hs = -1; if (ringKind === 'D') vs = -1; }
+  if (!hv) hv = genVec(genFor('R'), new THREE.Vector3());   // + = swipe right
+  if (!vv) vv = genVec(genFor('U'), new THREE.Vector3());   // + = swipe up   (a locked 'V' drag uses the 'D' vector with its own sign)
+  placeRing(brH, hv, hs); placeRing(brV, vv, vs);
+  const IDLE = 0.18, HOT = 0.9, k = Math.min(1, dt * 12);
+  brH.a += ((!act ? IDLE : act === 'H' ? HOT : 0) - brH.a) * k; brV.a += ((!act ? IDLE : act === 'V' ? HOT : 0) - brV.a) * k;
+  const col = BR_LIGHT.clone().lerp(BR_DARK, themeK);
+  for (const R of [brH, brV]){ R.mat.color.copy(col); R.mat.opacity = R.a; R.ring.visible = R.a > 0.01; if (R.a <= 0.01) R.cone.visible = false;
+    R.cone.scale.setScalar(R.a > 0.5 ? 1.35 : 0.9); }
 }
 
 /* ---------- input: drag (multi-step, 90° detents) · rim tap (90°) · flick ---------- */
@@ -2730,6 +2769,7 @@ function frame(){
   if (themeK > 0 && level) for (const b of level.blocks) if (b.type === 'G' && b.lit > 0.02) b.parts.coreM.emissiveIntensity *= 1 + 0.5 * themeK;
   themeTick(dt);
   applyVO(dt);
+  updateBoardRing(dt);
   coachTick();
   // shadows: refresh while something moves, otherwise occasionally
   renderer.shadowMap.autoUpdate = false;
@@ -2971,7 +3011,7 @@ window.__ml = {
     return { id, samples: n, groups: groups.length, jams, moverFeedback: feedback }; },
   screenPos(i){ const b = level.blocks[i]; const v = b.obj.position.clone().project(camera); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight, type: b.type }; },
   selectedIndex: () => level.blocks.indexOf(selected || lastInfoBlock),
-  shown: () => [...shownActive()].sort(), relayLog: () => relayLog, vo: () => ({ x: VO.x, y: VO.y, z: VO.z, tx: VO.tx, ty: VO.ty, tz: VO.tz, rect: VO.rect, on: VO.on }), selInfo: () => $('selInfo').innerText, theme: () => ({ k: themeK, dark: themeDark, cls: document.documentElement.classList.contains('dark'), exp: renderer.toneMappingExposure, glow: beamGlow.value }), viewing: () => ({ on: document.body.classList.contains('viewing'), free: document.body.classList.contains('free'), bare: $('viewer').classList.contains('bare'), auto: controls.autoRotate, gallery: galleryMode, stash: !!liveStash, viewK, dim: beamDim.value }), photo: () => { takePhoto(); return lastPhoto; }, gallery: i => openGallery(i), tt: () => ({ block: ttBlock && ttBlock.type, drag: ttDragging, sel: selected && selected.type, last: lastInfoBlock && lastInfoBlock.type, dobj: ttDrag && JSON.stringify({ x0: ttDrag.x0, ax: ttDrag.axis }), note: $('ttNote').textContent, coach: coach && coach.i, finger: $('ttFinger').classList.contains('on') }), ttRefuse: () => { try { ttRefuse(); return $('ttNote').textContent; } catch (e) { return 'ERR ' + e.message; } }, coachNext: () => coach && coachNext(), genFor: k => genFor(k), nav: () => ({ base, stack: [...ovStack], entries: navEntries }), pause: () => openPause(), goTitle: () => goTitle(), hint: () => showHint(), showAnswer: () => showAnswer(), applyAnswer: () => applyAnswer(), help: () => ({ hints: helpState.hints, answer: helpState.answer, auto: !!autoQueue }),
+  shown: () => [...shownActive()].sort(), relayLog: () => relayLog, ring: () => ({ vis: BR.visible, h: +brH.a.toFixed(2), v: +brV.a.toFixed(2), hAx: brH.ring.quaternion.toArray().map(x => +x.toFixed(2)), hn: new THREE.Vector3(0,0,1).applyQuaternion(brH.ring.quaternion).toArray().map(x => +x.toFixed(2)), vn: new THREE.Vector3(0,0,1).applyQuaternion(brV.ring.quaternion).toArray().map(x => +x.toFixed(2)) }), vo: () => ({ x: VO.x, y: VO.y, z: VO.z, tx: VO.tx, ty: VO.ty, tz: VO.tz, rect: VO.rect, on: VO.on }), selInfo: () => $('selInfo').innerText, theme: () => ({ k: themeK, dark: themeDark, cls: document.documentElement.classList.contains('dark'), exp: renderer.toneMappingExposure, glow: beamGlow.value }), viewing: () => ({ on: document.body.classList.contains('viewing'), free: document.body.classList.contains('free'), bare: $('viewer').classList.contains('bare'), auto: controls.autoRotate, gallery: galleryMode, stash: !!liveStash, viewK, dim: beamDim.value }), photo: () => { takePhoto(); return lastPhoto; }, gallery: i => openGallery(i), tt: () => ({ block: ttBlock && ttBlock.type, drag: ttDragging, sel: selected && selected.type, last: lastInfoBlock && lastInfoBlock.type, dobj: ttDrag && JSON.stringify({ x0: ttDrag.x0, ax: ttDrag.axis }), note: $('ttNote').textContent, coach: coach && coach.i, finger: $('ttFinger').classList.contains('on') }), ttRefuse: () => { try { ttRefuse(); return $('ttNote').textContent; } catch (e) { return 'ERR ' + e.message; } }, coachNext: () => coach && coachNext(), genFor: k => genFor(k), nav: () => ({ base, stack: [...ovStack], entries: navEntries }), pause: () => openPause(), goTitle: () => goTitle(), hint: () => showHint(), showAnswer: () => showAnswer(), applyAnswer: () => applyAnswer(), help: () => ({ hints: helpState.hints, answer: helpState.answer, auto: !!autoQueue }),
   note: () => $('prevNote').textContent, stars: () => $('capStars').textContent,
   twoSidedCheck(){ const L = { size: [5,1,5], blocks: descFromSpec(CAMPAIGN.find(c => c.id === 'twoface')).blocks };
     for (const b of L.blocks) b.ori = b.sol ? oriForVec(b.type, b.sol) : 0; const r = simulate(L);
