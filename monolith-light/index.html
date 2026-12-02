@@ -147,6 +147,7 @@ body.viewing #bottom *,body.viewing #rail *{pointer-events:none !important;}
 .clBar .bigStars{font-size:17px;letter-spacing:.3em;margin:0 -.3em 0 0;}
 .clBar .clTitle{font-size:18px;margin-top:4px;}
 .clBar .clStats{margin:4px 0 12px;font-size:11px;line-height:1.7;}
+.clStats .under{color:var(--accent,#b08a3e);letter-spacing:.12em;}
 .clBtns{display:grid;grid-template-columns:1fr 1fr 1fr 1.35fr;gap:6px;}
 .clBtns .btn{margin:0;padding:12px 2px;font-size:11.5px;letter-spacing:.16em;}
 #cPhoto{position:absolute;top:8px;right:8px;width:34px;height:34px;}
@@ -217,11 +218,19 @@ html.dark .gchip.on i{box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 10px currentColor;
 /* coach marks */
 #coach{position:fixed;left:50%;top:calc(var(--sat) + 16px);transform:translateX(-50%);z-index:8;width:max-content;max-width:min(420px,calc(100vw - 32px));padding:12px 18px;border-radius:3px;
   font-size:12.5px;line-height:1.8;letter-spacing:.08em;color:var(--ink);text-align:center;}
-#coach.pop{animation:scrIn .35s ease both;}
+#coach.pop,#newEl.pop{animation:scrIn .35s ease both;}
+#newEl{position:fixed;left:50%;top:calc(var(--sat) + 16px);transform:translateX(-50%);z-index:8;width:max-content;max-width:min(400px,calc(100vw - 32px));padding:11px 18px 10px;border-radius:3px;
+  font-size:12px;line-height:1.75;letter-spacing:.08em;color:var(--ink);text-align:center;}
+#newEl .ey{display:block;font-size:9px;letter-spacing:.34em;color:var(--ink3);margin-bottom:2px;}
+#newEl b{font-family:var(--serif);font-weight:500;font-size:14px;letter-spacing:.16em;margin-right:.6em;}
+#newEl button{display:inline-block;margin-left:10px;font-size:10px;letter-spacing:.3em;padding:3px 12px;border:1px solid var(--line);border-radius:12px;color:var(--ink2);}
+.clRecap{font-size:11px;line-height:1.75;letter-spacing:.1em;color:var(--ink2);margin:-4px 0 12px;}
+.clRecap b{display:block;font-family:var(--serif);font-weight:500;font-size:12px;letter-spacing:.24em;color:var(--ink);}
+.tabs button svg{width:14px;height:14px;vertical-align:-2px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;}
 #coachNext{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.3em;padding:6px 18px;border:1px solid var(--ink);border-radius:14px;}
 #coachRing{position:fixed;left:0;top:0;border-radius:50%;border:1.5px solid var(--ink);pointer-events:none;z-index:7;animation:cring 1.4s ease-out infinite;}
 @keyframes cring{0%{box-shadow:0 0 0 0 rgba(29,29,28,.35);}100%{box-shadow:0 0 0 16px rgba(29,29,28,0);}}
-@media (orientation:portrait) and (max-width:720px){ #coach{top:calc(var(--sat) + 74px);font-size:12px;} }
+@media (orientation:portrait) and (max-width:720px){ #coach,#newEl{top:calc(var(--sat) + 74px);font-size:12px;} }
 .screen{animation:scrIn .28s ease both;} .screen.under{visibility:hidden;} @keyframes scrIn{from{opacity:0}to{opacity:1}}
 .btn.ghost{border-color:transparent;background:none;font-size:11px;letter-spacing:.3em;padding:10px 0;color:var(--ink2);}
 .btn em{display:block;font-style:normal;font-size:9px;letter-spacing:.2em;color:var(--ink3);margin-top:3px;min-height:1px;}
@@ -295,7 +304,7 @@ details.ops summary{cursor:pointer;letter-spacing:.24em;padding:6px 0;font-size:
     <div id="capText"></div>
     <div id="goals"></div>
     <hr>
-    <div id="capStats"><span>手数<b id="mv">0</b></span><span>最少<b id="par">0</b></span><span class="stars" id="capStars">★★★</span></div>
+    <div id="capStats"><span>手数<b id="mv">0</b></span><span title="用意した解き方の手数。別の解き方では、これより少なく解けることもある">目安<b id="par">0</b></span><span class="stars" id="capStars">★★★</span></div>
     <i id="capMore">説明 ▾</i>
   </div>
   <div id="rail">
@@ -307,6 +316,7 @@ details.ops summary{cursor:pointer;letter-spacing:.24em;padding:6px 0;font-size:
   </div>
   <div id="coach" class="glass hidden"><div id="coachText"></div><button id="coachNext">次へ</button></div>
   <div id="coachRing" class="hidden"></div>
+  <div id="newEl" class="glass hidden"><span class="ey">NEW · 新しい要素</span><b id="newElName"></b><span id="newElText"></span><button id="newElOk">OK</button></div>
   <div id="bottom">
     <div id="infoCol"><div id="prevNote"></div>
     <div id="selInfo" class="glass empty"></div></div>
@@ -357,7 +367,7 @@ details.ops summary{cursor:pointer;letter-spacing:.24em;padding:6px 0;font-size:
   <div class="setRow"><span>記号表示<em>色覚サポート — 赤△ 緑○ 青□</em></span><span class="seg" id="setSym"><button data-v="on">ON</button><button data-v="off">OFF</button></span></div>
   <div class="setRow"><span>画質<em id="setQNote">変更は再読み込み後に反映</em></span><span class="seg" id="setQ"><button data-v="auto">自動</button><button data-v="high">高</button><button data-v="low">省電力</button></span></div>
   <details class="ops"><summary>操作方法</summary>
-    ブロックをタップして選び、台座をスワイプして回す（指を動かした方向へ手前の面が動く。台座のふちをタップすると90°）。マウスでは、盤面の選んだブロックをそのままドラッグしても回る。<br>何もない所をドラッグで視点を回転、ピンチ／ホイールで拡大縮小。<br>
+    ブロックをタップして選び、台座をスワイプして回す（指を動かした方向へ手前の面が動く。台座のふちをタップすると90°）。マウスでは、盤面の選んだブロックをそのままドラッグしても回る。<br>何もない所をドラッグで視点を回転、ピンチ／ホイールで指（カーソル）の位置へ拡大縮小、2本指（PCは右ドラッグ）で平行移動。ブロックをダブルタップでそこへ寄り、何もない所のダブルタップか視点ボタンで全体に戻る。PCは選んだブロックの回転リングを掴んで回すことも、矢印をクリックして90°回すこともできる。<br>
     クリア後は「眺める」で完成した姿を鑑賞、カメラのボタン（PCは C）で写真を保存。<br>
     PC：Q / E・矢印キーで回転、Tabで選択切替、1〜3で視点、Z で一手戻す、R でリトライ、H でヒント、Esc でメニュー。</details>
   <button class="btn" id="setClose">閉じる</button>
@@ -367,7 +377,8 @@ details.ops summary{cursor:pointer;letter-spacing:.24em;padding:6px 0;font-size:
   <button class="ib" id="cPhoto" title="写真を撮る (C)" aria-label="写真を撮る"><svg viewBox="0 0 24 24"><path d="M4 8.5h3.2l1.6-2.2h6.4l1.6 2.2H20v10H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg></button>
   <div class="clHead"><span class="cleared" id="clNo">No. 01 — CLEARED</span><span class="bigStars" id="clStars">★★★</span></div>
   <div class="clTitle" id="clTitle">—</div>
-  <div class="clStats" id="clStats">手数 3 ／ 最少 3</div>
+  <div class="clStats" id="clStats">手数 3 ／ 目安 3</div>
+  <div class="clRecap hidden" id="clRecap"></div>
   <div class="clBtns"><button class="btn" id="cRetry">もう一度</button><button class="btn" id="cSelect">一覧</button><button class="btn" id="cView">眺める</button><button class="btn primary" id="cNext">次へ</button></div>
 </div></div>
 <div id="viewer" class="hidden">
@@ -637,14 +648,8 @@ const CAMPAIGN = [
     b: [['E',0,0,1,'+x',2], ['M',2,0,1,'+x-y',{ ini: '+x-z' }], ['M',2,2,1,'+x-y'], ['G',4,2,1,2], ['W',3,0,1]],
     coach: [{ at: 'M', text: '下の鏡を選ぼう。', until: 'select' },
             { at: 'tt', text: '今度は台座を上下にスワイプ。鏡が縦に傾いて、光が上へ向かう。', pc: '（盤面の鏡を上下にドラッグしても同じ）', until: 'solved', finger: 'U' }] },
-  { id: 'mirror1', ch: '基本', t: '第一の鏡', d: '鏡を選び、下の台座をスワイプして回す。ドラッグ中は回した後の光路が薄く見える。', size: [5,1,5], scr: [1,1],
-    b: [['E',0,0,2,'+x',1], ['M',3,0,2,'+x+z'], ['G',3,0,0,1]] },
-  { id: 'mirror2', ch: '基本', t: '二枚の鏡', d: '反射を重ねて、光の道筋を描く。石の壁は光を遮る。', size: [5,1,5], scr: [1,2],
-    b: [['E',0,0,0,'+z',2], ['M',0,0,3,'+x-z'], ['M',3,0,3,'+x+z'], ['G',3,0,0,2], ['W',2,0,1]] },
-  { id: 'detour', ch: '基本', t: '迂回', d: '壁を避けて遠回りする。使わない鏡もひとつ置かれている。', size: [5,1,5], scr: [1,2],
+  { id: 'detour', ch: '基本', t: '迂回', d: '石の壁は光を遮る。壁を避けて遠回りする。使わない鏡もひとつ置かれている。', size: [5,1,5], scr: [1,2],
     b: [['E',0,0,4,'+x',4], ['M',2,0,4,'+x+z'], ['M',2,0,1,'+x+z'], ['M',4,0,1,'+x+z'], ['G',4,0,0,4], ['W',1,0,2], ['W',3,0,3], ['M',0,0,1,null]] },
-  { id: 'rise', ch: '基本', t: '上昇', d: '鏡は縦にも傾けられる。台座を上下にスワイプして、光を上の層へ送る。', size: [5,3,5], scr: [1,2],
-    b: [['E',0,0,2,'+x',1], ['M',2,0,2,'+x-y'], ['M',2,2,2,'+x-y'], ['G',4,2,2,1], ['W',3,0,2]] },
   { id: 'corridor', ch: '基本', t: '立体の回廊', d: '上下と前後を往き来する光路。視点を回して、奥行きを読む。', size: [5,3,5], scr: [1,3],
     b: [['E',0,2,0,'+z',2], ['M',0,2,2,'+y+z'], ['M',0,0,2,'+x+y'], ['M',3,0,2,'+x-y'], ['M',3,2,2,'+y-z'], ['G',3,2,4,2], ['W',2,0,0], ['W',4,0,3], ['M',1,1,4,null]] },
   { id: 'split', ch: '基本', t: '分岐', d: 'スプリッターは透明なガラスの中の斜めの半透明膜で光を二本に分ける。半分は直進、半分は膜で90°曲がる。光の上の小さな矢印が進む向き。', size: [5,1,5], scr: [1,2],
@@ -653,16 +658,16 @@ const CAMPAIGN = [
     b: [['E',0,0,0,'+z',4], ['S',0,0,2,'+x-z'], ['M',0,0,4,'+x-z'], ['G',3,0,4,4], ['M',2,0,2,'+x-y'], ['M',2,1,2,'+y+z'], ['G',2,1,0,4], ['W',4,0,1]] },
   { id: 'twoface', ch: '基本', t: '表と裏', d: '鏡は表も裏も鏡面。一枚の鏡で、左右から来る二つの光を同時に別々の結晶へ曲げる。', size: [5,1,5], scr: [1,2],
     b: [['E',0,0,2,'+x',1], ['M',2,0,2,'+x+z'], ['G',2,0,0,1], ['E',4,0,2,'-x',4], ['G',2,0,4,4], ['W',4,0,4]] },
+  { id: 'crossing', ch: '基本', t: '両面の交差', d: '中央の鏡を、緑の光は表で、青の光は裏で使う。一枚の向きが二つの光路を同時に決める。', size: [5,2,5], scr: [1,3],
+    b: [['E',0,0,0,'+x',2], ['M',2,0,0,'+x-z'], ['M',2,0,2,'+x-z'], ['M',4,0,2,'+x-y'], ['G',4,1,2,2], ['E',2,1,4,'-y',4], ['M',2,0,4,'+y-z'], ['G',0,0,2,4], ['W',0,0,4], ['W',3,0,0], ['W',1,1,1]] },
   { id: 'mix', ch: '色', t: '色の合成', d: 'プリズムは入った光をすべて混ぜ、石の開口から放つ。赤と緑で、黄。', size: [5,1,5], scr: [1,2],
     b: [['E',0,0,1,'+x',1], ['E',2,0,4,'-z',2], ['P',2,0,1,'+x'], ['G',4,0,1,3]] },
-  { id: 'rgb', ch: '色', t: '三原色', d: '赤・緑・青。三つを一点に集めると、白い光になる。', size: [5,1,5], scr: [1,3],
-    b: [['E',0,0,2,'+x',1], ['E',4,0,0,'-x',2], ['M',2,0,0,'+x+z'], ['E',0,0,4,'+x',4], ['M',2,0,4,'+x+z'], ['P',2,0,2,'+x'], ['G',4,0,2,7]] },
-  { id: 'crossing', ch: '色', t: '両面の交差', d: '中央の鏡を、緑の光は表で、青の光は裏で使う。一枚の向きが二つの光路を同時に決める。', size: [5,2,5], scr: [1,3],
-    b: [['E',0,0,0,'+x',2], ['M',2,0,0,'+x-z'], ['M',2,0,2,'+x-z'], ['M',4,0,2,'+x-y'], ['G',4,1,2,2], ['E',2,1,4,'-y',4], ['M',2,0,4,'+y-z'], ['G',0,0,2,4], ['W',0,0,4], ['W',3,0,0], ['W',1,1,1]] },
   { id: 'highmix', ch: '色', t: '高みでの合成', d: '赤と青でマゼンタ。異なる高さから、光を上層のプリズムへ集める。', size: [5,3,5], scr: [1,3],
     b: [['E',0,0,0,'+y',1], ['M',0,2,0,'+x-y'], ['M',2,2,0,'+x-z'], ['E',4,0,2,'-x',4], ['M',2,0,2,'+x+y'], ['P',2,2,2,'+z'], ['G',2,2,4,5], ['W',1,0,1], ['W',3,1,3], ['M',4,1,4,null]] },
   { id: 'splitmix', ch: '色', t: '分光と合成', d: '一つの光を分け、もう一方を別の光と重ねる。', size: [5,3,5], scr: [1,3],
     b: [['E',0,0,2,'+x',1], ['S',1,0,2,'+x-z'], ['G',1,0,4,1], ['P',2,0,2,'+x'], ['G',4,0,2,3], ['E',4,2,0,'-x',2], ['M',2,2,0,'+x+z'], ['M',2,2,2,'+y+z']] },
+  { id: 'rgb', ch: '色', t: '三原色', d: '赤・緑・青。三つを一点に集めると、白い光になる。', size: [5,1,5], scr: [1,3],
+    b: [['E',0,0,2,'+x',1], ['E',4,0,0,'-x',2], ['M',2,0,0,'+x+z'], ['E',0,0,4,'+x',4], ['M',2,0,4,'+x+z'], ['P',2,0,2,'+x'], ['G',4,0,2,7]] },
   { id: 'whitecyan', ch: '色', t: '白とシアン', d: '三つの光源、二つのスプリッター、二つのプリズム。', size: [6,3,6], scr: [1,3],
     b: [['E',0,0,3,'+x',1], ['P',3,0,3,'+x'], ['G',5,0,3,7], ['E',3,0,0,'+z',2], ['S',3,0,1,'+y-z'], ['M',3,2,1,'+x+y'], ['P',1,2,1,'-y'], ['G',1,0,1,6],
         ['E',3,0,5,'-z',4], ['S',3,0,4,'+y+z'], ['M',3,2,4,'+x+y'], ['M',1,2,4,'+x-z']] },
@@ -672,24 +677,24 @@ const CAMPAIGN = [
     b: [['E',0,0,1,'+x',1], ['P',2,0,1,'+x'], ['E',4,0,4,'-x',2], ['M',2,0,4,'+x-z'], ['D',4,0,1,'+x-z',1], ['G',4,0,3,1], ['G',5,0,1,2], ['W',1,0,3]] },
   { id: 'gate', ch: '仕掛け', t: '光感応ゲート', d: '受光センサーに光が当たっている間だけ、床の刻印でつながった石柱が沈み、光が通れる。', size: [6,1,5], scr: [1,2],
     b: [['E',0,0,0,'+x',1], ['M',2,0,0,'+x-z'], ['N',2,0,2,1], ['E',0,0,3,'+x',4], ['T',3,0,3,1], ['M',5,0,3,'+x+z'], ['G',5,0,1,4], ['W',4,0,1]] },
-  { id: 'linked', ch: '仕掛け', t: '連動ミラー', d: '台座に二重の刻印がある二枚の鏡は、片方を回すともう片方も同じ軸・同じ角度で回る。', size: [5,1,5], scr: [1,3],
-    b: [['E',0,0,1,'+x',1], ['M',2,0,1,'+x-z',{ link: 1 }], ['M',2,0,3,'+x+z',{ link: 1 }], ['G',0,0,3,1], ['E',4,0,0,'-x',2], ['M',1,0,0,'+x+z'], ['G',1,0,4,2]] },
-  { id: 'portal', ch: '仕掛け', t: '導光ポータル', d: '石のアーチをくぐった光は、対のアーチから出てくる。くさび石のある面が正面。', size: [5,1,5], scr: [1,2],
-    b: [['E',0,0,0,'+z',1], ['M',0,0,2,'+x-z'], ['A',2,0,2,'+x',1], ['A',4,0,0,'+z',1], ['M',4,0,3,'+x+z'], ['G',2,0,3,1], ['W',3,0,2], ['W',1,0,4]] },
-  { id: 'gatelink', ch: '仕掛け', t: '開門と連動', d: '連動する鏡の表で赤をセンサーへ、裏で青を結晶へ。センサーが開いた門の先で、もう一枚の連動ミラーが緑を曲げる。', size: [6,2,6], scr: [1,3],
-    b: [['E',0,0,1,'+x',1], ['M',2,0,1,'+x-z',{ link: 1 }], ['N',2,0,3,1], ['E',5,0,1,'-x',4], ['G',2,0,0,4],
-        ['E',0,0,2,'+z',2], ['M',0,0,4,'+x-z'], ['T',4,0,4,1], ['M',5,0,4,'+x+z',{ link: 1 }], ['G',5,0,2,2], ['W',4,0,2], ['W',1,1,2], ['W',3,1,5]] },
-  { id: 'portalmix', ch: '仕掛け', t: '門と合成', d: 'ポータルで運んだ緑と、両面鏡で曲げた赤をプリズムで重ねる。鏡の裏は青の道。', size: [6,2,6], scr: [1,3],
-    b: [['P',3,0,3,'+x'], ['G',5,0,3,3], ['E',1,0,0,'+z',1], ['M',1,0,3,'+x-z'], ['A',3,0,0,'+x',1], ['A',3,0,5,'+z',1],
-        ['E',5,1,0,'-y',2], ['M',5,0,0,'+x-y'], ['E',1,0,5,'-z',4], ['G',0,0,3,4], ['W',2,0,1], ['W',4,1,4]] },
   { id: 'activate', ch: '仕掛け', t: '起動', d: 'スリットが石で塞がれた光源は休止中。受光センサーに光が当たっている間だけ、刻印でつながった光源が灯る。', size: [5,1,5], scr: [1,2],
     b: [['E',0,0,0,'+x',1], ['M',2,0,0,'+x-z'], ['N',2,0,2,1], ['E',4,0,4,'-x',4,{ act: 1 }], ['M',1,0,4,'+x-z'], ['G',1,0,1,4], ['W',3,0,2]] },
   { id: 'lift', ch: '仕掛け', t: '昇降', d: 'センサーが光を受けている間、鏡を載せた柱が一段せり上がる。上がった鏡の下は柱で塞がる。', size: [5,2,5], scr: [1,2],
     b: [['E',0,0,0,'+x',2], ['M',2,0,0,'+x-z'], ['N',2,0,2,1], ['E',0,1,2,'+x',1], ['M',3,0,2,'+x-z',{ mv: [1, [3,1,2]] }], ['G',3,1,4,1], ['W',1,0,3]] },
   { id: 'slide', ch: '仕掛け', t: '滑走', d: '床に彫られた溝に沿って、センサーが光を受けている間だけ鏡が滑る。溝の端の四角が行き先。', size: [5,1,5], scr: [1,2],
     b: [['E',0,0,0,'+x',1], ['M',2,0,0,'+x-z'], ['N',2,0,2,1], ['E',3,0,1,'+z',4], ['M',1,0,3,'+x-z',{ mv: [1, [3,0,3]] }], ['G',4,0,3,4], ['W',0,0,2]] },
-  { id: 'slit1', ch: '仕掛け', t: '細い隙間', d: 'スリット石は、隙間に沿って進む光だけを通す。', size: [5,1,5], scr: [1, 2], added: true, seed: 90117,
+  { id: 'linked', ch: '仕掛け', t: '連動ミラー', d: '台座に二重の刻印がある二枚の鏡は、片方を回すともう片方も同じ軸・同じ角度で回る。', size: [5,1,5], scr: [1,3],
+    b: [['E',0,0,1,'+x',1], ['M',2,0,1,'+x-z',{ link: 1 }], ['M',2,0,3,'+x+z',{ link: 1 }], ['G',0,0,3,1], ['E',4,0,0,'-x',2], ['M',1,0,0,'+x+z'], ['G',1,0,4,2]] },
+  { id: 'portal', ch: '仕掛け', t: '導光ポータル', d: '石のアーチをくぐった光は、対のアーチから出てくる。くさび石のある面が正面。', size: [5,1,5], scr: [1,2],
+    b: [['E',0,0,0,'+z',1], ['M',0,0,2,'+x-z'], ['A',2,0,2,'+x',1], ['A',4,0,0,'+z',1], ['M',4,0,3,'+x+z'], ['G',2,0,3,1], ['W',3,0,2], ['W',1,0,4]] },
+  { id: 'slit1', ch: '仕掛け', t: '細い隙間', d: 'スリット石は、隙間に沿って進む光だけを通す。', size: [5,1,5], scr: [1, 2], seed: 90117,
     b: [['E',0,0,0,'+z',2], ['M',0,0,2,'+x-z'], ['L',1,0,2,'z'], ['M',3,0,2,'+x-z'], ['L',3,0,3,'x'], ['G',3,0,4,2], ['L',3,0,1,'z'], ['M',1,0,4,null], ['W',4,0,0]] },
+  { id: 'gatelink', ch: '仕掛け', t: '開門と連動', d: '連動する鏡の表で赤をセンサーへ、裏で青を結晶へ。センサーが開いた門の先で、もう一枚の連動ミラーが緑を曲げる。', size: [6,2,6], scr: [1,3],
+    b: [['E',0,0,1,'+x',1], ['M',2,0,1,'+x-z',{ link: 1 }], ['N',2,0,3,1], ['E',5,0,1,'-x',4], ['G',2,0,0,4],
+        ['E',0,0,2,'+z',2], ['M',0,0,4,'+x-z'], ['T',4,0,4,1], ['M',5,0,4,'+x+z',{ link: 1 }], ['G',5,0,2,2], ['W',4,0,2], ['W',1,1,2], ['W',3,1,5]] },
+  { id: 'portalmix', ch: '仕掛け', t: '門と合成', d: 'ポータルで運んだ緑と、両面鏡で曲げた赤をプリズムで重ねる。鏡の裏は青の道。', size: [6,2,6], scr: [1,3],
+    b: [['P',3,0,3,'+x'], ['G',5,0,3,3], ['E',1,0,0,'+z',1], ['M',1,0,3,'+x-z'], ['A',3,0,0,'+x',1], ['A',3,0,5,'+z',1],
+        ['E',5,1,0,'-y',2], ['M',5,0,0,'+x-y'], ['E',1,0,5,'-z',4], ['G',0,0,3,4], ['W',2,0,1], ['W',4,1,4]] },
   { id: 'combo1', ch: '応用', t: '一色で押さえる', d: '黄から赤だけを抜き取り、センサーを押さえ続ける。残った緑は、目覚めたポータルをくぐって結晶へ。', size: [6,1,6], scr: [1,3],
     b: [['E',0,0,1,'+x',1], ['P',2,0,1,'+x'], ['E',2,0,4,'-z',2], ['D',4,0,1,'+x-z',1], ['N',4,0,3,1], ['M',5,0,1,'+x-z'],
         ['A',5,0,3,'+z',1,{ act: 1 }], ['A',0,0,5,'+x',1,{ act: 1 }], ['G',2,0,5,2], ['W',3,0,3], ['W',0,0,3]] },
@@ -699,8 +704,9 @@ const CAMPAIGN = [
   { id: 'combo3', ch: '応用', t: '青の両面', d: '青のダイクロイックを表と裏で使う。片方の青がセンサーを押さえる間、上の層の鏡が溝を滑って緑を受け止める。', size: [6,2,6], scr: [1,3],
     b: [['E',0,0,3,'+x',4], ['D',3,0,3,'+x+z',4], ['N',3,0,0,1], ['E',5,0,3,'-x',4], ['G',3,0,5,4], ['E',3,1,0,'+z',2],
         ['M',1,1,5,'+x+z',{ mv: [1, [3,1,5]] }], ['G',0,1,5,2], ['W',1,0,1], ['W',4,1,2]] },
-  { id: 'final1', ch: '応用', t: '総合 Ⅰ', d: '両面鏡と導光ポータル。光源から結晶まで、光路を逆にたどってみる。', gen: [1301, 5, ['portal'], { needTwoSided: true }] },
-  { id: 'final2d', ch: '応用', t: '総合 Ⅱ', d: '最後の部屋。混ぜた光を、色ごとに選り分ける。', gen: [1402, 6, ['prism', 'dichroic']] },
+  { id: 'sougo1', ch: '応用', t: '総合 Ⅰ', d: '分岐した光と、連動する二枚の鏡。スリット石の向きが、通れる道を絞る。', gen: 'SOUGO1' },
+  { id: 'sougo2', ch: '応用', t: '総合 Ⅱ', d: '二色を混ぜ、ダイクロイックで選り分ける。センサーが光を受けると、鏡が溝を滑る。', gen: 'SOUGO2' },
+  { id: 'sougo3', ch: '応用', t: '総合 Ⅲ', d: '最後の部屋。導光ポータル、せり上がる柱、表と裏を使う鏡。', gen: 'SOUGO3' },
   { id: 'ex01', ch: 'EX', t: '目覚める塔', d: '一階の一本の赤から始まる。センサーが光を受けるたびに、眠る光源が灯り、鏡の柱がせり上がり、塔が下から上へ目覚めていく。並行する青の道は、最初の目覚めで門が開く。', size: [7,3,7], scr: [1,2],
     b: [['E',0,0,0,'+x',1], ['M',3,0,0,'+x-z'], ['N',3,0,2,1],
         ['E',6,0,4,'-x',2,{ act: 1 }], ['M',3,0,4,'+x+y'], ['M',3,1,4,'+y+z'], ['N',3,1,1,2],
@@ -721,6 +727,36 @@ const CAMPAIGN = [
         ['E',6,1,3,'-z',2], ['M',6,1,1,'+x-z'], ['M',2,1,1,'+x+z',{ link: 1, mv: [1, [0,1,1]] }], ['M',0,1,5,'+y-z'],
         ['W',2,1,4], ['W',5,0,4], ['W',4,2,2], ['M',5,2,5,null], ['M',4,1,5,null]] }
 ];
+/* the campaign before the re-ordering: every room keeps the scramble seed it had then, and a room that was
+   open in an old save stays open (its old predecessor cleared). Removed rooms keep their records in the save. */
+const LEGACY_ORDER = ['mirror1', 'mirror2', 'detour', 'rise', 'corridor', 'split', 'twin', 'twoface', 'mix', 'rgb', 'crossing', 'highmix', 'splitmix', 'whitecyan',
+  'dichro1', 'dichro2', 'gate', 'linked', 'portal', 'gatelink', 'portalmix', 'activate', 'lift', 'slide', 'combo1', 'combo2', 'combo3', 'final1', 'final2d', 'ex01', 'ex02', 'ex03'];
+const LEGACY_PREV = { slit1: 'slide', combo1: 'slit1' };
+LEGACY_ORDER.forEach((id, k) => { if (k && !LEGACY_PREV[id]) LEGACY_PREV[id] = LEGACY_ORDER[k - 1]; });
+LEGACY_PREV.ex01 = null;
+const legacySeed = id => { const k = LEGACY_ORDER.indexOf(id); return k >= 0 ? 1000 * k + 17 : null; };
+/* the generator's last resort (never seen in practice) */
+const SOUGO = {   // 総合 I-III: generator v2 rooms found by seed search and frozen here (seed, attempt)
+  SOUGO1: { seed: 2012, diff: 5, at: 1, gims: ['split', 'linked', 'slit'], wantTwo: false, big: false, ver: 2 },
+  SOUGO2: { seed: 2002, diff: 6, at: 0, gims: ['prism', 'dichroic', 'sensor', 'slide'], wantTwo: false, big: false, ver: 2 },
+  SOUGO3: { seed: 2006, diff: 6, at: 177, gims: ['portal', 'sensor', 'lift'], wantTwo: true, big: false, ver: 2 }
+};
+const FALLBACK_ROOM = { size: [5,1,5], b: [['E',0,0,0,'+z',2], ['M',0,0,3,'+x-z'], ['M',3,0,3,'+x+z'], ['G',3,0,0,2], ['W',2,0,1]] };
+/* the first room where an element appears: a one-line card on the first visit, and the chapter recap */
+const NEW_EL = {
+  detour:   ['石の壁', '光を遮る。回すことはできない。'],
+  split:    ['スプリッター', '光を二本に分ける。半分は直進、半分は膜で90°曲がる。'],
+  twoface:  ['両面鏡', '鏡は表も裏も鏡面。一枚で二つの光を曲げられる。'],
+  mix:      ['プリズム', '入った光をすべて混ぜて、石の開口から放つ。'],
+  dichro1:  ['ダイクロイックミラー', '刻まれた色だけを反射し、他の色は素通しする。'],
+  gate:     ['受光センサーと門', '光が当たっている間だけ、刻印でつながった石柱が沈む。'],
+  activate: ['休止中の光源', 'センサーが光を受けている間だけ灯る。'],
+  lift:     ['昇降する柱', 'センサーが光を受けている間、鏡が一段せり上がる。'],
+  slide:    ['滑走する鏡', 'センサーが光を受けている間、鏡が溝に沿って滑る。'],
+  linked:   ['連動ミラー', '二重刻印の二枚は、同じ軸・同じ角度で一緒に回る。'],
+  portal:   ['導光ポータル', 'アーチをくぐった光は、対のアーチから出てくる。'],
+  slit1:    ['スリット石', '隙間に沿って進む光だけを通す。']
+};
 const CNAME = { 1: '赤', 2: '緑', 4: '青', 3: '黄', 6: 'シアン', 5: 'マゼンタ', 7: '白' };
 const CCSS = { 1: '#ff4b5c', 2: '#2fca72', 4: '#4c7dff', 3: '#ffc933', 6: '#2fcfe3', 5: '#e35cf0', 7: '#ffffff' };
 /* colour-vision support: red △, green ○, blue □ ; mixtures are combinations */
@@ -843,53 +879,81 @@ function addSlits(L, R, n){
   for (const b of L.blocks) if (b.sol) b.ori = b.solOri; const ok = simulate(L).solved; L.blocks.forEach(b => { b.ori = b.init; });
   return ok && !simulate(L).solved;
 }
-function genOnce(seed, at, diff, gims, wantTwo, big){
+/* generator versions: 1 = the original rules (old shared codes keep decoding to the same rooms);
+   2 = colour mixes balanced (white about 30%), the switch output chosen by the caller and counted,
+       MONUMENT may use one sliding mirror, and every mover passes a jam check. */
+const GEN_VER = 2;
+const SENSOR_KINDS = ['gate', 'activate', 'slide', 'lift'];
+/* jam check: with every output at rest the switch must already see its light, so a mover can never
+   cut its own trigger or start a loop; the solved state must also settle without flipping. */
+function moverJamFree(L){
+  const mvs = L.blocks.filter(b => b.mv); if (!mvs.length) return true;
+  const keep = L.blocks.map(b => b.ori); for (const b of L.blocks) if (b.sol) b.ori = b.solOri;
+  const r0 = simulate(L, new Set()), r1 = simulate(L);
+  L.blocks.forEach((b, i) => { b.ori = keep[i]; });
+  const lit = L.blocks.filter(b => b.type === 'N' && mvs.some(m => m.mv.gid === b.gid)).every(n => r0.sensorIn.get(n));
+  return lit && r1.jam.size === 0 && mvs.every(m => r1.active.has(m.mv.gid));
+}
+function genOnce(seed, at, diff, gims, wantTwo, big, ver){
+  ver = ver || 1;
   const R = mulberry(seed * 31 + at * 977 + 7);
-  const desc = tryGen(R, diff, gims, big ? 3 : wantTwo ? 2 : 1, big); if (!desc) return null;
+  const desc = tryGen(R, diff, gims, big ? 3 : wantTwo ? 2 : 1, big, ver); if (!desc) return null;
   const L = prepare(desc, seed * 13 + at, big ? [1, 2] : [1, diff >= 4 ? 3 : 2]);
   if (L) L.sensorKind = desc.sensorKind;
   if (L && gims.includes('slit') && !addSlits(L, R, big ? ri3(R, 2, 3) : ri3(R, 1, 2))) return null;
+  if (L && ver >= 2 && !moverJamFree(L)) return null;
   return L;
 }
+/* which switch output to ask for: the kind seen least often so far (ties at random). MONUMENT: no lift. */
+function pickSensorKind(R, counts, big){
+  counts = counts || {};
+  return (big ? ['gate', 'activate', 'slide'] : SENSOR_KINDS).map(k => [k, (counts['k:' + k] || 0) + R() * 0.9]).sort((x, y) => x[1] - y[1])[0][0];
+}
 function generate(seed, diff, forced, opts){
-  opts = opts || {}; const big = !!opts.big;
+  opts = opts || {}; const big = !!opts.big, ver = opts.ver || GEN_VER;
   const R0 = mulberry(seed ^ 0x5bd1e995);
   let gims = forced ? forced.slice() : big ? pickMonument(R0, opts.counts) : pickGimmicks(R0, diff, opts.counts);
-  const sensorExtra = big && !forced && R0() < 0.4;   // MONUMENT: sometimes one monotone switch (gate / wake-up), not counted
+  const sensorExtra = big && !forced && R0() < 0.4;   // MONUMENT: sometimes one switch (gate / wake-up / one slide), not counted
+  const kindPick = ver >= 2 && (gims.includes('sensor') || sensorExtra) && !gims.some(g => SENSOR_KINDS.includes(g)) ? pickSensorKind(R0, opts.counts, big) : null;
+  if (kindPick && gims.includes('sensor')) gims.push(kindPick);   // the kind is relaxed first if it does not fit
   // not a gimmick, but most rooms try to make one mirror work on both faces (MONUMENT: always)
   const wantTwo = opts.needTwoSided || big || (!forced && diff >= 2 && R0() < 0.65);
   const maxAt = big ? 2600 : 1500, relaxAt = big ? 900 : 700, twoUntil = big ? 700 : 200, minGims = big ? 3 : 0;
   // relax in order: first the (uncounted) two-sided preference, much later a gimmick itself
   for (let at = 0; at < maxAt; at++){
     if (!forced && at > 0 && at % relaxAt === 0 && gims.length > minGims) gims = gims.slice(0, -1);   // drop the most-seen
-    const g2 = sensorExtra && at < 1300 ? [...gims, 'sensor'] : gims;
-    const L = genOnce(seed, at, diff, g2, wantTwo, big);
+    const g2 = sensorExtra && at < 1300 ? [...gims, 'sensor', ...(kindPick && at < 900 ? [kindPick] : [])] : gims;
+    const L = genOnce(seed, at, diff, g2, wantTwo, big, ver);
     if (!L || L.par < (big ? 6 : 2)) continue;
-    const have = gimmicksPresent(L), twoSided = have.delete('twoSided');
+    const have = gimmicksPresent(L), twoSided = have.delete('twoSided'), opt = g2.filter(g => !SENSOR_KINDS.includes(g));
     if (!twoSided && (opts.needTwoSided || (wantTwo && at < twoUntil))) continue;
-    if (g2.every(g => have.has(g)) && [...have].every(g => g2.includes(g))){
-      L.gimmicks = [...have]; L.twoSided = twoSided; L.big = big; L.genInfo = { seed, diff, at, gims: g2, wantTwo, big }; return L; }
+    if (opt.every(g => have.has(g)) && [...have].every(g => opt.includes(g))){
+      L.gimmicks = [...have]; L.twoSided = twoSided; L.big = big; L.genInfo = { seed, diff, at, gims: g2, wantTwo, big, ver }; return L; }
   }
-  const L = prepare(descFromSpec(CAMPAIGN.find(c => c.id === 'mirror2')), 1, [1, 2]); L.gimmicks = []; L.fallback = true; return L;
+  const L = prepare(descFromSpec(FALLBACK_ROOM), 1, [1, 2]); L.gimmicks = []; L.fallback = true; return L;
 }
-const GIM_CH = { split: 'S', prism: 'C', linked: 'L', portal: 'P', dichroic: 'D', sensor: 'W', slit: 'X' };
+const GIM_CH = { split: 'S', prism: 'C', linked: 'L', portal: 'P', dichroic: 'D', sensor: 'W', slit: 'X', gate: 'G', activate: 'A', slide: 'R', lift: 'U' };
 function boardCode(info){
   const g = info.gims.map(x => GIM_CH[x]).sort().join('');
-  return `${info.big ? 'M' : 'S'}${info.diff}-${info.seed.toString(36)}-${info.at.toString(36)}-${g}${info.wantTwo ? '+' : ''}`.toUpperCase();
+  return `${info.big ? 'M' : 'S'}${info.diff}-${info.seed.toString(36)}-${info.at.toString(36)}-${g}${info.wantTwo ? '+' : ''}${(info.ver || 1) >= 2 ? '-V' + info.ver : ''}`.toUpperCase();
 }
 function fromBoardCode(code){
-  const m = /^([SM])([1-6])-([0-9A-Z]+)-([0-9A-Z]+)-([SCLPDWX]*)(\+?)$/i.exec(String(code).trim().replace(/\s+/g, ''));
+  const m = /^([SM])([1-6])-([0-9A-Z]+)-([0-9A-Z]+)-([SCLPDWXGARU]*)(\+?)(?:-V(\d))?$/i.exec(String(code).trim().replace(/\s+/g, ''));
   if (!m) return null;
   const big = m[1].toUpperCase() === 'M', diff = +m[2], seed = parseInt(m[3], 36), at = parseInt(m[4], 36);
   const rev = {}; for (const k in GIM_CH) rev[GIM_CH[k]] = k;
-  const gims = [...m[5].toUpperCase()].map(c => rev[c]); const wantTwo = m[6] === '+';
-  if (!isFinite(seed) || !isFinite(at)) return null;
-  const L = genOnce(seed, at, diff, gims, wantTwo, big); if (!L) return null;
+  const gims = [...m[5].toUpperCase()].map(c => rev[c]); const wantTwo = m[6] === '+', ver = m[7] ? +m[7] : 1;
+  if (!isFinite(seed) || !isFinite(at) || ver > GEN_VER || (ver < 2 && gims.some(g => SENSOR_KINDS.includes(g)))) return null;
+  return genFromInfo({ seed, diff, at, gims, wantTwo, big, ver });
+}
+function genFromInfo(info){
+  const L = genOnce(info.seed, info.at, info.diff, info.gims, info.wantTwo, info.big, info.ver); if (!L) return null;
   const have = gimmicksPresent(L), twoSided = have.delete('twoSided');
-  L.gimmicks = [...have]; L.twoSided = twoSided; L.big = big; L.genInfo = { seed, diff, at, gims, wantTwo, big };
+  L.gimmicks = [...have]; L.twoSided = twoSided; L.big = !!info.big; L.genInfo = Object.assign({}, info);
   return L;
 }
-function tryGen(R, diff, gims, minPaths, big){
+function tryGen(R, diff, gims, minPaths, big, ver){
+  ver = ver || 1;
   const has = g => gims.includes(g);
   const ri = (a, b) => a + Math.floor(R() * (b - a + 1)); const pick = a => a[Math.floor(R() * a.length)];
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -986,7 +1050,7 @@ function tryGen(R, diff, gims, minPaths, big){
   const goalEnd = c => (cell) => add({ type: 'G', pos: cell, fixed: true, color: c });
   const nMir = () => big ? ri(3, 5) : ri(diff <= 1 ? 1 : 2, diff <= 2 ? 2 : diff <= 4 ? 3 : 4);
   const plan = [];
-  if (has('prism')) plan.push(dMode === 'sep' ? 'prismSep' : diff >= 6 ? 'prism3' : 'prism2');
+  if (has('prism')) plan.push(dMode === 'sep' ? 'prismSep' : ver >= 2 ? (R() < 0.55 ? 'prism3' : 'prism2') : diff >= 6 ? 'prism3' : 'prism2');   // v2: white ~30%, two-colour mixes the rest
   if (has('split')) plan.push('split');
   const want = Math.max(minPaths || 1, big ? 3 : diff >= 4 || dMode === 'cross' ? 2 : 1);   // a 2nd light path lets mirrors be used on both faces / cross a dichroic
   while (plan.length < want) plan.push('path');
@@ -1044,7 +1108,9 @@ function tryGen(R, diff, gims, minPaths, big){
     const main = recs.find(r => r.kind === 'path'); if (!main) return null;
     const RES = { type: 'X' };                     // reserved cell: rails / destinations stay empty
     const others = new Set(recs.filter(r => r !== main).flatMap(r => r.lanes.map(K)));
-    const kinds = shuffle((big ? ['gate', 'activate'] : ['gate', 'activate', 'slide', 'lift']).filter(k => k !== 'lift' || H > 1));   // MONUMENT: monotone outputs only
+    const want = SENSOR_KINDS.find(has);   // v2: the caller names the output kind (balanced by counts)
+    const kinds = want ? (want === 'lift' && H < 2 ? [] : [want])
+      : shuffle((big ? ['gate', 'activate'] : ['gate', 'activate', 'slide', 'lift']).filter(k => k !== 'lift' || H > 1));   // v1 MONUMENT: monotone outputs only
     for (const kind of kinds){
       if (kind === 'gate'){
         const cand = shuffle(main.lanes.filter(q => !others.has(K(q)) && !occ.has(K(q))));
@@ -1105,7 +1171,10 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 200);
 camera.position.set(8, 9, 11);
 const controls = new OrbitControls(camera, canvas);
-controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.enablePan = true; controls.screenSpacePanning = true; controls.panSpeed = 0.9;   // two fingers / right drag: pan (clamped to the board)
+controls.zoomToCursor = true;                                                               // wheel / pinch: zoom toward the pointer
+const homeTarget = new THREE.Vector3(), boardLo = new THREE.Vector3(), boardHi = new THREE.Vector3();
 controls.minPolarAngle = 0.001; controls.maxPolarAngle = 1.48; controls.rotateSpeed = 0.75; controls.zoomSpeed = 0.8;
 
 /* background: soft gallery gradient (also seen through frosted glass) */
@@ -1818,9 +1887,11 @@ function buildLevel(L){
   moves = 0; cleared = false; busy = false; history.length = 0;
   helpState = { hints: 0, hinted: new Set(), answer: false }; autoQueue = null;   // help is per room (retry keeps it)
   if (typeof coachStart === 'function') coachStart(null);
+  if (typeof hideNewEl === 'function') hideNewEl();
   const span = Math.max(W, D) * 0.75 + H * 0.4;
   Object.assign(sun.shadow.camera, { left: -span - 2, right: span + 2, top: span + 2, bottom: -span - 2 }); sun.shadow.camera.updateProjectionMatrix();
-  controls.target.set(0, H * 0.32, 0);   // (portrait offset applied after fitDist below)
+  homeTarget.set(0, H * 0.32, 0); controls.target.copy(homeTarget);   // the orbit centre returns here on every preset view
+  boardLo.set(-W / 2, 0, -D / 2); boardHi.set(W / 2, Math.max(H - 0.5, H * 0.32), D / 2);   // panning never leaves the board
   fitDist = (Math.max(W, D) * 1.45 + H * 0.9 + 4.2) * (camera.aspect < 1 ? 1 + (1 - camera.aspect) * 0.95 : 1);
   // everything that depends on board size: fog band, zoom range, shadow resolution, render scale
   L.big = L.big || W * H * D >= 100;
@@ -1992,6 +2063,7 @@ function relationArcs(b){ // thin dashed arcs in space between related blocks
 function select(b){
   if (!b) return deselect();
   const info = DESC[b.type];
+  if (b !== selected && b !== lastInfoBlock) setTimeout(() => ensureVisible(b), 0);   // only moves when it is hidden
   deselect(); lastInfoBlock = b;
   selGuides = new THREE.Group(); scene.add(selGuides);
   if (b.fixed){
@@ -2018,7 +2090,7 @@ function select(b){
     : b.type === 'D' ? `<b>DICHROIC</b>${CNAME[b.tc]} <span class="sym">${symOf(b.tc)}</span> だけ反射、他は透過`
     : `<b>${info[0]}</b>${info[2] || info[1]}`;
   if (b.mv) head += ` ・${isLift(b) ? '昇降' : '滑走'}`;
-  $('selInfo').innerHTML = `<span class="l1">${head}${isTouch ? '' : '<i class="kb">Q E ↑↓</i>'}</span>` + (newbie() ? `<span class="how">${isTouch ? '台座をスワイプして回す ・ ふちタップで90°' : 'ドラッグで回す（盤面上でも可）・ ふちでプレビュー'}</span>` : '');
+  $('selInfo').innerHTML = `<span class="l1">${head}${isTouch ? '' : '<i class="kb">Q E ↑↓</i>'}</span>` + (newbie() ? `<span class="how">${isTouch ? '台座をスワイプして回す ・ ふちタップで90°' : 'ドラッグで回す（盤面のブロックやリングでも可）・ 矢印クリックで90°'}</span>` : '');
   $('selInfo').classList.remove('empty');
   ttSetBlock(b); themeTree(selGuides, themeK, false); themeTree(selFrame, themeK);
 }
@@ -2344,7 +2416,7 @@ const brH = mkRing(), brV = mkRing(); let ringKind = null;
 const _brZ = new THREE.Vector3(0, 0, 1), _brY = new THREE.Vector3(0, 1, 0), _brB = new THREE.Vector3(), _brF = new THREE.Vector3(), _brT = new THREE.Vector3();
 const genVec = (g, out) => { const [x, y, z, s] = GEN_AXIS[g]; return out.set(x, y, z).multiplyScalar(s); };
 function placeRing(R, vec, sign){
-  R.ring.quaternion.setFromUnitVectors(_brZ, vec);
+  R.ring.quaternion.setFromUnitVectors(_brZ, vec); R.sign = sign; R.vec = (R.vec || new THREE.Vector3()).copy(vec);
   _brB.set(0, 0, 1).applyQuaternion(camera.quaternion); _brF.copy(_brB).addScaledVector(vec, -_brB.dot(vec));
   if (_brF.lengthSq() < 1e-4){ R.cone.visible = false; return; }      // looking straight down the axis: no front point
   R.cone.visible = true; _brF.normalize(); R.cone.position.copy(_brF).multiplyScalar(0.86);
@@ -2415,13 +2487,14 @@ function ttDragMove(e){
     if (Math.hypot(dx, dy) < TT.lock) return;
     if (!selected){ ttRefuse(); ttDrag = null; return; }
     if (!canTurn()){ ttDrag = null; return; }
-    d.axis = Math.abs(dx) >= Math.abs(dy) ? 'H' : 'V';           // axis lock: the first clear direction decides
+    d.axis = d.ring || (Math.abs(dx) >= Math.abs(dy) ? 'H' : 'V');   // axis lock: the grabbed ring, or the first clear direction
     d.gen = genFor(d.axis === 'H' ? 'R' : 'D'); d.grp = groupOf(selected);
     const [ax, ay, az, sg] = GEN_AXIS[d.gen]; d.vec = new THREE.Vector3(ax, ay, az).multiplyScalar(sg);
-    if (!d.board) d.size = ttEl.getBoundingClientRect().width; ttEdge(null, false); clearPreview(); ttHoverKind = hoverKind = null; canvas.style.cursor = d.board ? 'grabbing' : '';
+    if (d.ring) ringDragFrame(d, d.ringHit);
+    else if (!d.board) d.size = ttEl.getBoundingClientRect().width; ttEdge(null, false); clearPreview(); ttHoverKind = hoverKind = null; canvas.style.cursor = d.board ? 'grabbing' : '';
     ttShowRing(d.vec); ttDragging = true; snd.tick();
   }
-  d.t = d.axis === 'H' ? dx : dy;
+  d.t = d.ring ? dx * d.tan[0] + dy * d.tan[1] : d.axis === 'H' ? dx : dy;   // a ring drag follows the ring's own direction
   const lim = TT.maxSteps * 90 + 25; d.ang = Math.max(-lim, Math.min(lim, d.t / (d.size * 0.5) * 90));   // half the pedestal = 90°
   const q = new THREE.Quaternion().setFromAxisAngle(d.vec, d.ang * Math.PI / 180);
   for (const b of d.grp) b.parts.body.quaternion.copy(q).multiply(ORI_QUAT[b.ori]);
@@ -2444,7 +2517,7 @@ function ttEnd(e, ok){
   ttDragging = false; ttHideRing(); if (d.board) canvas.style.cursor = '';
   let n = ok ? ttStepsFor(d.ang) : 0;
   if (!n && ok && d.hist.length >= 2){                              // flick: fast, short swipe still turns 90°
-    const a = d.hist[0], b = d.hist[d.hist.length - 1], v = (d.axis === 'H' ? b[1] - a[1] : b[2] - a[2]) / Math.max(1, b[0] - a[0]);
+    const a = d.hist[0], b = d.hist[d.hist.length - 1], v = (d.ring ? (b[1] - a[1]) * d.tan[0] + (b[2] - a[2]) * d.tan[1] : d.axis === 'H' ? b[1] - a[1] : b[2] - a[2]) / Math.max(1, b[0] - a[0]);
     if (Math.abs(v) > TT.flickV && Math.abs(d.t) >= TT.flickMin && Math.sign(v) === Math.sign(d.t)) n = 1;
   }
   clearPreview(); ttNote('');
@@ -2504,13 +2577,43 @@ $('coachNext').addEventListener('click', e => { e.stopPropagation(); initAudio()
 let camAnim = null, viewName = 'iso';
 const VIEWS = { iso: { th: 0.62, ph: 0.92, label: '斜め' }, top: { th: 0, ph: 0.002, label: '真上' }, front: { th: 0, ph: 1.36, label: '正面' } };
 const VIEW_ORDER = ['iso', 'top', 'front'];
+/* every preset view also brings the orbit centre home and the whole board back into frame */
 function setView(name, instant){
   const v = VIEWS[name]; viewName = name; $('bView').innerHTML = `<span>視点</span>${v.label}`;
+  if (instant){ controls.target.copy(homeTarget); camera.position.setFromSpherical(new THREE.Spherical(fitDist, v.ph, v.th)).add(homeTarget); controls.update(); return; }
+  camGo(homeTarget, fitDist, v.th, v.ph, 0.7);
+}
+/* one camera move: orbit centre + spherical pose, eased together. th / ph = null keep the current angles. */
+function camGo(tg, r, th, ph, dur){
   const sph = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
-  const to = { r: fitDist, th: v.th, ph: v.ph };
-  if (instant){ camera.position.setFromSpherical(new THREE.Spherical(to.r, to.ph, to.th)).add(controls.target); controls.update(); return; }
-  let dth = to.th - sph.theta; while (dth > Math.PI) dth -= TAU; while (dth < -Math.PI) dth += TAU;
-  camAnim = { from: { r: sph.radius, th: sph.theta, ph: sph.phi }, to: { r: to.r, th: sph.theta + dth, ph: to.ph }, t: 0 };
+  const T = th == null ? sph.theta : th; let dth = T - sph.theta; while (dth > Math.PI) dth -= TAU; while (dth < -Math.PI) dth += TAU;
+  camAnim = { from: { r: sph.radius, th: sph.theta, ph: sph.phi, tg: controls.target.clone() },
+              to: { r: r == null ? sph.radius : r, th: sph.theta + dth, ph: ph == null ? sph.phi : ph, tg: clampTarget(tg.clone()) }, t: 0, dur: dur || 0.6 };
+}
+function clampTarget(v){ return v.clamp(boardLo, boardHi); }
+/* double-tap a block: glide in to it (selection unchanged) · double-tap empty space / view button: home */
+function focusBlock(b){
+  const p = b.obj.getWorldPosition(new THREE.Vector3());
+  camGo(p, Math.max(controls.minDistance * 1.05, Math.min(fitDist * 0.58, camera.position.distanceTo(controls.target))), null, null, 0.55);
+  $('bView').innerHTML = '<span>視点</span>寄る'; snd.tick();
+}
+function resetCam(){ setView(viewName); snd.tick(); }
+/* the selected block is off screen or behind the interface: slide (never rotate / zoom) just far enough to show it */
+const _evP = new THREE.Vector3(), _evR = new THREE.Vector3(), _evU = new THREE.Vector3(), _evF = new THREE.Vector3();
+function ensureVisible(b){
+  if (!b || !level || !playingNow() || camAnim) return false;
+  b.obj.getWorldPosition(_evP); const p = _evP.clone().project(camera);
+  const sx = (p.x + 1) / 2 * innerWidth, sy = (1 - p.y) / 2 * innerHeight;
+  const r = VO.on && VO.rect ? VO.rect : [0, 0, innerWidth, innerHeight], m = 44;
+  const x0 = r[0] + m, x1 = r[2] - m, y0 = r[1] + m, y1 = r[3] - m;
+  if (p.z < 1 && sx >= x0 && sx <= x1 && sy >= y0 && sy <= y1) return false;   // already visible: the board does not move
+  const a0 = x0 + 24, a1 = x1 - 24, b0 = y0 + 24, b1 = y1 - 24;   // land comfortably inside, not on the edge
+  const tx = clamp(sx, a0, Math.max(a0, a1)), ty = clamp(sy, b0, Math.max(b0, b1));
+  _evF.set(0, 0, -1).applyQuaternion(camera.quaternion); _evR.set(1, 0, 0).applyQuaternion(camera.quaternion); _evU.set(0, 1, 0).applyQuaternion(camera.quaternion);
+  const depth = Math.max(0.5, _evP.clone().sub(camera.position).dot(_evF));
+  const wpp = 2 * depth * Math.tan(camera.fov * Math.PI / 360) / (VO.on ? VO.z : 1) / innerHeight;
+  const shift = _evR.clone().multiplyScalar(-(tx - sx) * wpp).addScaledVector(_evU, (ty - sy) * wpp);
+  camGo(controls.target.clone().add(shift), null, null, null, 0.45); return true;
 }
 controls.addEventListener('start', () => { camAnim = null; $('bView').innerHTML = '<span>視点</span>自由'; });
 
@@ -2536,7 +2639,7 @@ function updateCaption(){
   else { const gm = (level.gimmicks || []).map(g => GIMMICK_NAMES[g] + (g === 'sensor' && level.sensorKind ? `（${SENSOR_KIND_NAMES[level.sensorKind]}）` : ''));
     $('capText').textContent = level.big ? `大型の自動生成。必ず解ける。ギミック：${gm.join('・')}（光学ギミック3〜4種）`
       : `自動生成された光路。必ず解ける。ギミック：${gm.length ? gm.join('・') : 'なし'}（一部屋につき最大${ENDLESS_MAX_GIMMICKS}種）`; }
-  $('mv').textContent = moves; $('par').textContent = level.par;
+  $('mv').textContent = moves; $('par').textContent = level.par; if (moves > 0) hideNewEl();
   $('capStars').textContent = helpState.answer ? '解答参照' : starStr(effStars(starsFor(Math.max(moves, level.par), level.par, level.big))) + (helpState.hints ? ` · ヒント${helpState.hints}` : '');
 }
 function updateGoalsUI(res){
@@ -2556,8 +2659,10 @@ function onSolved(){
   cleared = true; deselect();
   const stars = effStars(starsFor(moves, level.par, level.big));
   setTimeout(() => snd.clear(), 350);
+  let recap = null;
   if (mode === 'campaign'){
-    const id = stageId(stageIdx), prev = save.cleared[id];
+    const id = stageId(stageIdx), prev = save.cleared[id], ch = CAMPAIGN[stageIdx].ch, rooms = CAMPAIGN.filter(c => c.ch === ch);
+    if (!prev && ch !== '導入' && rooms.every(c => c.id === id || save.cleared[c.id])) recap = ch;   // this clear completes the chapter
     // an answered clear unlocks the next room but never replaces a real record
     if (!prev || (!helpState.answer && (stars > prev.stars || (stars === prev.stars && moves < prev.moves) || prev.answer)))
       save.cleared[id] = helpState.answer ? { stars: 0, moves, answer: true } : { stars, moves, hints: helpState.hints };
@@ -2571,7 +2676,12 @@ function onSolved(){
     $('clNo').textContent = mode === 'campaign' ? `${$('capNo').textContent.split(' / ')[0].split(' · ')[0]} — CLEARED` : level.shared ? `${ev().label} · 共有盤面 — CLEARED` : `${ev().label} No. ${String(ev().n).padStart(2, '0')} — CLEARED`;
     $('clTitle').textContent = mode === 'campaign' ? CAMPAIGN[stageIdx].t : '無名の構成';
     $('clStars').textContent = helpState.answer ? '解答参照' : starStr(stars);
-    $('clStats').innerHTML = `手数 ${moves} ／ 最少 ${level.par}${helpState.hints && !helpState.answer ? ` ／ ヒント ${helpState.hints}回` : ''}`
+    const rc = $('clRecap'); rc.classList.toggle('hidden', !recap);
+    if (recap){ const els = CAMPAIGN.filter(c => c.ch === recap && NEW_EL[c.id]).map(c => NEW_EL[c.id][0]);
+      rc.innerHTML = `<b>${recap === 'EX' ? '大構成' : recap}の章 — 踏破</b>` + (els.length ? `この章で出会った要素：${els.join('・')}`
+        : recap === '応用' ? '大構成（EX）が解放された' : 'すべての部屋を通り抜けた'); }
+    $('clStats').innerHTML = `手数 ${moves} ／ 目安 ${level.par}${helpState.hints && !helpState.answer ? ` ／ ヒント ${helpState.hints}回` : ''}`
+      + (moves < level.par && !helpState.answer ? '<br><span class="under">目安より少ない手数</span>' : '')
       + (mode === 'endless' && !level.shared ? `<br>${helpState.answer ? 'スキップ（記録なし）／ ' : ''}ヒントなし連続クリア ${ev().streak}（最高 ${ev().bestStreak}）` : '');
     $('cNext').textContent = mode === 'campaign' ? (stageIdx + 1 < CAMPAIGN.length && unlocked(stageIdx + 1) ? '次の部屋へ' : stageIdx + 1 < CAMPAIGN.length && CAMPAIGN[stageIdx + 1].ch === 'EX' && !exOpen() ? 'ステージ一覧へ' : 'エンドレスへ') : '次の構成を生成';
     if (cleared && base === 'game' && !galleryMode && !ovStack.includes('clear')) openOv('clear');
@@ -2583,15 +2693,14 @@ const pad2 = n => String(n).padStart(2, '0');
 function stageLabel(i){ const s = CAMPAIGN[i]; return s.ch === '導入' ? `導入 ${i + 1}` : s.ch === 'EX' ? 'EX-' + pad2(CAMPAIGN.filter(c => c.ch === 'EX').indexOf(s) + 1) : 'No.' + pad2(i - NTUT + 1); }
 function buildStage(i){
   const s = CAMPAIGN[i];
-  if (s.gen) return generate(s.gen[0], s.gen[1], s.gen[2], s.gen[3]);
+  if (s.gen) return genFromInfo(SOUGO[s.gen]);   // fixed generated rooms: stored (seed, attempt), no search at load time
   if (s.tut){   // introduction rooms: fixed, hand-picked start (only the taught turn is wrong)
     const L = prepare(descFromSpec(s), 7, [1, 1]); if (!L) return null; let par = 0;
     for (const b of L.blocks){ if (b.fixed) continue; const o = b.ini ? oriForVec(b.type, b.ini) : b.solOri; b.ori = b.init = o;
       if (b.sol) par += bfsDist(x => sigOf(b.type, x) === sigOf(b.type, b.solOri))[o]; }
     L.par = par; return L;
   }
-  const k = CAMPAIGN.slice(0, i).filter(c => c.ch !== '導入' && !c.added).length;   // seeds unchanged by inserted rooms
-  return prepare(descFromSpec(s), s.seed != null ? s.seed : 1000 * k + 17, s.scr);
+  return prepare(descFromSpec(s), s.seed != null ? s.seed : legacySeed(s.id), s.scr);   // scrambles frozen from the old order
 }
 function loadStage(i){
   galleryMode = false; liveStash = null;
@@ -2599,7 +2708,17 @@ function loadStage(i){
   let L = levelCache[stageId(i)]; if (!L){ L = buildStage(i); levelCache[stageId(i)] = L; }
   buildLevel(L); startIntro();
   enterGame(); coachStart(CAMPAIGN[i].coach || null);
+  showNewEl(CAMPAIGN[i]);
 }
+/* first visit to the room that introduces an element: a one-line card (gone after OK or the first turn) */
+function showNewEl(s){
+  const ne = s && NEW_EL[s.id]; const el = $('newEl');
+  if (!ne || save.cleared[s.id] || s.coach){ el.classList.add('hidden'); return; }
+  $('newElName').textContent = ne[0]; $('newElText').textContent = ne[1];
+  el.classList.remove('hidden', 'pop'); void el.offsetWidth; el.classList.add('pop');
+}
+const hideNewEl = () => $('newEl').classList.add('hidden');
+$('newElOk').addEventListener('click', e => { e.stopPropagation(); snd.tick(); hideNewEl(); });
 /* endless variants: STANDARD keeps its original save keys; MONUMENT has its own number / best / gimmick counts */
 save.mon = save.mon || { n: 1, best: 0, gimCount: {} };
 const ENDV = {
@@ -2621,6 +2740,7 @@ function loadEndless(v){
     const diff = big ? 6 : Math.min(6, 1 + Math.floor((n - 1) / 2));
     const L = generate((Date.now() ^ (n * 2654435761)) >>> 0, diff, null, { counts: E.counts, big });
     for (const g of L.gimmicks || []) if (!(big && g === 'sensor')) E.counts[g] = (E.counts[g] || 0) + 1;
+    if (L.sensorKind) E.counts['k:' + L.sensorKind] = (E.counts['k:' + L.sensorKind] || 0) + 1;   // switch outputs take turns too
     store.set(save);
     buildLevel(L); startIntro(); enterGame();
   });
@@ -2710,13 +2830,23 @@ function goNext(){
   else { if (!level.shared){ ev().n++; store.set(save); } loadEndless(); }
 }
 
-const exOpen = () => CAMPAIGN.filter(c => c.ch === '応用').every(c => save.cleared[c.id]);
+const exOpen = () => CAMPAIGN.filter(c => c.ch === '応用').every(c => save.cleared[c.id]) || !!save.cleared.final2d;   // old saves: the old last room
 function unlocked(i){
-  if (save.cleared[stageId(i)]) return true;
-  if (CAMPAIGN[i].ch === 'EX') return exOpen() && (CAMPAIGN[i - 1].ch !== 'EX' || !!save.cleared[stageId(i - 1)]);
-  return i === 0 || i === NTUT || !!save.cleared[stageId(i - 1)];   // the introduction is optional: No.01 is always open
+  const s = CAMPAIGN[i];
+  if (save.cleared[s.id]) return true;
+  if (s.ch === 'EX') return exOpen() && (CAMPAIGN[i - 1].ch !== 'EX' || !!save.cleared[stageId(i - 1)]);
+  if (i === 0 || i === NTUT || !!save.cleared[stageId(i - 1)]) return true;   // the introduction is optional: No.01 is always open
+  const lp = LEGACY_PREV[s.id]; return !!(lp && save.cleared[lp]);           // open in an old save → stays open
 }
 const CHAPTERS = ['導入', '基本', '色', '仕掛け', '応用', 'EX'];
+const CH_ICON = {
+  '導入': '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6"/>',
+  '基本': '<path d="M3 16h9V4"/><path d="M8 20.5l8-8"/>',
+  '色': '<circle cx="9" cy="10" r="5"/><circle cx="15" cy="10" r="5"/><circle cx="12" cy="15" r="5"/>',
+  '仕掛け': '<path d="M4 20V8h5v12"/><path d="M14 12l2-2h2l2 2v2l-2 2h-2l-2-2z"/><path d="M2.5 20h19"/>',
+  '応用': '<rect x="4" y="4" width="16" height="16"/><path d="M4 20 20 4"/><circle cx="12" cy="12" r="2.2"/>',
+  'EX': '<path d="M8.5 21V6l3.5-3 3.5 3v15z"/><path d="M4 21h16"/>'
+};
 const CH_EN = { '導入': 'Introduction', '基本': 'Fundamentals', '色': 'Colour', '仕掛け': 'Mechanisms', '応用': 'Synthesis', 'EX': 'Monument' };
 let selChapter = null;
 let selMode = 'play';
@@ -2728,7 +2858,7 @@ function renderSelect(ch, m){
   for (const c of CHAPTERS){
     const n = CAMPAIGN.filter(x => x.ch === c), done = n.filter(x => save.cleared[x.id]).length;
     const b = document.createElement('button'); b.className = c === selChapter ? 'on' : '';
-    b.innerHTML = `${c === 'EX' ? '大構成' : c}<i>${c === 'EX' && !exOpen() ? '未解放' : done + ' / ' + n.length}</i>`;
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${CH_ICON[c]}</svg>${c === 'EX' ? '大構成' : c}<i>${c === 'EX' && !exOpen() ? '未解放' : done + ' / ' + n.length}</i>`;
     b.addEventListener('click', () => { snd.tick(); renderSelect(c); });
     tabs.appendChild(b);
   }
@@ -2818,8 +2948,19 @@ canvas.addEventListener('pointerup', e => {
     if (ddx * ddx + ddy * ddy < 64 && performance.now() - down.t < 450) $('viewer').classList.toggle('bare'); down = null; return; }
   if (!down || cleared) return; const dx = e.clientX - down.x, dy = e.clientY - down.y; const dt = performance.now() - down.t; down = null;
   if (dx * dx + dy * dy > 64 || dt > 450 || !level) return;
-  pickAt(e);
+  tapAt(e);
 });
+/* a tap selects (as before); a second tap in the same spot within ~0.34 s glides to the block, or — on empty space — home */
+let lastTap = null, lastTapSel = null;
+function tapAt(e){
+  const now = performance.now();
+  const dbl = lastTap && now - lastTap.t < 340 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 34;
+  if (dbl){ lastTap = null;
+    if (lastTapSel && lastTapSel === (selected || lastInfoBlock)) focusBlock(lastTapSel); else if (!lastTapSel) resetCam();
+    return; }
+  lastTap = { t: now, x: e.clientX, y: e.clientY };
+  pickAt(e); lastTapSel = selected || (lastInfoBlock && $('selInfo').classList.contains('empty') ? null : lastInfoBlock) || null;
+}
 function pickAt(e){
   if (!level || cleared) return;
   initAudio();
@@ -2851,8 +2992,8 @@ const _bbV = new THREE.Vector3();
 function boardBBox(){
   const [W, H, D] = level.size, cam = camera.clone(); cam.clearViewOffset();
   const sph = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)); sph.radius = fitDist;
-  const v = VIEWS[viewName]; if (v){ sph.theta = v.th; sph.phi = v.ph; }   // reference = the preset pose (stable while orbiting)
-  cam.position.setFromSpherical(sph).add(controls.target); cam.lookAt(controls.target); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  const v = VIEWS[viewName]; if (v){ sph.theta = v.th; sph.phi = v.ph; }   // reference = the preset pose (stable while orbiting / panning)
+  cam.position.setFromSpherical(sph).add(homeTarget); cam.lookAt(homeTarget); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   for (const x of [-W / 2 - 0.3, W / 2 + 0.3]) for (const y of [-0.7, H]) for (const z of [-D / 2 - 0.3, D / 2 + 0.3]){
     _bbV.set(x, y, z).project(cam); const sx = (_bbV.x + 1) / 2 * innerWidth, sy = (1 - _bbV.y) / 2 * innerHeight;
@@ -2898,6 +3039,47 @@ function applyVO(dt, snap){
 }
 if (window.ResizeObserver){ const ro = new ResizeObserver(() => { layoutDirty = true; }); ['caption', 'rail', 'bottom'].forEach(id => ro.observe($(id))); }
 
+/* ---------- mouse: grab a rotation ring (drag along it) or click its arrow (one 90° turn) ----------
+   The ring is projected to the screen and hit within ~9 px; its arrow within ~16 px. */
+const _rh = new THREE.Vector3(), _rq = new THREE.Vector3();
+const toScr = (v, out) => { _rq.copy(v).project(camera); out[0] = (_rq.x + 1) / 2 * innerWidth; out[1] = (1 - _rq.y) / 2 * innerHeight; return _rq.z < 1; };
+function ringHit(e){
+  if (!BR.visible || !selected || !canTurn()) return null;
+  let best = null; const a = [0, 0], b = [0, 0];
+  for (const [R, axis] of [[brH, 'H'], [brV, 'V']]){
+    if (!R.ring.visible || R.a < 0.05) continue;
+    const kind = axis === 'H' ? (R.sign > 0 ? 'R' : 'L') : (R.sign > 0 ? 'U' : 'D');
+    if (R.cone.visible){ R.cone.getWorldPosition(_rh); if (toScr(_rh, a)){ const d = Math.hypot(a[0] - e.clientX, a[1] - e.clientY);
+      if (d < 16 && (!best || d - 6 < best.d)) best = { d: d - 6, axis, kind, cone: true }; } }
+    const N = 72; let prev = null;
+    for (let i = 0; i <= N; i++){ const t = i / N * TAU; _rh.set(Math.cos(t) * 0.86, Math.sin(t) * 0.86, 0).applyQuaternion(R.ring.quaternion).add(BR.position);
+      const vis = toScr(_rh, b);
+      if (prev && vis){ const vx = b[0] - prev[0], vy = b[1] - prev[1], L2 = vx * vx + vy * vy || 1;
+        const u = clamp(((e.clientX - prev[0]) * vx + (e.clientY - prev[1]) * vy) / L2, 0, 1);
+        const d = Math.hypot(prev[0] + vx * u - e.clientX, prev[1] + vy * u - e.clientY);
+        if (d < 9 && (!best || d < best.d)) best = { d, axis, kind, cone: false, t: t - (1 - u) * TAU / N }; }
+      prev = vis ? [b[0], b[1]] : null; }
+  }
+  return best;
+}
+/* where a ring drag starts: screen direction of a positive turn at the grabbed point, and px per radian */
+function ringDragFrame(d, hit){
+  const R = hit.axis === 'H' ? brH : brV;
+  const p = new THREE.Vector3(Math.cos(hit.t) * 0.86, Math.sin(hit.t) * 0.86, 0).applyQuaternion(R.ring.quaternion);   // from the centre
+  const T = d.vec.clone().cross(p);                     // a positive turn about d.vec moves the point this way (|T| = radius)
+  const a = [0, 0], b = [0, 0], c = BR.position.clone().add(p); toScr(c, a); toScr(c.addScaledVector(T, 0.05), b);
+  const vx = (b[0] - a[0]) / 0.05, vy = (b[1] - a[1]) / 0.05, pxRad = Math.max(30, Math.hypot(vx, vy));
+  d.tan = [vx / pxRad, vy / pxRad]; d.size = pxRad * Math.PI;   // ttDragMove: 90° per size / 2 px → one radian per pxRad px
+}
+let boardHover = null;
+function boardHoverSet(h){
+  const k = h && h.cone ? h.kind : null, key = h ? h.axis + (h.cone ? h.kind : '') : null;
+  if (key === (boardHover && boardHover.key)) return;
+  boardHover = h ? { key, kind: k } : null;
+  if (h){ ttEdge(h.cone ? h.kind : (h.axis === 'H' ? (brH.sign > 0 ? 'R' : 'L') : (brV.sign > 0 ? 'U' : 'D')), true); if (k){ hoverKind = k; showPreview(k); } else { hoverKind = null; clearPreview(); } }
+  else { ttEdge(null, false); hoverKind = null; clearPreview(); }
+}
+
 /* ---------- mouse: drag the selected block itself on the board (same logic as the turntable) ---------- */
 function hitsSelected(e){
   if (!selected || !level) return false;
@@ -2908,19 +3090,25 @@ function hitsSelected(e){
   return grp.some(b => { V3s.copy(b.obj.position).project(camera); const sx = (V3s.x + 1) / 2 * innerWidth, sy = (1 - V3s.y) / 2 * innerHeight; return (sx - e.clientX) ** 2 + (sy - e.clientY) ** 2 < 28 * 28; });
 }
 canvas.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'mouse' || e.button !== 0 || ttDrag || !canTurn() || !hitsSelected(e)) return;
+  if (e.pointerType !== 'mouse' || e.button !== 0 || ttDrag || !canTurn()) return;
+  const rh = ringHit(e);
+  if (!rh && !hitsSelected(e)) return;
   e.stopImmediatePropagation(); e.preventDefault(); initAudio();          // OrbitControls never sees this press
+  if (rh && rh.cone){ boardHoverSet(null); rotateSel(rh.kind); ttEdge(rh.kind, true); setTimeout(() => ttEdge(null, false), 260); return; }   // the arrow: one 90° turn
   try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-  ttDrag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: performance.now(), axis: null, hist: [], det: 0, prevN: -1, ang: 0, t: 0, board: true, size: 180 };
+  boardHoverSet(null);
+  ttDrag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: performance.now(), axis: null, hist: [], det: 0, prevN: -1, ang: 0, t: 0, board: true, size: 180, ring: rh ? rh.axis : null, ringHit: rh };
+  if (rh) canvas.style.cursor = 'grabbing';
 }, { capture: true });
 canvas.addEventListener('pointermove', e => {
   if (ttDrag && ttDrag.board){ ttDragMove(e); return; }
-  if (e.pointerType === 'mouse' && !e.buttons && selected){   // grab cursor over the selected block
-    const now = performance.now(); if (now - (canvas._hov || 0) < 60) return; canvas._hov = now;
-    canvas.style.cursor = canTurn() && hitsSelected(e) ? 'grab' : '';
-  }
+  if (e.pointerType === 'mouse' && !e.buttons && selected){   // grab cursor over the selected block / its rings, pointer over an arrow
+    const now = performance.now(); if (now - (canvas._hov || 0) < 50) return; canvas._hov = now;
+    const rh = ringHit(e); boardHoverSet(rh);
+    canvas.style.cursor = rh ? (rh.cone ? 'pointer' : 'grab') : canTurn() && hitsSelected(e) ? 'grab' : '';
+  } else if (boardHover && !e.buttons) boardHoverSet(null);
 });
-canvas.addEventListener('pointerup', e => { if (ttDrag && ttDrag.board){ const d = ttDrag; if (!d.axis){ ttDrag = null; pickAt(e); } else ttEnd(e, true); } }, { capture: true });
+canvas.addEventListener('pointerup', e => { if (ttDrag && ttDrag.board){ const d = ttDrag; if (!d.axis){ ttDrag = null; canvas.style.cursor = ''; if (!d.ring) tapAt(e); } else ttEnd(e, true); } }, { capture: true });
 canvas.addEventListener('pointercancel', e => { if (ttDrag && ttDrag.board) ttEnd(e, false); }, { capture: true });
 
 document.addEventListener('contextmenu', e => e.preventDefault());
@@ -2958,14 +3146,16 @@ function onResize(){
   moteMat.uniforms.uScale.value = renderer.domElement.height / (2 * Math.tan(camera.fov * Math.PI / 360));
 }
 window.addEventListener('resize', onResize); onResize();
-const clock = new THREE.Clock(); let shadowFrame = 0;
+const clock = new THREE.Clock(); let shadowFrame = 0; const _clampV = new THREE.Vector3();
 function frame(){
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.05); beamTime.value += dt;
-  if (camAnim){ camAnim.t = Math.min(1, camAnim.t + dt / 0.7); const k = ease(camAnim.t), f = camAnim.from, t = camAnim.to;
+  if (camAnim){ camAnim.t = Math.min(1, camAnim.t + dt / (camAnim.dur || 0.7)); const k = ease(camAnim.t), f = camAnim.from, t = camAnim.to;
+    controls.target.lerpVectors(f.tg, t.tg, k);
     camera.position.setFromSpherical(new THREE.Spherical(f.r + (t.r - f.r) * k, f.ph + (t.ph - f.ph) * k, f.th + (t.th - f.th) * k)).add(controls.target);
     if (camAnim.t >= 1) camAnim = null; }
   controls.update();
+  if (level){ _clampV.copy(controls.target); clampTarget(controls.target); if (!_clampV.equals(controls.target)) camera.position.add(_clampV.subVectors(controls.target, _clampV)); }
   let moving = false;
   if (anim){ anim.t = Math.min(1, anim.t + dt / anim.dur); for (const it of anim.items) it.b.parts.body.quaternion.slerpQuaternions(it.from, it.to, ease(anim.t)); moving = true; if (anim.t >= 1) finishRotation(); }
   if (level){
@@ -3022,6 +3212,8 @@ const VIEW_IDS = ['clear', 'viewer'];
 function syncViewing(){
   const on = base === 'game' && ovStack.some(id => VIEW_IDS.includes(id));
   const free = on && ovStack.at(-1) === 'viewer';
+  if (on && !document.body.classList.contains('viewing') && level && controls.target.distanceTo(homeTarget) > 0.05)
+    camGo(homeTarget, Math.max(fitDist, camera.position.distanceTo(controls.target)), null, null, 0.9);   // panned / zoomed in: centre the finished piece
   document.body.classList.toggle('viewing', on); document.body.classList.toggle('free', free);
   if (!on) viewTouched = false;
   controls.autoRotate = on && !viewTouched; controls.autoRotateSpeed = 0.45;
@@ -3209,14 +3401,20 @@ window.__ml = {
     for (const b of L.blocks) b.ori = b.sol ? oriForVec(b.type, b.sol) : 0;
     const t0 = performance.now(); const r = simulate(L);
     return { valid: validateLevel(L), jam: [...r.jam], active: [...r.active], ms: +(performance.now() - t0).toFixed(2) }; },
-  endlessSim(N){ const counts = {}, kinds = {}, byDiff = {}; let ok = 0, fallback = 0, jams = 0; const t0 = performance.now();
+  endlessSim(N){ const counts = {}, kinds = {}, byDiff = {}, colors = {}; let ok = 0, fallback = 0, jams = 0, codeOK = 0; const t0 = performance.now();
     for (let n = 1; n <= N; n++){ const diff = Math.min(6, 1 + Math.floor((n - 1) / 2));
       const L = generate(n * 7919 + 11, diff, null, { counts }); if (L.fallback) fallback++;
       for (const g of L.gimmicks || []){ counts[g] = (counts[g] || 0) + 1; }
-      if (L.sensorKind) kinds[L.sensorKind] = (kinds[L.sensorKind] || 0) + 1;
+      if (L.sensorKind){ kinds[L.sensorKind] = (kinds[L.sensorKind] || 0) + 1; counts['k:' + L.sensorKind] = (counts['k:' + L.sensorKind] || 0) + 1; }
+      for (const g of L.blocks.filter(b => b.type === 'G')) colors[g.color] = (colors[g.color] || 0) + 1;
+      if (L.genInfo){ const L2 = fromBoardCode(boardCode(L.genInfo)); if (L2 && L2.blocks.length === L.blocks.length && L2.blocks.every((b, i) => b.pos.join() === L.blocks[i].pos.join() && b.init === L.blocks[i].init)) codeOK++; }
       byDiff[diff] = (byDiff[diff] || 0) + (L.gimmicks || []).length;
       for (const b of L.blocks) b.ori = b.solOri; const r = simulate(L); if (r.solved) ok++; if (r.jam.size) jams++; }
-    return { N, ok, fallback, jams, counts, sensorKinds: kinds, ms: Math.round(performance.now() - t0) }; },
+    return { N, ok, fallback, jams, codeOK, counts, sensorKinds: kinds, goalColors: colors, ms: Math.round(performance.now() - t0) }; },
+  v1Codes(N){ // old (v1) shared codes still rebuild the same rooms
+    let ok = 0; for (let n = 1; n <= N; n++){ const big = n % 3 === 0; const L = generate(n * 6007 + 1, big ? 6 : 1 + (n % 6), null, { big, ver: 1 }); if (L.fallback){ ok++; continue; }
+      const c = boardCode(L.genInfo), L2 = fromBoardCode(c); if (!/-V/.test(c) && L2 && L2.blocks.every((b, i) => b.pos.join() === L.blocks[i].pos.join() && b.init === L.blocks[i].init)) ok++; }
+    return { N, ok }; },
   relaxRate(diff, kind, n){ const counts = {}; for (const g of Object.keys(GIMMICK_NAMES)) counts[g] = g === kind ? 0 : 99;
     let relaxed = 0; const t0 = performance.now(); for (let i = 0; i < n; i++){ const L = generate(i * 104729 + 5, diff, null, { counts }); if (!(L.gimmicks || []).includes(kind)) relaxed++; }
     return { diff, kind, n, relaxed, ms: Math.round(performance.now() - t0) }; },
@@ -3224,6 +3422,7 @@ window.__ml = {
     for (let n = 1; n <= N; n++){ const t1 = performance.now(); const L = generate(n * 104729 + 17, 6, null, { big: true, counts }); maxMs = Math.max(maxMs, performance.now() - t1);
       if (L.fallback){ fallback++; continue; }
       for (const g of L.gimmicks) if (g !== 'sensor') counts[g] = (counts[g] || 0) + 1; if (L.gimmicks.includes('sensor')) sensor++;
+      if (L.sensorKind){ counts['k:' + L.sensorKind] = (counts['k:' + L.sensorKind] || 0) + 1; }
       const k = L.gimmicks.filter(g => g !== 'sensor').length; gcount[k] = (gcount[k] || 0) + 1; sizes[L.size.join('x')] = (sizes[L.size.join('x')] || 0) + 1;
       if (simulate(L).solved) init++;
       const code = boardCode(L.genInfo); const L2 = fromBoardCode(code);
@@ -3246,7 +3445,12 @@ window.__ml = {
     return { id, samples: n, groups: groups.length, jams, moverFeedback: feedback }; },
   screenPos(i){ const b = level.blocks[i]; const v = b.obj.position.clone().project(camera); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight, type: b.type }; },
   selectedIndex: () => level.blocks.indexOf(selected || lastInfoBlock),
-  shown: () => [...shownActive()].sort(), relayLog: () => relayLog, ring: () => ({ vis: BR.visible, h: +brH.a.toFixed(2), v: +brV.a.toFixed(2), hAx: brH.ring.quaternion.toArray().map(x => +x.toFixed(2)), hn: new THREE.Vector3(0,0,1).applyQuaternion(brH.ring.quaternion).toArray().map(x => +x.toFixed(2)), vn: new THREE.Vector3(0,0,1).applyQuaternion(brV.ring.quaternion).toArray().map(x => +x.toFixed(2)) }), vo: () => ({ x: VO.x, y: VO.y, z: VO.z, tx: VO.tx, ty: VO.ty, tz: VO.tz, rect: VO.rect, on: VO.on }), selInfo: () => $('selInfo').innerText, theme: () => ({ k: themeK, dark: themeDark, cls: document.documentElement.classList.contains('dark'), exp: renderer.toneMappingExposure, glow: beamGlow.value }), viewing: () => ({ on: document.body.classList.contains('viewing'), free: document.body.classList.contains('free'), bare: $('viewer').classList.contains('bare'), auto: controls.autoRotate, gallery: galleryMode, stash: !!liveStash, viewK, dim: beamDim.value }), photo: () => { takePhoto(); return lastPhoto; }, gallery: i => openGallery(i), tt: () => ({ block: ttBlock && ttBlock.type, drag: ttDragging, sel: selected && selected.type, last: lastInfoBlock && lastInfoBlock.type, dobj: ttDrag && JSON.stringify({ x0: ttDrag.x0, ax: ttDrag.axis }), note: $('ttNote').textContent, coach: coach && coach.i, finger: $('ttFinger').classList.contains('on') }), ttRefuse: () => { try { ttRefuse(); return $('ttNote').textContent; } catch (e) { return 'ERR ' + e.message; } }, coachNext: () => coach && coachNext(), genFor: k => genFor(k), nav: () => ({ base, stack: [...ovStack], entries: navEntries }), pause: () => openPause(), goTitle: () => goTitle(), hint: () => showHint(), showAnswer: () => showAnswer(), applyAnswer: () => applyAnswer(), help: () => ({ hints: helpState.hints, answer: helpState.answer, auto: !!autoQueue }),
+  shown: () => [...shownActive()].sort(), relayLog: () => relayLog, ring: () => ({ vis: BR.visible, h: +brH.a.toFixed(2), v: +brV.a.toFixed(2), hAx: brH.ring.quaternion.toArray().map(x => +x.toFixed(2)), hn: new THREE.Vector3(0,0,1).applyQuaternion(brH.ring.quaternion).toArray().map(x => +x.toFixed(2)), vn: new THREE.Vector3(0,0,1).applyQuaternion(brV.ring.quaternion).toArray().map(x => +x.toFixed(2)) }), vo: () => ({ x: VO.x, y: VO.y, z: VO.z, tx: VO.tx, ty: VO.ty, tz: VO.tz, rect: VO.rect, on: VO.on }), selInfo: () => $('selInfo').innerText, theme: () => ({ k: themeK, dark: themeDark, cls: document.documentElement.classList.contains('dark'), exp: renderer.toneMappingExposure, glow: beamGlow.value }), viewing: () => ({ on: document.body.classList.contains('viewing'), free: document.body.classList.contains('free'), bare: $('viewer').classList.contains('bare'), auto: controls.autoRotate, gallery: galleryMode, stash: !!liveStash, viewK, dim: beamDim.value }), photo: () => { takePhoto(); return lastPhoto; }, gallery: i => openGallery(i), tt: () => ({ block: ttBlock && ttBlock.type, drag: ttDragging, sel: selected && selected.type, last: lastInfoBlock && lastInfoBlock.type, dobj: ttDrag && JSON.stringify({ x0: ttDrag.x0, ax: ttDrag.axis }), note: $('ttNote').textContent, coach: coach && coach.i, finger: $('ttFinger').classList.contains('on') }), ttRefuse: () => { try { ttRefuse(); return $('ttNote').textContent; } catch (e) { return 'ERR ' + e.message; } }, coachNext: () => coach && coachNext(), cam: () => ({ t: controls.target.toArray().map(x => +x.toFixed(2)), home: homeTarget.toArray().map(x => +x.toFixed(2)), dist: +camera.position.distanceTo(controls.target).toFixed(2), fit: +fitDist.toFixed(2), anim: !!camAnim, lo: boardLo.toArray(), hi: boardHi.toArray(), label: $('bView').textContent }),
+  blockScreen: i => { const b = level.blocks[i]; const v = b.obj.getWorldPosition(new THREE.Vector3()); const w = v.toArray(); v.project(camera); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight, type: b.type, fixed: b.fixed, w }; },
+  ringPts: () => { const out = {}; for (const [R, k] of [[brH, 'H'], [brV, 'V']]){ const pts = []; for (let i = 0; i < 16; i++){ const t = i / 16 * TAU; const v = new THREE.Vector3(Math.cos(t) * 0.86, Math.sin(t) * 0.86, 0).applyQuaternion(R.ring.quaternion).add(BR.position).project(camera); pts.push([(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight, v.z < 1]); }
+      const c = R.cone.getWorldPosition(new THREE.Vector3()).project(camera); out[k] = { pts, a: R.a, sign: R.sign, cone: R.cone.visible ? [(c.x + 1) / 2 * innerWidth, (1 - c.y) / 2 * innerHeight] : null }; } return out; },
+  setPar: n => { level.par = n; updateCaption(); }, cleared: () => save.cleared, setCleared: o => { save.cleared = o; store.set(save); }, newEl: () => ({ hidden: $('newEl').classList.contains('hidden'), text: $('newEl').innerText }), recap: () => ({ hidden: $('clRecap').classList.contains('hidden'), text: $('clRecap').innerText, stats: $('clStats').innerText }),
+  generate: (seed, diff, forced, opts) => { const L = generate(seed, diff, forced, opts); return { info: L.genInfo, fallback: !!L.fallback, par: L.par, gim: L.gimmicks, kind: L.sensorKind, size: L.size, nb: L.blocks.length, two: L.twoSided, colors: L.blocks.filter(b => b.type === 'G').map(b => b.color) }; }, genFor: k => genFor(k), nav: () => ({ base, stack: [...ovStack], entries: navEntries }), pause: () => openPause(), goTitle: () => goTitle(), hint: () => showHint(), showAnswer: () => showAnswer(), applyAnswer: () => applyAnswer(), help: () => ({ hints: helpState.hints, answer: helpState.answer, auto: !!autoQueue }),
   note: () => $('prevNote').textContent, stars: () => $('capStars').textContent,
   twoSidedCheck(){ const L = { size: [5,1,5], blocks: descFromSpec(CAMPAIGN.find(c => c.id === 'twoface')).blocks };
     for (const b of L.blocks) b.ori = b.sol ? oriForVec(b.type, b.sol) : 0; const r = simulate(L);
