@@ -291,6 +291,63 @@ details.ops summary{cursor:pointer;letter-spacing:.24em;padding:6px 0;font-size:
 #toast.on{opacity:1;}
 @media (max-height:640px){ #capText{display:none;} .rot{height:56px;} }
 @media (max-width:380px){ #capTitle{font-size:16px;} }
+/* stage maker */
+#edSide{position:fixed;left:calc(var(--sal) + 14px);top:calc(var(--sat) + 14px);bottom:calc(var(--sab) + 14px);width:min(318px,calc(100vw - 92px));display:none;flex-direction:column;gap:8px;overflow-y:auto;touch-action:pan-y;z-index:4;pointer-events:none;}
+#edSide > *{pointer-events:auto;}
+body.editing #edSide{display:flex;}
+body.editing #caption,body.editing #bHelp{display:none !important;}
+.ed{flex:none;padding:10px 12px;border-radius:3px;font-size:11px;letter-spacing:.08em;color:var(--ink2);text-align:left;}
+.edRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.edRow + .edRow,.edRow + input,input + .edRow{margin-top:8px;}
+.ed .seg button{font-size:10px;letter-spacing:.12em;padding:6px 9px;}
+.ed .seg button:disabled{opacity:.3;}
+#edMode{display:flex;width:100%;} #edMode button{flex:1;padding:8px 4px;font-size:10.5px;}
+#edNameIn{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:2px;background:rgba(255,255,255,.5);font:14px var(--serif);letter-spacing:.1em;color:var(--ink);user-select:text;-webkit-user-select:text;touch-action:auto;}
+html.dark #edNameIn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.25);}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.stp i{font-style:normal;font-size:9px;letter-spacing:.16em;color:var(--ink3);padding:0 2px 0 8px;}
+.stp button{width:24px;height:24px;font-size:13px;line-height:1;color:var(--ink);} .stp button:disabled{opacity:.25;}
+.stp b{font-weight:400;min-width:12px;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums;}
+#edStatus{flex:1 1 140px;min-width:0;font-size:10.5px;line-height:1.55;color:#9a4a3a;}
+html.dark #edStatus{color:#e3a18f;} #edStatus.ok,html.dark #edStatus.ok{color:var(--ink);}
+#edPal{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
+.tool{padding:7px 2px 6px;border:1px solid var(--line);border-radius:2px;font-size:10px;letter-spacing:.04em;color:var(--ink2);background:rgba(255,255,255,.3);display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;}
+.tool i{font-style:normal;font-size:12px;line-height:1;color:var(--ink);}
+.tool.on{background:var(--ink);color:#f5f4f0;border-color:var(--ink);} .tool.on i{color:inherit;}
+html.dark .tool{background:rgba(255,255,255,.04);} html.dark .tool.on{background:var(--ink);color:#17181b;}
+.pHead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;}
+.pHead b{font-family:var(--serif);font-weight:400;font-size:14px;letter-spacing:.14em;color:var(--ink);}
+.pHead i{font-style:normal;font-size:9.5px;letter-spacing:.14em;color:var(--ink3);}
+.pRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line);}
+.pRow > span:first-child{font-size:10px;letter-spacing:.14em;white-space:nowrap;}
+.pRow .seg button{padding:5px 7px;font-size:10px;letter-spacing:.04em;}
+.sws{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+.sw{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.25);box-shadow:inset 0 0 0 2px rgba(255,255,255,.8);}
+.sw.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.8),0 0 0 2px var(--ink);}
+.pNote{font-size:9.5px;color:var(--ink3);letter-spacing:.06em;margin-top:4px;line-height:1.6;}
+.pDel{display:block;margin:6px 0 0 auto;font-size:10px;letter-spacing:.2em;color:var(--ink3);padding:4px 0;}
+#edTest .btn{margin-top:8px;padding:11px 0;font-size:11.5px;letter-spacing:.22em;}
+#edTest .edH{font-size:10px;letter-spacing:.24em;color:var(--ink3);margin-bottom:6px;}
+#edInit{display:flex;} #edInit button{flex:1;padding:7px 4px;}
+#edTestInfo{font-size:11px;line-height:1.7;margin-top:8px;color:var(--ink);}
+#edTestInfo.err{color:#9a4a3a;} html.dark #edTestInfo.err{color:#e3a18f;}
+#edShare .codeBox{margin-top:10px;}
+#edShareNote{margin-top:10px;}
+.msItem{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid var(--line);text-align:left;}
+.msInfo{flex:1;min-width:0;}
+.msName{font-family:var(--serif);font-size:14px;letter-spacing:.1em;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.msMeta{font-size:9.5px;letter-spacing:.1em;color:var(--ink3);margin-top:3px;}
+.msItem .btn{width:auto;margin:0;padding:8px 9px;font-size:10.5px;letter-spacing:.12em;}
+.msItem .btn.warn{border-color:#a33;color:#a33;}
+#msList{margin:14px 0 6px;max-height:min(50vh,420px);overflow-y:auto;touch-action:pan-y;}
+@media (orientation:portrait) and (max-width:720px){
+  #edSide{left:calc(var(--sal) + 8px);right:calc(var(--sar) + 8px);top:calc(var(--sat) + 8px);bottom:auto;width:auto;max-height:44vh;gap:6px;}
+  .ed{padding:8px 10px;}
+  #edPal{display:flex;overflow-x:auto;touch-action:pan-x;gap:5px;} .tool{flex:none;min-width:50px;}
+  #edProp{position:fixed;left:calc(var(--sal) + 8px);right:calc(var(--sar) + 8px);bottom:calc(var(--sab) + var(--ttS) + 22px);max-height:24vh;overflow-y:auto;touch-action:pan-y;z-index:4;}
+  body.editing #infoCol{display:none;}
+}
+@media (orientation:landscape) and (max-height:560px){ #edSide{top:calc(var(--sat) + 8px);bottom:calc(var(--sab) + 8px);left:calc(var(--sal) + 8px);width:min(300px,42vw);} #edPal{grid-template-columns:repeat(5,1fr);} }
 </style>
 </head>
 <body>
@@ -323,6 +380,30 @@ details.ops summary{cursor:pointer;letter-spacing:.24em;padding:6px 0;font-size:
     <div id="tt"><i class="tte" data-k="L">‹</i><i class="tte" data-k="R">›</i><i class="tte" data-k="U">˄</i><i class="tte" data-k="D">˅</i>
       <div id="ttGuide">ブロックを<br>選んで回す</div><div id="ttLock" class="hidden">固定</div><div id="ttNote"></div><div id="ttFinger"></div></div>
   </div>
+  <div id="edSide">
+    <div id="edTop" class="ed glass">
+      <div class="edRow"><span class="seg" id="edMode"><button data-v="edit">編集（完成形）</button><button data-v="test">テスト＆共有</button></span></div>
+      <input id="edNameIn" maxlength="16" autocomplete="off" spellcheck="false" placeholder="ステージ名（16文字まで）">
+      <div class="edRow" id="edSize"><span class="stp" data-k="0"><i>幅</i><button data-d="-1" aria-label="幅を減らす">−</button><b>6</b><button data-d="1" aria-label="幅を増やす">＋</button></span><span class="stp" data-k="1"><i>高さ</i><button data-d="-1" aria-label="高さを減らす">−</button><b>2</b><button data-d="1" aria-label="高さを増やす">＋</button></span><span class="stp" data-k="2"><i>奥行</i><button data-d="-1" aria-label="奥行を減らす">−</button><b>6</b><button data-d="1" aria-label="奥行を増やす">＋</button></span></div>
+      <div class="edRow" id="edLayerRow"><span class="seg" id="edLayer"><button data-v="0">1F</button><button data-v="1">2F</button><button data-v="2">3F</button></span><span id="edStatus"></span></div>
+    </div>
+    <div id="edPal" class="ed glass">
+      <button class="tool" data-t="sel"><i>↖</i>選択</button><button class="tool" data-t="erase"><i>✕</i>消す</button><button class="tool" data-t="E"><i>◉</i>光源</button><button class="tool" data-t="G"><i>◇</i>結晶</button>
+      <button class="tool" data-t="M"><i>／</i>鏡</button><button class="tool" data-t="K"><i>⫽</i>連動鏡</button><button class="tool" data-t="S"><i>⟋</i>分光</button><button class="tool" data-t="D"><i>◪</i>ダイクロ</button>
+      <button class="tool" data-t="P"><i>△</i>プリズム</button><button class="tool" data-t="W"><i>■</i>石</button><button class="tool" data-t="L"><i>▥</i>スリット</button><button class="tool" data-t="N"><i>◎</i>センサー</button>
+      <button class="tool" data-t="T"><i>▮</i>モノリス</button><button class="tool" data-t="A"><i>⌒</i>ポータル</button>
+    </div>
+    <div id="edProp" class="ed glass hidden"></div>
+    <div id="edTest" class="ed glass hidden">
+      <div class="edH">開始状態</div>
+      <span class="seg" id="edInit"><button data-v="auto">自動で崩す</button><button data-v="manual">手で決める</button></span>
+      <p id="edTestInfo"></p>
+      <div class="row"><button class="btn" id="edReroll">崩し直す</button><button class="btn primary" id="edPlay">テストプレイ</button></div>
+      <div id="edShare" class="hidden"><div class="codeBox">盤面番号（共有用）<b id="edCode">—</b></div>
+        <div class="row"><button class="btn" id="edCopyCode">番号をコピー</button><button class="btn" id="edCopyUrl">共有URLをコピー</button></div></div>
+      <p class="small" id="edShareNote">テストプレイでクリアすると共有できるようになります</p>
+    </div>
+  </div>
 </div>
 
 <div id="title" class="screen"><div class="card glass">
@@ -331,7 +412,7 @@ details.ops summary{cursor:pointer;letter-spacing:.24em;padding:6px 0;font-size:
   <div class="sub">光を、結晶へ。</div>
   <button class="btn primary hidden" id="tResume">再開する<em id="tResumeSub"></em></button>
   <button class="btn primary" id="tStart">はじめる</button>
-  <button class="btn" id="tSelect">ステージ</button>
+  <div class="row"><button class="btn" id="tSelect">ステージ</button><button class="btn" id="tMake">つくる<em>ステージメーカー</em></button></div>
   <div class="row"><button class="btn" id="tEndless">エンドレス<em id="tEndBest"></em></button><button class="btn" id="tMonument">モニュメント<em id="tMonBest"></em></button></div>
   <div class="row"><button class="btn ghost" id="tSettings">設定</button><button class="btn ghost" id="tGallery">ギャラリー</button><button class="btn ghost" id="tCode">盤面番号で遊ぶ</button></div>
   <p id="loadErr"></p>
@@ -354,7 +435,8 @@ details.ops summary{cursor:pointer;letter-spacing:.24em;padding:6px 0;font-size:
   <button class="btn hidden" id="pNext">次の部屋へ</button>
   <div class="row"><button class="btn" id="pRetry">リトライ</button><button class="btn" id="pSelect">ステージ一覧</button></div>
   <div id="pCode" class="hidden"><div class="codeBox">盤面番号（共有用）<b id="codeTxt">—</b></div>
-    <div class="row"><button class="btn" id="bCopy">コピー</button><button class="btn" id="bCodeIn">番号で呼び出す</button></div></div>
+    <div class="row"><button class="btn" id="bCopy">コピー</button><button class="btn" id="bCodeIn">番号で呼び出す</button></div>
+    <button class="btn hidden" id="pCopyUrl">共有URLをコピー</button></div>
   <div class="row"><button class="btn" id="pSettings">設定</button><button class="btn" id="pTitleBtn">タイトルへ</button></div>
 </div></div>
 
@@ -402,9 +484,29 @@ details.ops summary{cursor:pointer;letter-spacing:.24em;padding:6px 0;font-size:
 <div id="codeDlg" class="screen hidden"><div class="card glass">
   <div class="eyebrow">Board code</div>
   <div class="clTitle" style="margin:6px 0 14px">盤面番号で呼び出す</div>
-  <input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：M6-1A2B3C-4F-CDLP+">
+  <input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：M6-1A2B3C-4F-CDLP+ ／ C1-… ／ 共有URL">
   <p class="small" id="codeErr" style="margin-top:8px"></p>
   <div class="row"><button class="btn" id="codeClose">閉じる</button><button class="btn primary" id="codeGo">呼び出す</button></div>
+</div></div>
+
+<div id="myStages" class="screen hidden"><div class="card glass wide">
+  <div class="eyebrow">Stage maker</div>
+  <div class="clTitle" style="margin:6px 0 4px">マイステージ</div>
+  <p class="small" style="margin-top:6px">作ったステージは、この端末のブラウザに保存されます</p>
+  <button class="btn primary" id="msNew">新しく作る</button>
+  <div id="msList"></div>
+  <div class="row"><button class="btn" id="msCode">盤面番号で遊ぶ</button><button class="btn" id="msClose">閉じる</button></div>
+</div></div>
+<div id="edMenu" class="screen hidden"><div class="card glass">
+  <div class="eyebrow">Menu · Stage maker</div>
+  <div class="clTitle" id="emTitle" style="margin:6px 0 12px">—</div>
+  <button class="btn primary" id="emResume">編集に戻る</button>
+  <button class="btn" id="emList">マイステージ</button>
+  <div class="row"><button class="btn" id="emSettings">設定</button><button class="btn" id="emTitleBtn">タイトルへ</button></div>
+  <details class="ops"><summary>つくり方</summary>
+    「編集」では、全部の結晶が光った完成形をつくる。パレットで種類を選び、盤面をタップで置く（同じ場所に別の種類を置くと上書き、同じ種類なら選択）。選んだブロックは台座で向きを回す。階は 1F〜3F で切り替え、選んだ階より上は隠れる。<br>
+    結晶がすべて点灯し詰まりがなければ「テスト＆共有」へ。開始状態は自動で崩すか、手で回して決める。テストプレイでクリアすると、盤面番号と共有URLが使えるようになる。<br>
+    PC：Delete で消す、[ ] で階、Z で一手戻す、Q / E・矢印で回す、Esc でメニュー。</details>
 </div></div>
 
 <script type="module">
@@ -1259,6 +1361,173 @@ function tryGen(R, diff, gims, minPaths, big, ver, dupReq){
 }
 
 /* =====================================================================
+   Stage maker — custom boards (pure logic: no DOM, no Three.js)
+   An edit block (eb) keeps the finished state: t type, p [x,y,z], o solution orientation, c colour, tc dichroic colour,
+   g sensor / monolith group, a dormant group, k link, r portal pair, s slit axis, mv { g group, d DIRV index, n cells },
+   i start orientation (hand-set start only).
+   ===================================================================== */
+const CT = 'EGMSDPWLNTA';            // type order in a board code
+const ED_ROT = 'MSDP';               // turned by the player
+const ED_ORIENT = 'MSDPEAL';         // has a direction the maker sets
+const ED_MOVABLE = 'EMSDP';          // may carry a lift / slide
+const edSolVec = (t, o) => 'MSD'.includes(t) ? mvec(ORIS[o], N0) : mvec(ORIS[o], Z0);
+/* stage names come from other people's URLs: plain text only, no control / bidi characters, BMP, 16 characters */
+function sanitizeName(s){
+  return [...String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\ufff0-\uffff]/g, '')]
+    .filter(c => c.codePointAt(0) < 0x10000).join('').trim().slice(0, 16);
+}
+const slitAfter = (s, o) => { const v = [0, 0, 0]; v[s] = 1; return mvec(ORIS[o], v).findIndex(x => x !== 0); };
+/* edit block → level block. editing: sources, portals and slit stones can be turned too (they are fixed in play) */
+function ebToBlock(eb, ori, editing){
+  const t = eb.t, b = { type: t, pos: eb.p.slice(), fixed: !(editing ? ED_ORIENT : ED_ROT).includes(t), color: eb.c || 0, sol: null, solOri: 0, ori: 0, init: 0 };
+  if ('MSDPEA'.includes(t)){ b.solOri = eb.o || 0; b.sol = edSolVec(t, b.solOri); }
+  if (t === 'L') b.slit = eb.s || 0;
+  if (t === 'D') b.tc = eb.tc || 1;
+  if (t === 'N' || t === 'T') b.gid = eb.g || 1;
+  if ((t === 'E' || t === 'A') && eb.a) b.act = eb.a;
+  if (t === 'M' && eb.k) b.link = eb.k;
+  if (t === 'A') b.pair = eb.r || 1;
+  if (eb.mv && ED_MOVABLE.includes(t)){ const d = DIRV[eb.mv.d]; b.mv = { gid: eb.mv.g || 1, to: [b.pos[0] + d[0] * eb.mv.n, b.pos[1] + d[1] * eb.mv.n, b.pos[2] + d[2] * eb.mv.n] }; }
+  b.init = b.ori = ori == null ? b.solOri : ori; b.eb = eb;
+  return b;
+}
+/* the finished board as a descriptor; rotatable blocks the solution light never touches become decoys (no target) */
+function customDesc(size, ebs){
+  const L = { size: size.slice(), blocks: ebs.map(eb => ebToBlock(eb, null, false)) };
+  if (!validateLevel(L)) return { err: 'invalid' };
+  const r = simulate(L), used = new Set();
+  for (const bo of r.bounces) used.add(bo.blk);
+  for (const [b] of r.prismIn) used.add(b);
+  const ends = new Set(r.segs.map(s => s.b.join(',')));          // a beam that stops on a block (edge-on mirror, prism back)
+  for (const b of L.blocks) if (ends.has(r.eff.get(b).join(','))) used.add(b);
+  for (const b of L.blocks) if (ED_ROT.includes(b.type) && !used.has(b) && !(b.link && L.blocks.some(x => x.link === b.link && used.has(x)))) b.sol = null;
+  return { L, r };
+}
+/* hand-set start: inits[i] for every rotatable block; par = shortest turns back to the solution, group by group */
+function customManual(size, ebs, inits){
+  const d = customDesc(size, ebs); if (d.err) return { L: null, err: d.err };
+  const { L, r } = d;
+  if (!r.solved) return { L: null, err: 'unsolved' };
+  if (r.jam.size) return { L: null, err: 'jam' };
+  const groups = rotGroups(L.blocks);
+  if (groups.some(g => g.length > 1 && (g.some(b => !b.sol) || !linkFair(g)))) return { L: null, err: 'link' };
+  L.blocks.forEach((b, i) => { b.init = b.fixed ? b.solOri : (inits[i] == null ? b.solOri : inits[i]); b.ori = b.init; });
+  let par = 0;
+  for (const grp of groups){
+    const a = grp[0];
+    if (grp.length > 1){   // linked blocks keep their relative turn: init = Q · solution for one common Q
+      const Q = mmul(ORIS[a.init], mT(ORIS[a.solOri]));
+      if (grp.some(b => ORI_KEY.get(mmul(Q, ORIS[b.solOri]).join(',')) !== b.init)) return { L: null, err: 'link' };
+    }
+    if (!a.sol) continue;
+    const rel = grp.map(b => mmul(mT(ORIS[a.solOri]), ORIS[b.solOri]));
+    const dist = bfsDist(o => grp.every((b, i) => sigOf(b.type, ORI_KEY.get(mmul(ORIS[o], rel[i]).join(','))) === sigOf(b.type, b.solOri)));
+    par += dist[a.init];
+  }
+  L.par = par;
+  return { L, err: simulate(L).solved ? 'startSolved' : null };
+}
+/* automatic start: the campaign's own scramble */
+function customAuto(size, ebs, seed){
+  const d = customDesc(size, ebs); if (d.err || !d.r.solved || d.r.jam.size) return null;
+  return prepare({ size: d.L.size, blocks: d.L.blocks }, seed, [1, 3]);
+}
+/* what still stops the board from being tested — specific, in the order a maker would fix them */
+function edIssues(size, ebs){
+  const out = [], [W, H, D] = size;
+  const L = { size, blocks: ebs.map(eb => ebToBlock(eb, null, false)) };
+  const goals = L.blocks.filter(b => b.type === 'G');
+  if (!goals.length) out.push('結晶を1つ以上置く');
+  const sens = new Set(L.blocks.filter(b => b.type === 'N').map(b => b.gid));
+  const need = new Set(); for (const b of L.blocks){ if (b.type === 'T') need.add(b.gid); if (b.act) need.add(b.act); if (b.mv) need.add(b.mv.gid); }
+  for (const g of [...need].sort()) if (!sens.has(g)) out.push(`系統${g}の受光センサーがない`);
+  for (let p = 1; p <= 3; p++){ const n = L.blocks.filter(b => b.type === 'A' && b.pair === p).length; if (n && n !== 2) out.push(`ポータル${p}が${n}個（2個で1組）`); }
+  for (let k = 1; k <= 3; k++){ const g = L.blocks.filter(b => b.link === k); if (!g.length) continue;
+    if (g.length < 2) out.push(`連動${k}の鏡が1枚だけ`); else if (!linkFair(g)) out.push(`連動${k}：同じ軸で回る向きの鏡どうしにする（水平どうし・縦どうし）`); }
+  for (const b of L.blocks) if (b.mv && b.mv.to.some((v, i) => v < 0 || v >= size[i])) { out.push('移動先が盤の外にある'); break; }
+  if (!out.length && !validateLevel(L)) out.push('移動先か溝が塞がっている');
+  let lit = 0, jam = [];
+  if (!out.length || out.every(s => !/盤の外|塞がって/.test(s))){
+    const r = validateLevel(L) ? simulate(L) : null;
+    if (r){ lit = goals.filter(g => r.goalIn.get(g) === g.color).length; jam = [...r.jam];
+      if (jam.length) out.push(`詰まり（系統${jam.join('・')}）`);
+      else if (goals.length && lit < goals.length) out.push(`点灯していない結晶がある（${lit}/${goals.length}）`);
+      if (!out.length){ const d = customDesc(size, ebs); if (!d.L || !d.L.blocks.some(b => ED_ROT.includes(b.type) && b.sol)) out.push('回せるブロック（鏡・プリズムなど）を光路に入れる');
+        else for (let k = 1; k <= 3; k++){ const g = d.L.blocks.filter(b => b.link === k); if (g.length && g.every(b => !b.sol)) out.push(`連動${k}の鏡が光路にない（どちらかに光を当てる）`); } } }
+  }
+  return { issues: out, lit, total: goals.length, jam };
+}
+/* ---------- board code C1-…: bit-packed, Base64URL, 8-bit check ---------- */
+const B64U = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function bitW(){ const a = []; let cur = 0, n = 0;
+  return { put(v, bits){ for (let i = bits - 1; i >= 0; i--){ cur = (cur << 1) | ((v >> i) & 1); if (++n === 8){ a.push(cur); cur = 0; n = 0; } } },
+           bytes(){ const o = a.slice(); if (n) o.push(cur << (8 - n)); return o; } }; }
+function bitR(a){ let i = 0;
+  return { get(bits){ let v = 0; for (let k = 0; k < bits; k++){ const by = a[i >> 3]; if (by === undefined) throw new Error('short'); v = (v << 1) | ((by >> (7 - (i & 7))) & 1); i++; } return v; } }; }
+const chk8 = a => a.reduce((h, b) => (h * 31 + b + 7) & 255, 0x5a);
+function b64uEnc(a){ let s = ''; for (let i = 0; i < a.length; i += 3){ const v = (a[i] << 16) | ((a[i + 1] || 0) << 8) | (a[i + 2] || 0), k = Math.min(3, a.length - i);
+  s += B64U[v >> 18 & 63] + B64U[v >> 12 & 63] + (k > 1 ? B64U[v >> 6 & 63] : '') + (k > 2 ? B64U[v & 63] : ''); } return s; }
+function b64uDec(s){ const o = []; let v = 0, n = 0;
+  for (const c of s){ const x = B64U.indexOf(c); if (x < 0) return null; v = (v << 6) | x; n += 6; if (n >= 8){ n -= 8; o.push((v >> n) & 255); } } return o; }
+function encodeCustom(L, name){
+  const [W, H, D] = L.size, w = bitW();
+  w.put(W - 4, 3); w.put(H - 1, 2); w.put(D - 4, 3);
+  const nm = [...sanitizeName(name)], ascii = nm.every(c => c.charCodeAt(0) < 128);
+  w.put(nm.length, 5); w.put(ascii ? 1 : 0, 1); for (const c of nm) w.put(c.charCodeAt(0), ascii ? 7 : 16);
+  w.put(L.blocks.length, 8);
+  for (const b of L.blocks){
+    const t = b.type; w.put(CT.indexOf(t), 4); w.put(b.pos[0], 3); w.put(b.pos[1], 2); w.put(b.pos[2], 3);
+    if (t === 'E' || t === 'A') w.put(dirIdx(mvec(ORIS[b.solOri], Z0)), 3);
+    if (ED_ROT.includes(t)){ w.put(b.solOri, 5); w.put(b.init, 5); }
+    if (t === 'E' || t === 'G') w.put(b.color, 3);
+    if (t === 'E' || t === 'A') w.put(b.act || 0, 2);
+    if (t === 'A') w.put(b.pair || 1, 2);
+    if (t === 'M') w.put(b.link || 0, 2);
+    if (t === 'D') w.put([1, 2, 4].indexOf(b.tc), 2);
+    if (t === 'L') w.put(b.slit, 2);
+    if (t === 'N' || t === 'T') w.put(b.gid, 2);
+    if (ED_MOVABLE.includes(t)){ w.put(b.mv ? 1 : 0, 1);
+      if (b.mv){ const dv = vsub(b.mv.to, b.pos); w.put(b.mv.gid, 2); w.put(dirIdx(dv.map(Math.sign)), 3); w.put(Math.abs(dv[0] + dv[1] + dv[2]) - 1, 1); } }
+  }
+  const by = w.bytes(); by.push(chk8(by));
+  return 'C1-' + b64uEnc(by);
+}
+/* → { size, name, blocks (edit blocks), inits } or null; every field is range-checked, the board itself by customManual */
+function decodeCustom(code){
+  const m = /^C1-([A-Za-z0-9_-]{4,800})$/.exec(String(code || '').trim()); if (!m) return null;
+  const by = b64uDec(m[1]); if (!by || by.length < 3) return null;
+  const sum = by.pop(); if (chk8(by) !== sum) return null;
+  try {
+    const r = bitR(by), W = r.get(3) + 4, H = r.get(2) + 1, D = r.get(3) + 4;
+    if (W > 8 || H > 3 || D > 8) return null;
+    const nl = r.get(5), ascii = r.get(1); if (nl > 16) return null;
+    let name = ''; for (let i = 0; i < nl; i++) name += String.fromCharCode(r.get(ascii ? 7 : 16));
+    const n = r.get(8); if (n > W * H * D) return null;
+    const blocks = [], inits = [], seen = new Set(), rng = (v, a, b) => { if (v < a || v > b) throw new Error('range'); return v; };
+    for (let k = 0; k < n; k++){
+      const ti = r.get(4); if (ti >= CT.length) return null; const t = CT[ti];
+      const p = [rng(r.get(3), 0, W - 1), rng(r.get(2), 0, H - 1), rng(r.get(3), 0, D - 1)];
+      if (seen.has(p.join(','))) return null; seen.add(p.join(','));
+      const eb = { t, p }; let init = null;
+      if (t === 'E' || t === 'A') eb.o = oriForVec(t, DIRV[rng(r.get(3), 0, 5)]);
+      if (ED_ROT.includes(t)){ eb.o = rng(r.get(5), 0, 23); init = rng(r.get(5), 0, 23); }
+      if (t === 'E' || t === 'G') eb.c = rng(r.get(3), 1, 7);
+      if (t === 'E' || t === 'A'){ const a = r.get(2); if (a) eb.a = a; }
+      if (t === 'A') eb.r = rng(r.get(2), 1, 3);
+      if (t === 'M'){ const l = r.get(2); if (l) eb.k = l; }
+      if (t === 'D') eb.tc = [1, 2, 4][rng(r.get(2), 0, 2)];
+      if (t === 'L') eb.s = rng(r.get(2), 0, 2);
+      if (t === 'N' || t === 'T') eb.g = rng(r.get(2), 1, 3);
+      if (ED_MOVABLE.includes(t) && r.get(1)) eb.mv = { g: rng(r.get(2), 1, 3), d: rng(r.get(3), 0, 5), n: r.get(1) + 1 };
+      blocks.push(eb); inits.push(init);
+    }
+    return { size: [W, H, D], name: sanitizeName(name), blocks, inits };
+  } catch (e) { return null; }
+}
+/* a board code (C1-… or a URL carrying #c=C1-…) pulled out of whatever was pasted */
+function customCodeIn(s){ s = String(s || '').trim(); const m = /[#&?]c=([^&\s]+)/.exec(s); if (m){ try { s = decodeURIComponent(m[1]); } catch (e) { s = m[1]; } } return /^C1-/.test(s) ? s : null; }
+
+/* =====================================================================
    Renderer / scene / lighting
    ===================================================================== */
 const canvas = $('c');
@@ -1947,7 +2216,8 @@ function engraveSymMat(m){ // dark engraved symbol, always visible (independent 
 }
 /* sensor groups: what a sensor drives */
 const targetsOf = (L, gid) => L.blocks.filter(b => (b.type === 'T' && b.gid === gid) || b.act === gid || (b.mv && b.mv.gid === gid));
-function buildLevel(L){
+function buildLevel(L, keepCam){
+  edGrid.visible = false; edHover.visible = false; intro = null;
   if (levelGroup){ disposeTree(levelGroup); scene.remove(levelGroup); }
   clearTimeout(beamTimer); revealTimers.forEach(clearTimeout); revealTimers = []; clearBeams(); deselect(); for (const l of PL) l.intensity = 0; moteSources.length = 0;
   level = L; levelGroup = new THREE.Group(); scene.add(levelGroup);
@@ -1990,7 +2260,7 @@ function buildLevel(L){
   if (typeof hideNewEl === 'function') hideNewEl();
   const span = Math.max(W, D) * 0.75 + H * 0.4;
   Object.assign(sun.shadow.camera, { left: -span - 2, right: span + 2, top: span + 2, bottom: -span - 2 }); sun.shadow.camera.updateProjectionMatrix();
-  homeTarget.set(0, H * 0.32, 0); controls.target.copy(homeTarget);   // the orbit centre returns here on every preset view
+  homeTarget.set(0, H * 0.32, 0); if (!keepCam) controls.target.copy(homeTarget);   // the orbit centre returns here on every preset view
   boardLo.set(-W / 2, 0, -D / 2); boardHi.set(W / 2, Math.max(H - 0.5, H * 0.32), D / 2);   // panning never leaves the board
   fitDist = (Math.max(W, D) * 1.45 + H * 0.9 + 4.2) * (camera.aspect < 1 ? 1 + (1 - camera.aspect) * 0.95 : 1);
   // everything that depends on board size: fog band, zoom range, shadow resolution, render scale
@@ -2001,7 +2271,7 @@ function buildLevel(L){
   const wantMap = LOWPOWER ? 1024 : L.big ? 3072 : 2048;
   if (sun.shadow.mapSize.x !== wantMap){ sun.shadow.mapSize.set(wantMap, wantMap); if (sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map = null; } }
   if (LOWPOWER) renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, L.big ? 1.35 : 1.6));
-  setView('iso', true);
+  if (!keepCam) setView('iso', true);
   sim = simulate(level); applySim(sim, true);
   updateCaption();
   if (typeof layoutDirty !== 'undefined') layoutDirty = true;
@@ -2125,7 +2395,7 @@ const DESC = {
   D: ['DICHROIC', 'ダイクロイック']
 };
 const symHtml = m => symbolsOn ? ` <span class="sym">${symOf(m)}</span>` : '';
-const groupOf = b => b.link ? level.blocks.filter(x => x.link === b.link) : [b];
+const groupOf = b => b.link && !(mode === 'make' && ED.mode === 'edit') ? level.blocks.filter(x => x.link === b.link) : [b];
 function relatedOf(b){
   const out = new Set();
   if (b.link) level.blocks.forEach(x => { if (x !== b && x.link === b.link) out.add(x); });
@@ -2178,7 +2448,7 @@ function select(b){
     ttSetBlock(b); themeTree(selGuides, themeK, false);
     return;
   }
-  selected = b; snd.select();
+  selected = b; if (!ED.quiet) snd.select();
   if (!selFrame){ selFrame = new THREE.Group(); const f = new THREE.LineSegments(frameGeo, frameMat); selFrame.add(f);
     const tick = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.12, 0.001, 1.12)), new THREE.LineBasicMaterial({ color: 0x1d1d1c, transparent: true, opacity: 0.35 }));
     tick.position.y = -0.51; selFrame.add(tick); }
@@ -2376,7 +2646,7 @@ function runAuto(){ if (!autoQueue || !autoQueue.length){ autoQueue = null; retu
 function effStars(base){ if (helpState.answer) return 0; return helpState.hints >= 2 ? Math.min(base, 1) : helpState.hints === 1 ? Math.min(base, 2) : base; }
 
 function rotateSel(kind){
-  if (!selected || busy || cleared || autoQueue || ttDragging) return; ttFinger(null); noteTurn();
+  if (!selected || busy || cleared || autoQueue || ttDragging || !edCanTurn()) return; ttFinger(null); noteTurn();
   clearPreview(); hl(kind, true); setTimeout(() => hl(kind, false), 380);
   doRotate(groupOf(selected), genFor(kind), true);
 }
@@ -2390,6 +2660,7 @@ function doRotate(grp, gen, record){
   snd.slide(dur); vibrate(12);
 }
 function undo(){
+  if (mode === 'make' && ED.mode === 'edit'){ if (!busy && !ttDragging) edUndo(); return; }
   if (busy || cleared || autoQueue || ttDragging || !history.length) return;
   const h = history.pop(); const inv = h.gen[0] + (h.gen[1] === 'p' ? 'm' : 'p');
   clearPreview(); doRotate(h.grp, inv, false);
@@ -2398,6 +2669,7 @@ function finishRotation(){
   const a = anim; anim = null;
   for (const it of a.items){ it.b.ori = it.newOri; it.b.parts.body.quaternion.copy(ORI_QUAT[it.newOri]); }
   snd.seat(); busy = false;
+  if (mode === 'make'){ edAfterTurn(a.items); return; }   // the editor: no clear, the turn edits the board
   sim = simulate(level); applySim(sim, false);
   if (autoQueue){ if (sim.solved){ autoQueue = null; onSolved(); } else setTimeout(runAuto, 140); return; }   // answer being applied
   if (sim.solved) onSolved();
@@ -2544,7 +2816,7 @@ function updateBoardRing(dt){
 const TT = { lock: 10, tapMove: 9, tapTime: 380, flickV: 0.55, flickMin: 14, commitDeg: 30, maxSteps: 3, rim: 0.45 };
 let ttDrag = null, ttDragging = false, ttHoverKind = null;
 const invGen = g => g[0] + (g[1] === 'p' ? 'm' : 'p');
-const canTurn = () => !!selected && !busy && !cleared && !autoQueue;
+const canTurn = () => !!selected && !busy && !cleared && !autoQueue && edCanTurn();
 function ttZone(e){
   const r = ttEl.getBoundingClientRect(); const rx = (e.clientX - r.left - r.width / 2) / (r.width / 2), ry = (e.clientY - r.top - r.height / 2) / (r.height / 2);
   if (Math.hypot(rx, ry) < TT.rim) return null;
@@ -2726,6 +2998,8 @@ function starsFor(mv, par, big){
 const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 const stageId = i => CAMPAIGN[i].id;
 function updateCaption(){
+  if (mode === 'make'){ $('mv').textContent = moves; return; }
+  if (mode === 'custom'){ edCaption(); return; }
   const isC = mode === 'campaign';
   const exN = isC && CAMPAIGN[stageIdx].ch === 'EX' ? CAMPAIGN.filter(c => c.ch === 'EX').indexOf(CAMPAIGN[stageIdx]) + 1 : 0;
   $('capNo').textContent = isC ? (exN ? `EX-${String(exN).padStart(2, '0')} · MONUMENT` : (CAMPAIGN[stageIdx].ch === '導入' ? `導入 ${stageIdx + 1} / ${NTUT}` : `No. ${pad2(stageIdx - NTUT + 1)} / ${MAIN_COUNT}`))
@@ -2768,15 +3042,18 @@ function onSolved(){
     // an answered clear unlocks the next room but never replaces a real record
     if (!prev || (!helpState.answer && (stars > prev.stars || (stars === prev.stars && moves < prev.moves) || prev.answer)))
       save.cleared[id] = helpState.answer ? { stars: 0, moves, answer: true } : { stars, moves, hints: helpState.hints };
-  } else if (!level.shared){
+  } else if (mode === 'custom'){ if (level.custom && level.custom.test) edMarkTested(level); }
+  else if (!level.shared){
     const E = ev();
     if (helpState.answer) E.streak = 0;                          // answer = skip: no best, streak broken
     else { E.best = Math.max(E.best, E.n); if (helpState.hints) E.streak = 0; else { E.streak++; E.bestStreak = Math.max(E.bestStreak, E.streak); } }
   }
   store.set(save);
   setTimeout(() => {
-    $('clNo').textContent = mode === 'campaign' ? `${$('capNo').textContent.split(' / ')[0].split(' · ')[0]} — CLEARED` : level.shared ? `${ev().label} · 共有盤面 — CLEARED` : `${ev().label} No. ${String(ev().n).padStart(2, '0')} — CLEARED`;
-    $('clTitle').textContent = mode === 'campaign' ? CAMPAIGN[stageIdx].t : '無名の構成';
+    const cu = mode === 'custom' ? level.custom || {} : null;
+    $('cSelect').textContent = cu ? 'マイステージ' : '一覧';
+    $('clNo').textContent = cu ? `${cu.test ? 'TEST PLAY' : 'SHARED STAGE'} — CLEARED` : mode === 'campaign' ? `${$('capNo').textContent.split(' / ')[0].split(' · ')[0]} — CLEARED` : level.shared ? `${ev().label} · 共有盤面 — CLEARED` : `${ev().label} No. ${String(ev().n).padStart(2, '0')} — CLEARED`;
+    $('clTitle').textContent = cu ? cu.name || '無題のステージ' : mode === 'campaign' ? CAMPAIGN[stageIdx].t : '無名の構成';
     $('clStars').textContent = helpState.answer ? '解答参照' : starStr(stars);
     const rc = $('clRecap'); rc.classList.toggle('hidden', !recap);
     if (recap){ const els = CAMPAIGN.filter(c => c.ch === recap && NEW_EL[c.id]).map(c => NEW_EL[c.id][0]);
@@ -2784,8 +3061,9 @@ function onSolved(){
         : recap === '応用' ? '大構成（EX）が解放された' : 'すべての部屋を通り抜けた'); }
     $('clStats').innerHTML = `手数 ${moves} ／ 目安 ${level.par}${helpState.hints && !helpState.answer ? ` ／ ヒント ${helpState.hints}回` : ''}`
       + (moves < level.par && !helpState.answer ? '<br><span class="under">目安より少ない手数</span>' : '')
+      + (cu && cu.test ? '<br>テストクリア — この盤面を共有できるようになりました' : '')
       + (mode === 'endless' && !level.shared ? `<br>${helpState.answer ? 'スキップ（記録なし）／ ' : ''}ヒントなし連続クリア ${ev().streak}（最高 ${ev().bestStreak}）` : '');
-    $('cNext').textContent = mode === 'campaign' ? (stageIdx + 1 < CAMPAIGN.length && unlocked(stageIdx + 1) ? '次の部屋へ' : stageIdx + 1 < CAMPAIGN.length && CAMPAIGN[stageIdx + 1].ch === 'EX' && !exOpen() ? 'ステージ一覧へ' : 'エンドレスへ') : '次の構成を生成';
+    $('cNext').textContent = cu ? (cu.test ? 'エディタへ戻る' : 'タイトルへ') : mode === 'campaign' ? (stageIdx + 1 < CAMPAIGN.length && unlocked(stageIdx + 1) ? '次の部屋へ' : stageIdx + 1 < CAMPAIGN.length && CAMPAIGN[stageIdx + 1].ch === 'EX' && !exOpen() ? 'ステージ一覧へ' : 'エンドレスへ') : '次の構成を生成';
     if (cleared && base === 'game' && !galleryMode && !ovStack.includes('clear')) openOv('clear');
   }, 1250);
 }
@@ -2848,6 +3126,7 @@ function loadEndless(v){
   });
 }
 function loadCode(code){
+  const cc = customCodeIn(code); if (cc) return loadCustomCode(cc);
   const L = fromBoardCode(code); if (!L) return false;
   save.endlessVariant = L.big ? 'mon' : 'std'; store.set(save);
   mode = 'endless'; L.shared = true; galleryMode = false; liveStash = null; buildLevel(L); startIntro(); enterGame(); return true;
@@ -2862,7 +3141,8 @@ function retry(){
    entry, so the phone's back gesture / browser back closes the top layer, and back in
    the game opens the pause menu instead of leaving the page.
    ===================================================================== */
-let base = 'title'; const ovStack = []; let navEntries = 0, navIgnore = 0;
+let base = 'title'; const ovStack = []; let navEntries = 0, navIgnore = 0, hashDrop = false;
+function dropHash(){ hashDrop = false; try { window.history.replaceState(window.history.state, '', location.pathname + location.search); } catch (e) {} }
 function navSync(target){
   markLayers();
   if (navEntries > target){ navIgnore++; window.history.go(target - navEntries); }
@@ -2880,15 +3160,16 @@ function openOv(id){ if (ovStack.includes(id)) return; $(id).classList.remove('h
 function closeOv(){ const id = ovStack.pop(); if (!id) return; $(id).classList.add('hidden'); navSync(navDepth()); }
 function replaceOv(id){ const top = ovStack.pop(); if (top) $(top).classList.add('hidden'); $(id).classList.remove('hidden'); ovStack.push(id); markLayers(); }   // same depth, no history change
 function closeAllOv(){ while (ovStack.length) $(ovStack.pop()).classList.add('hidden'); }
-function enterGame(){ closeAllOv(); $('title').classList.add('hidden'); $('caption').classList.remove('open'); base = 'game'; $('hud').classList.remove('hidden'); navSync(1); }
+function enterGame(){ document.body.classList.toggle('editing', mode === 'make'); $('ttLock').textContent = mode === 'make' ? '向きなし' : '固定'; closeAllOv(); $('title').classList.add('hidden'); $('caption').classList.remove('open'); base = 'game'; $('hud').classList.remove('hidden'); navSync(1); }
 function toGame(){ closeAllOv(); navSync(navDepth()); }
 function goTitle(){
   if (galleryMode) restoreLive(false);
   closeAllOv(); autoQueue = null; deselect(); clearPreview();
-  base = 'title'; $('hud').classList.add('hidden'); refreshTitle(); $('title').classList.remove('hidden'); navSync(0);
+  base = 'title'; $('hud').classList.add('hidden'); edHover.visible = false; refreshTitle(); $('title').classList.remove('hidden'); navSync(0);
+  if (/[#&?]c=/.test(location.hash)){ if (navIgnore) hashDrop = true; else dropHash(); }   // a shared link opens its board once (cleared after the back-navigation lands)
 }
 window.addEventListener('popstate', () => {
-  if (navIgnore){ navIgnore--; return; }
+  if (navIgnore){ navIgnore--; if (!navIgnore && hashDrop && base === 'title') dropHash(); return; }
   navEntries = Math.max(0, navEntries - 1);
   if (ovStack.length){ const id = ovStack.pop(); $(id).classList.add('hidden'); markLayers();
     if (base === 'game' && galleryMode && !ovStack.length){ if (id === 'viewer'){ renderSelect(selChapter, 'view'); openOv('select'); } else leaveGallery(); }
@@ -2898,21 +3179,23 @@ window.addEventListener('popstate', () => {
 });
 function openPause(){
   if (!level || base !== 'game') return;
-  const isC = mode === 'campaign';
-  $('pEyebrow').textContent = isC ? 'Menu · Campaign' : `Menu · ${ev().label}`;
-  $('pTitle').textContent = isC ? CAMPAIGN[stageIdx].t : level.shared ? '共有盤面' : `No. ${String(ev().n).padStart(2, '0')}`;
+  if (mode === 'make'){ $('emTitle').textContent = edName(); openOv('edMenu'); return; }
+  const isC = mode === 'campaign', cu = mode === 'custom' ? level.custom || {} : null;
+  $('pEyebrow').textContent = cu ? (cu.test ? 'Menu · Test play' : 'Menu · Shared stage') : isC ? 'Menu · Campaign' : `Menu · ${ev().label}`;
+  $('pTitle').textContent = cu ? cu.name || '無題のステージ' : isC ? CAMPAIGN[stageIdx].t : level.shared ? '共有盤面' : `No. ${String(ev().n).padStart(2, '0')}`;
   $('pNext').classList.toggle('hidden', !cleared);
   $('pResume').classList.toggle('primary', !cleared); $('pNext').classList.toggle('primary', cleared);
-  $('pCode').classList.toggle('hidden', isC || !level.genInfo);
-  if (!isC && level.genInfo) $('codeTxt').textContent = boardCode(level.genInfo);
-  $('pSelect').textContent = isC ? 'ステージ一覧' : 'キャンペーン';
+  $('pCode').classList.toggle('hidden', cu ? !cu.code : isC || !level.genInfo); $('pCopyUrl').classList.toggle('hidden', !(cu && cu.code));
+  if (cu ? cu.code : !isC && level.genInfo) $('codeTxt').textContent = cu ? cu.code : boardCode(level.genInfo);
+  $('pSelect').textContent = cu && cu.test ? 'エディタへ戻る' : isC ? 'ステージ一覧' : 'キャンペーン';
   openOv('pause');
 }
 function refreshTitle(){
   const any = Object.keys(save.cleared).length > 0;
   const live = level && !level.backdrop && !galleryMode;
   $('tResume').classList.toggle('hidden', !live);
-  if (live) $('tResumeSub').textContent = mode === 'campaign' ? CAMPAIGN[stageIdx].t : level.shared ? '共有盤面' : `${ev().label} No. ${ev().n}`;
+  if (live) $('tResumeSub').textContent = mode === 'make' ? 'ステージメーカー · ' + edName() : mode === 'custom' ? (level.custom && level.custom.test ? 'テストプレイ · ' : '共有盤面 · ') + ((level.custom && level.custom.name) || '無題のステージ')
+    : mode === 'campaign' ? CAMPAIGN[stageIdx].t : level.shared ? '共有盤面' : `${ev().label} No. ${ev().n}`;
   $('tStart').classList.toggle('primary', !live);
   $('tStart').textContent = any ? '続きから' : 'はじめる';
   $('tEndBest').textContent = save.endlessBest ? `最高 ${save.endlessBest}` : '';
@@ -2925,6 +3208,7 @@ function refreshSettings(){
   $('setQNote').textContent = (save.quality || 'auto') === 'auto' ? `自動：この端末は${LOWPOWER_AUTO ? '省電力' : '高'}画質` : '変更は再読み込み後に反映';
 }
 function goNext(){
+  if (mode === 'custom'){ if (level.custom && level.custom.test) edBackFromTest(); else goTitle(); return; }
   if (mode === 'campaign'){ const nx = stageIdx + 1;
     if (nx < CAMPAIGN.length && unlocked(nx)) loadStage(nx);
     else if (nx < CAMPAIGN.length){ renderSelect(); replaceOv('select'); }
@@ -2996,13 +3280,14 @@ $('tCode').addEventListener('click', tap(openCode));
 $('bCopy').addEventListener('click', () => { const c = $('codeTxt').textContent; try { navigator.clipboard.writeText(c).then(() => toast('盤面番号をコピーしました'), () => toast(c)); } catch (e) { toast(c); } });
 $('bCodeIn').addEventListener('click', tap(openCode));
 $('codeClose').addEventListener('click', () => closeOv());
-const goCode = () => { const v = $('codeIn').value; $('codeErr').textContent = ''; withBusy(() => { if (!loadCode(v)) $('codeErr').textContent = '盤面番号を読み取れませんでした。例：M6-1A2B3C-4F-CDLP+'; }); };
+const goCode = () => { const v = $('codeIn').value; $('codeErr').textContent = ''; withBusy(() => { if (!loadCode(v)) $('codeErr').textContent = '盤面番号を読み取れませんでした。例：M6-1A2B3C-4F-CDLP+ ／ C1-…（共有URLも可）'; }); };
 $('codeGo').addEventListener('click', goCode);
+$('codeIn').addEventListener('input', () => { const v = $('codeIn').value; $('codeIn').style.textTransform = /^\s*C1-|[#&?]c=/.test(v) ? 'none' : ''; });
 $('codeIn').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') goCode(); if (e.key === 'Escape') closeOv(); });
 $('sClose').addEventListener('click', () => { if (galleryMode && base === 'game' && ovStack.length === 1) leaveGallery(); else closeOv(); });
 $('cNext').addEventListener('click', tap(goNext));
 $('cRetry').addEventListener('click', tap(() => { toGame(); retry(); }));
-$('cSelect').addEventListener('click', tap(() => { renderSelect(null, 'play'); replaceOv('select'); }));
+$('cSelect').addEventListener('click', tap(() => { if (mode === 'custom'){ openMyStages(true); return; } renderSelect(null, 'play'); replaceOv('select'); }));
 $('cView').addEventListener('click', tap(openViewer));
 $('cPhoto').addEventListener('click', e => { e.stopPropagation(); takePhoto(); });
 $('vPhoto').addEventListener('click', e => { e.stopPropagation(); takePhoto(); });
@@ -3013,7 +3298,7 @@ $('bPause').addEventListener('click', tap(openPause));
 $('pResume').addEventListener('click', tap(() => closeOv()));
 $('pNext').addEventListener('click', tap(goNext));
 $('pRetry').addEventListener('click', tap(() => { toGame(); retry(); }));
-$('pSelect').addEventListener('click', tap(() => { if (mode === 'campaign'){ renderSelect(null, galleryMode ? 'view' : 'play'); replaceOv('select'); } else loadStage(firstUnfinished()); }));
+$('pSelect').addEventListener('click', tap(() => { if (mode === 'custom' && level.custom && level.custom.test){ edBackFromTest(); return; } if (mode === 'campaign'){ renderSelect(null, galleryMode ? 'view' : 'play'); replaceOv('select'); } else loadStage(firstUnfinished()); }));
 $('pSettings').addEventListener('click', tap(() => openOv('settings')));
 $('pTitleBtn').addEventListener('click', tap(goTitle));
 $('setClose').addEventListener('click', () => closeOv());
@@ -3055,6 +3340,7 @@ canvas.addEventListener('pointerup', e => {
 /* a tap selects (as before); a second tap in the same spot within ~0.34 s glides to the block, or — on empty space — home */
 let lastTap = null, lastTapSel = null;
 function tapAt(e){
+  if (mode === 'make' && ED.mode === 'edit'){ lastTap = null; edTap(e); return; }   // placing blocks: no double-tap camera moves
   const now = performance.now();
   const dbl = lastTap && now - lastTap.t < 340 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 34;
   if (dbl){ lastTap = null;
@@ -3065,6 +3351,7 @@ function tapAt(e){
 }
 function pickAt(e){
   if (!level || cleared) return;
+  if (mode === 'make'){ if (ED.mode === 'edit'){ edTap(e); return; } if (!edCanTurn()) return; }   // automatic start: look only
   initAudio();
   ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
   const cands = [];
@@ -3104,7 +3391,7 @@ function boardBBox(){
 }
 function freeRect(bb){
   const W = innerWidth, H = innerHeight, obs = [];
-  for (const id of ['caption', 'rail', 'bottom']){ const r = $(id).getBoundingClientRect(); if (r.width > 2 && r.height > 2) obs.push([r.left - 8, r.top - 8, r.right + 8, r.bottom + 8]); }
+  for (const id of ['caption', 'rail', 'bottom', 'edSide']){ const r = $(id).getBoundingClientRect(); if (r.width > 2 && r.height > 2) obs.push([r.left - 8, r.top - 8, r.right + 8, r.bottom + 8]); }
   const X = [...new Set([0, W, ...obs.flatMap(o => [clamp(o[0], 0, W), clamp(o[2], 0, W)])])].sort((a, b) => a - b);
   const Y = [...new Set([0, H, ...obs.flatMap(o => [clamp(o[1], 0, H), clamp(o[3], 0, H)])])].sort((a, b) => a - b);
   let best = null;
@@ -3192,7 +3479,7 @@ function hitsSelected(e){
   return grp.some(b => { V3s.copy(b.obj.position).project(camera); const sx = (V3s.x + 1) / 2 * innerWidth, sy = (1 - V3s.y) / 2 * innerHeight; return (sx - e.clientX) ** 2 + (sy - e.clientY) ** 2 < 28 * 28; });
 }
 canvas.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'mouse' || e.button !== 0 || ttDrag || !canTurn()) return;
+  if (e.pointerType !== 'mouse' || e.button !== 0 || ttDrag || !canTurn() || edPlacing()) return;   // a place / erase tool: a tap always edits
   const rh = ringHit(e);
   if (!rh && !hitsSelected(e)) return;
   e.stopImmediatePropagation(); e.preventDefault(); initAudio();          // OrbitControls never sees this press
@@ -3204,7 +3491,7 @@ canvas.addEventListener('pointerdown', e => {
 }, { capture: true });
 canvas.addEventListener('pointermove', e => {
   if (ttDrag && ttDrag.board){ ttDragMove(e); return; }
-  if (e.pointerType === 'mouse' && !e.buttons && selected){   // grab cursor over the selected block / its rings, pointer over an arrow
+  if (e.pointerType === 'mouse' && !e.buttons && selected && !edPlacing()){   // grab cursor over the selected block / its rings, pointer over an arrow
     const now = performance.now(); if (now - (canvas._hov || 0) < 50) return; canvas._hov = now;
     const rh = ringHit(e); boardHoverSet(rh);
     canvas.style.cursor = rh ? (rh.cone ? 'pointer' : 'grab') : canTurn() && hitsSelected(e) ? 'grab' : '';
@@ -3223,8 +3510,9 @@ window.addEventListener('keydown', e => {
   if (topOv === 'viewer' && e.code === 'Escape'){ e.preventDefault(); viewerBack(); return; }
   if (galleryMode && topOv === 'select' && ovStack.length === 1 && e.code === 'Escape'){ e.preventDefault(); leaveGallery(); return; }
   if (e.code === 'Escape'){ e.preventDefault();
-    if (ovStack.length) closeOv(); else if (base === 'game'){ if (selected) deselect(); else openPause(); } return; }
+    if (ovStack.length) closeOv(); else if (base === 'game'){ if (mode === 'make' && (selected || ED.selEb)) edSelectEb(null); else if (selected) deselect(); else openPause(); } return; }
   if (!level || base !== 'game' || ovStack.length) return;
+  if (mode === 'make' && edKey(e)) return;
   const k = e.code;
   if (k === 'KeyQ' || k === 'ArrowLeft'){ e.preventDefault(); rotateSel('L'); }
   else if (k === 'KeyE' || k === 'ArrowRight'){ e.preventDefault(); rotateSel('R'); }
@@ -3324,11 +3612,12 @@ function syncViewing(){
 controls.addEventListener('start', () => { if (document.body.classList.contains('free')){ viewTouched = true; controls.autoRotate = false; } });
 function roomLabel(){
   if (mode === 'campaign') return [stageLabel(stageIdx), CAMPAIGN[stageIdx].t];
+  if (mode === 'custom') return [level.custom && level.custom.test ? 'TEST PLAY' : 'SHARED STAGE', (level.custom && level.custom.name) || '無題のステージ'];
   return [level.shared ? `${ev().label} · 共有` : `${ev().label} No.${pad2(ev().n)}`, '無名の構成'];
 }
 function openViewer(){
   const [no, t] = roomLabel();
-  $('vLabel').innerHTML = `<small>${no} · ${galleryMode ? 'GALLERY' : 'CLEARED'}</small>${t}`;
+  const vl = $('vLabel'), vs = document.createElement('small'); vs.textContent = `${no} · ${galleryMode ? 'GALLERY' : 'CLEARED'}`; vl.textContent = ''; vl.append(vs, t);
   $('vBack').textContent = galleryMode ? '一覧へ' : '戻る';
   viewTouched = false;
   if (VIEW_IDS.includes(ovStack.at(-1))) replaceOv('viewer'); else openOv('viewer');
@@ -3345,6 +3634,7 @@ function stashLive(){
 function restoreLive(enter){
   const s = liveStash; if (!s) return false;   // nothing to go back to: stay a gallery room (not offered as 再開)
   liveStash = null; galleryMode = false;
+  if (s.mode === 'make'){ mode = 'make'; edRebuild(false); if (enter){ enterGame(); edSyncUI(); } return true; }
   mode = s.mode; stageIdx = s.stageIdx; save.endlessVariant = s.variant;
   buildLevel(s.L);
   s.L.blocks.forEach((b, i) => { b.ori = s.oris[i]; b.parts.body.quaternion.copy(ORI_QUAT[b.ori]); });
@@ -3378,7 +3668,7 @@ function takePhoto(){
   g.fillText(t, u * 4, h - u * 6.6);
   const url = c.toDataURL('image/png'), bin = atob(url.split(',')[1]), arr = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-  const name = `monolith-light-${(mode === 'campaign' ? CAMPAIGN[stageIdx].id : 'endless-' + ev().n)}.png`;
+  const name = `monolith-light-${(mode === 'campaign' ? CAMPAIGN[stageIdx].id : mode === 'custom' ? 'custom' : 'endless-' + ev().n)}.png`;
   const blob = new Blob([arr], { type: 'image/png' });
   const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); snd.tick(); vibrate(15);
   lastPhoto = { name, size: blob.size, w, h };
@@ -3455,10 +3745,440 @@ function themeTick(dt){
 }
 syncThemeDom(); applyTheme(themeDark ? 1 : 0);
 
+/* =====================================================================
+   Stage maker — editor, test play and sharing (UI). The pure board logic lives above
+   (customDesc / customManual / customAuto / edIssues / encodeCustom / decodeCustom).
+   mode 'make'   = the editor (ED.mode 'edit' builds the finished board, 'test' sets the start)
+   mode 'custom' = a custom board being played (level.custom.test: the maker's test play)
+   Stage names are only ever written with textContent.
+   ===================================================================== */
+const ED_KEY = 'monolithLight.custom.v1';
+const ED_NAMES = { E: '光源', G: '結晶', M: '鏡', S: 'スプリッター', D: 'ダイクロイック', P: 'プリズム', W: '石', L: 'スリット石', N: '受光センサー', T: '遮蔽モノリス', A: '導光ポータル' };
+const ED_EN = { E: 'SOURCE', G: 'CRYSTAL', M: 'MIRROR', S: 'SPLITTER', D: 'DICHROIC', P: 'PRISM', W: 'STONE', L: 'SLIT', N: 'SENSOR', T: 'MONOLITH', A: 'PORTAL' };
+const ED_O0 = { E: oriForVec('E', [1, 0, 0]), A: oriForVec('A', [1, 0, 0]), P: oriForVec('P', [1, 0, 0]), M: oriForVec('M', [1, 0, -1]), S: oriForVec('S', [1, 0, -1]), D: oriForVec('D', [1, 0, -1]) };
+const ED = { rec: null, mode: 'edit', layer: 0, tool: 'sel', undo: [], selEb: null, quiet: false, color: 1, group: 1, lastO: {}, lastS: 0, view: null, par: 0, err: '', jamKey: '' };
+const edName = () => (ED.rec && ED.rec.name) || '無題のステージ';
+const edId = () => Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+/* ---------- storage ---------- */
+function edNormRec(r){
+  if (!r || typeof r !== 'object' || !Array.isArray(r.size) || !Array.isArray(r.blocks)) return null;
+  const size = [clamp(r.size[0] | 0, 4, 8), clamp(r.size[1] | 0, 1, 3), clamp(r.size[2] | 0, 4, 8)], seen = new Set(), blocks = [];
+  for (const eb of r.blocks){
+    if (!eb || typeof eb.t !== 'string' || !CT.includes(eb.t) || !Array.isArray(eb.p)) continue;
+    const p = eb.p.map(v => v | 0); if (p.some((v, i) => v < 0 || v >= size[i]) || seen.has(p.join())) continue;
+    seen.add(p.join()); blocks.push({ ...eb, p });
+  }
+  return { id: String(r.id || edId()), name: sanitizeName(r.name), size, blocks: blocks.slice(0, 255), init: r.init === 'manual' ? 'manual' : 'auto',
+    seed: r.seed == null ? null : r.seed >>> 0, tested: r.tested || null, code: r.code || null, t: +r.t || Date.now() };
+}
+function edLoadAll(){ try { const a = JSON.parse(localStorage.getItem(ED_KEY) || '[]'); return Array.isArray(a) ? a.map(edNormRec).filter(Boolean) : []; } catch (e) { return []; } }
+function edSaveAll(list){ try { localStorage.setItem(ED_KEY, JSON.stringify(list)); return true; } catch (e) { toast('保存できませんでした（ブラウザの保存領域）'); return false; } }
+function edPersist(){
+  const r = ED.rec; if (!r) return; r.t = Date.now();
+  const list = edLoadAll(), i = list.findIndex(x => x.id === r.id), copy = JSON.parse(JSON.stringify(r));
+  if (i >= 0) list[i] = copy; else list.unshift(copy);
+  edSaveAll(list);
+}
+function edNewRec(){
+  const E = { t: 'E', p: [0, 0, 2], o: ED_O0.E, c: 1 }, M = { t: 'M', p: [3, 0, 2], o: oriForVec('M', [-1, 0, 1]) }, G = { t: 'G', p: [3, 0, 5], c: 1 };
+  return { id: edId(), name: '', size: [6, 2, 6], blocks: [E, M, G], init: 'auto', seed: null, tested: null, code: null, t: Date.now() };
+}
+/* ---------- scene helpers: layer grid + hover cell ---------- */
+const edGridMat = new THREE.LineBasicMaterial({ color: 0x1d1d1c, transparent: true, opacity: 0.22, depthWrite: false });
+const edFillMat = new THREE.MeshBasicMaterial({ color: 0x8a8680, transparent: true, opacity: 0.08, depthWrite: false, side: THREE.DoubleSide });
+const edHoverMat = new THREE.LineBasicMaterial({ color: 0x1d1d1c, transparent: true, opacity: 0.75, depthWrite: false });
+themeMat(edGridMat, themeK, true); themeMat(edHoverMat, themeK, true);
+const edGrid = new THREE.Group(); edGrid.visible = false; scene.add(edGrid);
+const edHover = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([[-0.46, -0.46], [0.46, -0.46], [0.46, 0.46], [-0.46, 0.46]].map(([x, z]) => new THREE.Vector3(x, 0, z))), edHoverMat);
+edHover.visible = false; edHover.renderOrder = 8; scene.add(edHover);
+function edDrawGrid(){
+  for (const c of [...edGrid.children]){ c.geometry.dispose(); edGrid.remove(c); }
+  const on = mode === 'make' && ED.mode === 'edit' && !!level; edGrid.visible = on; if (!on) return;
+  const [W, , D] = level.size, y = ED.layer + 0.006, pts = [];
+  for (let x = 0; x <= W; x++) pts.push(new THREE.Vector3(x - W / 2, y, -D / 2), new THREE.Vector3(x - W / 2, y, D / 2));
+  for (let z = 0; z <= D; z++) pts.push(new THREE.Vector3(-W / 2, y, z - D / 2), new THREE.Vector3(W / 2, y, z - D / 2));
+  const ls = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), edGridMat); ls.renderOrder = 4; edGrid.add(ls);
+  if (ED.layer > 0){ const pl = new THREE.Mesh(new THREE.PlaneGeometry(W, D), edFillMat); pl.rotation.x = -Math.PI / 2; pl.position.y = y - 0.002; pl.renderOrder = 3; edGrid.add(pl); }
+}
+function edApplyLayer(){
+  if (!level) return;
+  const ed = mode === 'make' && ED.mode === 'edit';
+  for (const b of level.blocks){ const up = ed && b.pos[1] > ED.layer; b.obj.visible = !up; if (b.column && up) b.column.visible = false; }
+  edDrawGrid();
+}
+/* where a tap lands: a block of the current floor (any visible floor for the select tool), else the floor plane's cell */
+const _edPl = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), _edPt = new THREE.Vector3();
+function edCellAt(e, anyLayer){
+  if (!level || !ED.rec) return null;
+  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera);
+  const Ly = ED.layer;
+  for (const h of ray.intersectObjects(levelGroup.children, true)){
+    const b = h.object.userData.block; if (!b || !b.eb) continue;
+    if (anyLayer ? b.pos[1] <= Ly : b.pos[1] === Ly) return { cell: b.eb.p.slice(), eb: b.eb };
+  }
+  const [W, , D] = level.size; _edPl.constant = -Ly;
+  if (!ray.ray.intersectPlane(_edPl, _edPt)) return null;
+  const x = Math.floor(_edPt.x + W / 2), z = Math.floor(_edPt.z + D / 2); if (x < 0 || x >= W || z < 0 || z >= D) return null;
+  return { cell: [x, Ly, z], eb: edAt([x, Ly, z]) };
+}
+const edAt = p => ED.rec.blocks.find(eb => eb.p[0] === p[0] && eb.p[1] === p[1] && eb.p[2] === p[2]) || null;
+/* ---------- the board shown while editing ---------- */
+function edMvOk(b, blocks, size){
+  const t = b.mv.to; if (t.some((v, i) => v < 0 || v >= size[i])) return false;
+  const occ = new Set(blocks.map(x => x.pos.join(','))); if (occ.has(t.join(','))) return false;
+  const st = vsub(t, b.pos).map(Math.sign); for (let c = vadd(b.pos, st); !veq(c, t); c = vadd(c, st)) if (occ.has(c.join(','))) return false;
+  return true;
+}
+function edEditLevel(){
+  const r = ED.rec, blocks = r.blocks.map(eb => ebToBlock(eb, null, true));
+  for (const b of blocks) if (b.mv && !edMvOk(b, blocks, r.size)) b.mv = null;   // a blocked / outside move is listed as an issue, not drawn
+  return { size: r.size.slice(), blocks, editor: true };
+}
+function edRebuild(keepCam){
+  buildLevel(ED.mode === 'test' && ED.view ? ED.view : edEditLevel(), keepCam);
+  edAfterBuild();
+}
+function edAfterBuild(){
+  edApplyLayer();
+  if (ED.mode === 'edit' && ED.selEb){
+    const b = level.blocks.find(x => x.eb === ED.selEb);
+    if (b && b.pos[1] <= ED.layer){ ED.quiet = true; select(b); ED.quiet = false; edSelInfo(b); } else ED.selEb = null;
+  }
+  const jk = sim && sim.jam.size ? [...sim.jam].sort().join() : '';
+  if (jk && jk !== ED.jamKey) for (const b of level.blocks) if (((b.type === 'N' || b.type === 'T') && sim.jam.has(b.gid)) || sim.jam.has(b.act) || (b.mv && sim.jam.has(b.mv.gid))) b.jamT = 1.3;
+  ED.jamKey = jk;
+}
+function edSelInfo(b){
+  const t = b.type, eb = b.eb; let txt = ED_NAMES[t];
+  if (t === 'E' || t === 'G') txt += ` — ${CNAME[eb.c || 1]}`;
+  if (t === 'M' && eb.k) txt += ` — 連動${eb.k}`;
+  txt += ED_ORIENT.includes(t) ? '（台座で完成形の向きを回す）' : '';
+  const s = $('selInfo'); s.textContent = ''; const l1 = document.createElement('span'); l1.className = 'l1';
+  const bb = document.createElement('b'); bb.textContent = ED_EN[t]; l1.append(bb, txt); s.appendChild(l1); s.classList.remove('empty');
+}
+function edCommit(keepCam = true){ ED.rec.code = null; edRebuild(keepCam); edPersist(); edSyncUI(); }
+function edSnap(){ return JSON.stringify({ size: ED.rec.size, blocks: ED.rec.blocks, sel: ED.rec.blocks.indexOf(ED.selEb) }); }
+function edChange(fn, keepCam = true){
+  const s = edSnap(); if (fn() === false) return;
+  ED.undo.push(s); if (ED.undo.length > 80) ED.undo.shift();
+  edCommit(keepCam);
+}
+function edUndo(){
+  if (!ED.undo.length){ toast('これ以上は戻せません'); return; }
+  const s = JSON.parse(ED.undo.pop()), sameSize = s.size.join() === ED.rec.size.join();
+  ED.rec.size = s.size; ED.rec.blocks = s.blocks; ED.selEb = ED.rec.blocks[s.sel] || null;
+  ED.layer = Math.min(ED.layer, s.size[1] - 1);
+  snd.tick(); edCommit(sameSize);
+}
+function edSelectEb(eb){
+  ED.selEb = eb || null;
+  if (!eb){ deselect(); edSyncUI(); return; }
+  const b = level.blocks.find(x => x.eb === eb); if (!b) return;
+  select(b); edSelInfo(b); edSyncUI();
+}
+/* ---------- tapping the board ---------- */
+function edNewEb(tool, p){
+  const r = ED.rec, t = tool === 'K' ? 'M' : tool, eb = { t, p: p.slice() };
+  const cnt = (k, f) => r.blocks.filter(x => f(x) === k).length;
+  if ('MSDPEA'.includes(t)) eb.o = ED.lastO[t] != null ? ED.lastO[t] : ED_O0[t];
+  if (t === 'E' || t === 'G') eb.c = ED.color;
+  if (t === 'D') eb.tc = 1;
+  if (t === 'N' || t === 'T') eb.g = ED.group;
+  if (t === 'L') eb.s = ED.lastS;
+  if (t === 'A'){ const k = [1, 2, 3].find(k => cnt(k, x => x.t === 'A' && x.r) === 1) || [1, 2, 3].find(k => cnt(k, x => x.t === 'A' && x.r) === 0);
+    if (!k){ toast('ポータルは3組までです'); return null; } eb.r = k; }
+  if (tool === 'K'){ const k = [1, 2, 3].find(k => cnt(k, x => x.k) === 1) || [1, 2, 3].find(k => cnt(k, x => x.k) === 0) || 1; eb.k = k;
+    const mate = r.blocks.find(x => x.k === k && x.t === 'M'); if (mate) eb.o = mate.o; }   // same orientation as its partner: always a fair link
+  return eb;
+}
+function edTap(e){
+  if (!level || !ED.rec || busy) return; initAudio();
+  const tool = ED.tool, hit = edCellAt(e, tool === 'sel');
+  if (!hit){ if (tool === 'sel' || ED.selEb) edSelectEb(null); return; }
+  const { cell, eb } = hit, r = ED.rec;
+  if (tool === 'sel'){ snd.tick(); edSelectEb(eb); return; }
+  if (tool === 'erase'){ if (!eb) return; snd.tick(); edChange(() => { r.blocks.splice(r.blocks.indexOf(eb), 1); if (ED.selEb === eb) ED.selEb = null; }); return; }
+  const type = tool === 'K' ? 'M' : tool;
+  if (eb && eb.t === type){
+    if (tool === 'K' && !eb.k){ edChange(() => { const nb = edNewEb('K', cell); eb.k = nb.k; ED.selEb = eb; }); snd.seat(); return; }
+    snd.tick(); edSelectEb(eb); return;
+  }
+  if (!eb && r.blocks.length >= 255){ toast('ブロックは255個までです'); return; }
+  const nb = edNewEb(tool, cell); if (!nb) return;
+  snd.seat(); vibrate(10);
+  edChange(() => { if (eb) r.blocks.splice(r.blocks.indexOf(eb), 1); r.blocks.push(nb); ED.selEb = nb; });
+}
+/* a turn finished in the editor: the finished orientation (edit) or the start orientation (hand-set test) */
+function edAfterTurn(items){
+  if (ED.mode === 'edit'){
+    const s = edSnap();
+    for (const it of items){ const eb = it.b.eb; if (!eb) continue;
+      if (eb.t === 'L'){ eb.s = slitAfter(eb.s || 0, it.newOri); ED.lastS = eb.s; } else { eb.o = it.newOri; ED.lastO[eb.t] = eb.o; } }
+    ED.undo.push(s); if (ED.undo.length > 80) ED.undo.shift();
+    edCommit(true); return;
+  }
+  for (const it of items) if (it.b.eb) it.b.eb.i = it.newOri;
+  sim = simulate(level); applySim(sim, false);
+  ED.rec.code = null; edPrepData(); edPersist(); edSyncUI();
+  if (hoverKind) showPreview(hoverKind);
+}
+const edPlacing = () => mode === 'make' && ED.mode === 'edit' && ED.tool !== 'sel';
+const edCanTurn = () => !(mode === 'make' && ED.mode === 'test' && ED.rec && ED.rec.init !== 'manual');
+/* ---------- properties of the selected block ---------- */
+function edPropHTML(eb){
+  const t = eb.t, seg = (k, opts, cur) => `<span class="seg">${opts.map(([v, l]) => `<button data-k="${k}" data-v="${v}"${String(v) === String(cur) ? ' class="on"' : ''}>${l}</button>`).join('')}</span>`;
+  const row = (l, inner) => `<div class="pRow"><span>${l}</span>${inner}</div>`, G3 = [[1, '1'], [2, '2'], [3, '3']];
+  let h = `<div class="pHead"><b>${ED_NAMES[t]}</b><i>${eb.p[0] + 1}-${eb.p[2] + 1} · ${eb.p[1] + 1}F</i></div>`;
+  if (t === 'E' || t === 'G') h += row('色', `<span class="sws">${[1, 2, 4, 3, 6, 5, 7].map(c => `<button class="sw${(eb.c || 1) === c ? ' on' : ''}" data-k="c" data-v="${c}" title="${CNAME[c]}" aria-label="${CNAME[c]}" style="background:${CCSS[c]}"></button>`).join('')}</span>`);
+  if (t === 'E' || t === 'A') h += row('休止（センサーで起動）', seg('a', [[0, 'なし'], ...G3], eb.a || 0));
+  if (t === 'D') h += row('反射する色', seg('tc', [[1, '赤'], [2, '緑'], [4, '青']], eb.tc || 1));
+  if (t === 'M') h += row('連動', seg('k', [[0, 'なし'], ...G3], eb.k || 0));
+  if (t === 'N' || t === 'T') h += row('系統', seg('g', G3, eb.g || 1));
+  if (t === 'A') h += row('組', seg('r', G3, eb.r || 1));
+  if (t === 'L') h += row('隙間の向き', seg('s', [[0, 'X'], [1, 'Y'], [2, 'Z']], eb.s || 0));
+  if (ED_MOVABLE.includes(t)){
+    const mv = eb.mv, kind = !mv ? 'none' : mv.d === 2 || mv.d === 3 ? 'lift' : 'slide';
+    h += row('移動', seg('mv', [['none', 'なし'], ['lift', '昇降'], ['slide', '滑走']], kind));
+    if (kind === 'lift') h += row('方向', seg('md', [[2, '上へ'], [3, '下へ']], mv.d));
+    if (kind === 'slide') h += row('方向', seg('md', [[0, '+X'], [1, '−X'], [4, '+Z'], [5, '−Z']], mv.d)) + row('距離', seg('mn', [[1, '1マス'], [2, '2マス']], mv.n));
+    if (mv) h += row('系統', seg('mg', G3, mv.g || 1));
+  }
+  const note = { N: '光が当たる間、同じ系統の門・休止・移動が作動する', T: '同じ系統のセンサーが受光すると沈む', A: '同じ組の2つで1組', M: eb.k ? '同じ連動番号の鏡が一緒に回る（向きの軸をそろえる）' : '' }[t];
+  if (ED_ORIENT.includes(t)) h += `<p class="pNote">台座・回転リングで完成形の向きを回す${note ? ' ・ ' + note : ''}</p>`; else if (note) h += `<p class="pNote">${note}</p>`;
+  return h + '<button class="pDel" data-k="del" data-v="1">このブロックを消す ✕</button>';
+}
+function edSetProp(k, v){
+  const eb = ED.selEb; if (!eb) return; const n = +v;
+  snd.tick();
+  edChange(() => {
+    if (k === 'del'){ ED.rec.blocks.splice(ED.rec.blocks.indexOf(eb), 1); ED.selEb = null; return; }
+    if (k === 'c'){ eb.c = n; ED.color = n; }
+    else if (k === 'a'){ if (n) eb.a = n; else delete eb.a; }
+    else if (k === 'tc') eb.tc = n;
+    else if (k === 'k'){ if (n) eb.k = n; else delete eb.k; }
+    else if (k === 'g'){ eb.g = n; ED.group = n; }
+    else if (k === 'r') eb.r = n;
+    else if (k === 's'){ eb.s = n; ED.lastS = n; }
+    else if (k === 'mv'){ const g = (eb.mv && eb.mv.g) || ED.group;
+      if (v === 'none') delete eb.mv; else if (v === 'lift') eb.mv = { g, d: eb.p[1] + 1 < ED.rec.size[1] ? 2 : 3, n: 1 }; else eb.mv = { g, d: 0, n: 1 }; }
+    else if (k === 'md' && eb.mv){ eb.mv.d = n; if (n === 2 || n === 3) eb.mv.n = 1; }
+    else if (k === 'mn' && eb.mv) eb.mv.n = n === 2 ? 2 : 1;
+    else if (k === 'mg' && eb.mv){ eb.mv.g = n; ED.group = n; }
+    else return false;
+  });
+}
+/* ---------- size, floor, tool, mode ---------- */
+function edResize(k, d){
+  const r = ED.rec, lo = [4, 1, 4][k], hi = [8, 3, 8][k], nv = r.size[k] + d; if (nv < lo || nv > hi) return;
+  const lost = r.blocks.filter(eb => eb.p[k] >= nv).length;
+  snd.tick();
+  edChange(() => { r.size[k] = nv; r.blocks = r.blocks.filter(eb => eb.p[k] < nv); if (ED.selEb && !r.blocks.includes(ED.selEb)) ED.selEb = null; if (k === 1) ED.layer = Math.min(ED.layer, nv - 1); }, false);
+  if (lost) toast(`盤の外に出たブロック ${lost}個を外しました`);
+}
+function edSetLayer(v){
+  v = clamp(v, 0, ED.rec.size[1] - 1); if (v === ED.layer) return;
+  ED.layer = v; snd.tick();
+  if (ED.selEb && ED.selEb.p[1] > v) edSelectEb(null);
+  edApplyLayer(); edSyncUI();
+}
+function edSetTool(t){ ED.tool = t; snd.tick(); edSyncUI(); }
+function edSetMode(m){
+  if (!ED.rec || m === ED.mode) return;
+  if (m === 'test'){
+    const iss = edIssues(ED.rec.size, ED.rec.blocks);
+    if (iss.issues.length){ snd.refuse(); toast('テストの前に：' + iss.issues[0]); edSyncUI(); return; }
+    ED.mode = 'test'; ED.selEb = null; deselect(); edPrepView(true);
+  } else { ED.mode = 'edit'; ED.view = null; ED.err = ''; edRebuild(true); }
+  snd.tick(); edSyncUI();
+}
+/* the start state for testing: automatic (the campaign's scramble, seeded) or set by hand */
+function edPrepData(){
+  const r = ED.rec; ED.err = ''; ED.view = null; ED.par = 0;
+  if (r.init !== 'manual'){
+    if (r.seed == null) r.seed = (Math.random() * 0x7fffffff) >>> 0;
+    const L = customAuto(r.size, r.blocks, r.seed);
+    if (L){ ED.view = L; ED.par = L.par; } else ED.err = 'この形は自動では崩せません。回せるブロックを光路に増やすか「手で決める」へ';
+  } else {
+    let res = customManual(r.size, r.blocks, r.blocks.map(eb => eb.i));
+    if (res.err === 'link'){ r.blocks.forEach(eb => { delete eb.i; }); res = customManual(r.size, r.blocks, r.blocks.map(() => null)); toast('連動ミラーの開始の向きをそろえ直しました'); }
+    if (res.L){ ED.view = res.L; ED.par = res.L.par; if (res.err === 'startSolved') ED.err = 'start'; }
+    else ED.err = { unsolved: '完成形で結晶が全部点灯していません', jam: '完成形に詰まりがあります', link: '連動ミラーの向きを見直してください' }[res.err] || '配置に問題があります';
+  }
+}
+function edPrepView(keepCam){
+  edPrepData();
+  if (ED.view) buildLevel(ED.view, keepCam);
+  else { const d = customDesc(ED.rec.size, ED.rec.blocks); buildLevel(d.L || edEditLevel(), keepCam); }
+  edAfterBuild(); edPersist();
+}
+const edSig = () => ED.view && !ED.err ? encodeCustom(ED.view, '') : null;
+const shareUrl = code => location.href.split('#')[0] + '#c=' + code;
+function copyText(text, ok){
+  const fall = () => { const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); let done = false; try { done = document.execCommand('copy'); } catch (e) {} ta.remove(); toast(done ? ok : text); };
+  try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => toast(ok), fall); else fall(); } catch (e) { fall(); }
+}
+/* ---------- panels ---------- */
+function edSyncUI(){
+  const r = ED.rec; if (!r || mode !== 'make') return;
+  const edit = ED.mode === 'edit', on = (sel, f) => document.querySelectorAll(sel).forEach(b => b.classList.toggle('on', f(b)));
+  on('#edMode button', b => b.dataset.v === ED.mode);
+  const ni = $('edNameIn'); if (document.activeElement !== ni) ni.value = r.name;
+  $('edSize').classList.toggle('hidden', !edit); $('edLayerRow').classList.toggle('hidden', !edit);
+  document.querySelectorAll('#edSize .stp').forEach(s => { const k = +s.dataset.k, v = r.size[k]; s.querySelector('b').textContent = v;
+    s.querySelectorAll('button').forEach(b => { b.disabled = +b.dataset.d < 0 ? v <= [4, 1, 4][k] : v >= [8, 3, 8][k]; }); });
+  document.querySelectorAll('#edLayer button').forEach(b => { b.disabled = +b.dataset.v >= r.size[1]; b.classList.toggle('on', +b.dataset.v === ED.layer); b.classList.toggle('hidden', +b.dataset.v >= r.size[1] && r.size[1] < 2); });
+  $('edPal').classList.toggle('hidden', !edit); $('edTest').classList.toggle('hidden', edit);
+  on('#edPal .tool', b => b.dataset.t === ED.tool);
+  const pr = $('edProp');
+  if (edit && ED.selEb && r.blocks.includes(ED.selEb)){ pr.innerHTML = edPropHTML(ED.selEb); pr.classList.remove('hidden'); } else { pr.classList.add('hidden'); pr.innerHTML = ''; }
+  if (edit){
+    const iss = edIssues(r.size, r.blocks), st = $('edStatus');
+    st.textContent = iss.issues.length ? (iss.total ? `結晶 ${iss.lit}/${iss.total} ・ ` : '') + iss.issues[0] + (iss.issues.length > 1 ? `（ほか${iss.issues.length - 1}件）` : '')
+      : `結晶 ${iss.lit}/${iss.total} 点灯 — 完成。テストへ進めます`;
+    st.classList.toggle('ok', !iss.issues.length);
+    return;
+  }
+  on('#edInit button', b => b.dataset.v === r.init);
+  const info = $('edTestInfo'), auto = r.init !== 'manual';
+  $('edReroll').classList.toggle('hidden', !auto);
+  info.classList.toggle('err', !!ED.err && ED.err !== 'start');
+  info.textContent = ED.err === 'start' ? '台座で回して、開始の向きを崩してください（今は完成形のまま）'
+    : ED.err ? ED.err
+    : auto ? `自動で崩した開始状態 ・ 最短 ${ED.par} 手（回して試すには「テストプレイ」）` : `手で決めた開始状態 ・ 最短 ${ED.par} 手。台座で回して調整できます`;
+  $('edPlay').disabled = !ED.view || !!ED.err;
+  const sig = edSig(), ok = !!sig && r.tested === sig;
+  $('edShare').classList.toggle('hidden', !ok); $('edShareNote').classList.toggle('hidden', ok);
+  if (ok){ const code = encodeCustom(ED.view, r.name); $('edCode').textContent = code; if (r.code !== code){ r.code = code; edPersist(); } }
+}
+function edOpen(rec){
+  galleryMode = false; liveStash = null; autoQueue = null;
+  mode = 'make'; ED.rec = rec; ED.mode = 'edit'; ED.layer = 0; ED.tool = 'sel'; ED.undo = []; ED.selEb = null; ED.view = null; ED.err = ''; ED.jamKey = '';
+  edRebuild(false); startIntro(); enterGame(); edSyncUI();
+}
+function edPlay(){
+  const r = ED.rec; if (!r || !ED.view || ED.err) return;
+  const L = r.init !== 'manual' ? customAuto(r.size, r.blocks, r.seed) : customManual(r.size, r.blocks, r.blocks.map(eb => eb.i)).L;
+  if (!L) return;
+  L.custom = { test: true, name: r.name, sig: encodeCustom(L, '') };
+  mode = 'custom'; deselect(); buildLevel(L); startIntro(); enterGame();
+}
+function edBackFromTest(){
+  if (!ED.rec) return goTitle();
+  mode = 'make'; ED.mode = 'test'; edPrepView(true); enterGame(); edSyncUI();
+}
+function edMarkTested(L){
+  if (!ED.rec || !L.custom || !L.custom.sig) return;
+  ED.rec.tested = L.custom.sig; ED.rec.code = encodeCustom(L, ED.rec.name); edPersist();
+}
+function edCaption(){
+  const c = level.custom || {}, nm = c.name || '無題のステージ';
+  $('capNo').textContent = c.test ? 'TEST PLAY' : 'SHARED STAGE';
+  $('capMode').textContent = 'Custom';
+  $('capTitle').textContent = nm;
+  const sh = $('capShort'); sh.textContent = ''; const sm = document.createElement('small'); sm.textContent = c.test ? 'テスト' : '共有'; sh.append(sm, nm);
+  $('caption').dataset.sub = c.test ? 'TEST PLAY · ステージメーカー' : 'SHARED · ステージメーカー';
+  $('capText').textContent = c.test ? 'テストプレイ。クリアすると、この盤面を共有できるようになる。' : 'ステージメーカーで作られた盤面。完成形から崩してあるので、必ず解ける。';
+  $('mv').textContent = moves; $('par').textContent = level.par; if (moves > 0) hideNewEl();
+  $('capStars').textContent = helpState.answer ? '解答参照' : starStr(effStars(starsFor(Math.max(moves, level.par), level.par, level.big))) + (helpState.hints ? ` · ヒント${helpState.hints}` : '');
+}
+/* ---------- shared boards: C1 codes and #c= links ---------- */
+function loadCustomCode(code){
+  const d = decodeCustom(code); if (!d) return false;
+  const res = customManual(d.size, d.blocks, d.inits); if (!res.L || res.err) return false;
+  const L = res.L; L.shared = true; L.custom = { name: d.name, code: encodeCustom(L, d.name) };
+  galleryMode = false; liveStash = null; autoQueue = null; mode = 'custom';
+  buildLevel(L); startIntro(); enterGame(); return true;
+}
+function bootHash(){
+  const c = customCodeIn(location.hash); if (!c) return;
+  if (!loadCustomCode(c)) toast('共有された盤面を読み取れませんでした');
+}
+/* ---------- my stages ---------- */
+function edRenderList(){
+  const list = edLoadAll().sort((a, b) => b.t - a.t), box = $('msList'); box.textContent = '';
+  if (!list.length){ const p = document.createElement('p'); p.className = 'small'; p.textContent = 'まだステージがありません。「新しく作る」から始めましょう。'; box.appendChild(p); return; }
+  const fmt = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+  for (const r of list){
+    const it = document.createElement('div'); it.className = 'msItem';
+    const info = document.createElement('div'); info.className = 'msInfo';
+    const nm = document.createElement('div'); nm.className = 'msName'; nm.textContent = r.name || '無題のステージ';
+    const live = mode === 'make' && ED.rec && ED.rec.id === r.id;
+    const meta = document.createElement('div'); meta.className = 'msMeta'; meta.textContent = `${r.size.join('×')} · ${r.blocks.length}個 · ${r.code ? '共有できる' : '未テスト'} · ${fmt(r.t)}${live ? ' · 編集中' : ''}`;
+    info.append(nm, meta); it.appendChild(info); box.appendChild(it);
+    const mk = (label, fn, cls) => { const b = document.createElement('button'); b.className = 'btn' + (cls ? ' ' + cls : ''); b.textContent = label; b.addEventListener('click', e => { e.stopPropagation(); initAudio(); snd.tick(); fn(b); }); it.appendChild(b); return b; };
+    mk('編集', () => { closeAllOv(); edOpen(r); });
+    mk('複製', () => { const c = JSON.parse(JSON.stringify(r)); c.id = edId(); c.name = sanitizeName((r.name || '無題') + '（複製）'); c.tested = c.code = null; c.t = Date.now();
+      const l = edLoadAll(); l.unshift(c); edSaveAll(l); edRenderList(); toast('複製しました'); });
+    if (!live) mk('削除', b => { if (!b.classList.contains('warn')){ b.classList.add('warn'); b.textContent = '本当に？'; setTimeout(() => { if (b.isConnected){ b.classList.remove('warn'); b.textContent = '削除'; } }, 4000); return; }
+      edSaveAll(edLoadAll().filter(x => x.id !== r.id)); edRenderList(); toast('削除しました'); });
+  }
+}
+function openMyStages(replace){ edRenderList(); if (replace) replaceOv('myStages'); else openOv('myStages'); }
+/* ---------- wiring ---------- */
+$('tMake').addEventListener('click', tap(() => openMyStages(false)));
+$('msNew').addEventListener('click', tap(() => { const r = edNewRec(); const l = edLoadAll(); l.unshift(r); edSaveAll(l); closeAllOv(); edOpen(r); }));
+$('msClose').addEventListener('click', () => closeOv());
+$('msCode').addEventListener('click', tap(openCode));
+$('emResume').addEventListener('click', tap(() => closeOv()));
+$('emList').addEventListener('click', tap(() => openMyStages(true)));
+$('emSettings').addEventListener('click', tap(() => openOv('settings')));
+$('emTitleBtn').addEventListener('click', tap(goTitle));
+document.querySelectorAll('#edMode button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); initAudio(); edSetMode(b.dataset.v); }));
+document.querySelectorAll('#edLayer button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); initAudio(); edSetLayer(+b.dataset.v); }));
+document.querySelectorAll('#edPal .tool').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); initAudio(); edSetTool(b.dataset.t); }));
+document.querySelectorAll('#edSize .stp button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); initAudio(); edResize(+b.closest('.stp').dataset.k, +b.dataset.d); }));
+$('edProp').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; e.stopPropagation(); initAudio(); edSetProp(b.dataset.k, b.dataset.v); });
+document.querySelectorAll('#edInit button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); initAudio(); if (!ED.rec || ED.rec.init === b.dataset.v) return;
+  snd.tick(); ED.rec.init = b.dataset.v; ED.rec.code = null; edPrepView(true); edSyncUI(); }));
+$('edReroll').addEventListener('click', tap(() => { if (!ED.rec) return; ED.rec.seed = (Math.random() * 0x7fffffff) >>> 0; ED.rec.code = null; edPrepView(true); edSyncUI(); }));
+$('edPlay').addEventListener('click', tap(edPlay));
+$('edCopyCode').addEventListener('click', e => { e.stopPropagation(); copyText($('edCode').textContent, '盤面番号をコピーしました'); });
+$('edCopyUrl').addEventListener('click', e => { e.stopPropagation(); copyText(shareUrl($('edCode').textContent), '共有URLをコピーしました'); });
+$('pCopyUrl').addEventListener('click', e => { e.stopPropagation(); if (level && level.custom && level.custom.code) copyText(shareUrl(level.custom.code), '共有URLをコピーしました'); });
+const edNI = $('edNameIn');
+edNI.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') edNI.blur(); });
+edNI.addEventListener('input', () => { if (!ED.rec) return; ED.rec.name = sanitizeName(edNI.value); clearTimeout(edNI._t); edNI._t = setTimeout(() => { edPersist(); if (ED.mode === 'test') edSyncUI(); }, 300); });
+edNI.addEventListener('change', () => { if (!ED.rec) return; edNI.value = ED.rec.name; edPersist(); edSyncUI(); });
+['pointerdown', 'pointerup', 'click'].forEach(t => $('edSide').addEventListener(t, e => e.stopPropagation()));
+canvas.addEventListener('pointermove', e => {
+  if (mode !== 'make' || ED.mode !== 'edit' || e.pointerType !== 'mouse' || e.buttons || !level || ovStack.length){ edHover.visible = false; return; }
+  const now = performance.now(); if (now - (edHover._t || 0) < 40) return; edHover._t = now;
+  const h = edCellAt(e, ED.tool === 'sel');
+  if (!h || ((ED.tool === 'sel' || ED.tool === 'erase') && !h.eb)){ edHover.visible = false; return; }
+  cellCenter(h.cell, edHover.position); edHover.position.y = h.cell[1] + 0.012; edHover.visible = true;
+});
+canvas.addEventListener('pointerleave', () => { edHover.visible = false; });
+/* editor keys (called from the main key handler); true = handled */
+function edKey(e){
+  const k = e.code, edit = ED.mode === 'edit';
+  if ((k === 'Delete' || k === 'Backspace') && edit){ e.preventDefault(); if (ED.selEb){ const eb = ED.selEb; snd.tick(); edChange(() => { ED.rec.blocks.splice(ED.rec.blocks.indexOf(eb), 1); ED.selEb = null; }); } return true; }
+  if (k === 'BracketLeft' && edit){ edSetLayer(ED.layer - 1); return true; }
+  if (k === 'BracketRight' && edit){ edSetLayer(ED.layer + 1); return true; }
+  if (k === 'KeyZ' || k === 'Backspace'){ e.preventDefault(); undo(); return true; }
+  if (k === 'KeyR' || k === 'KeyH' || k === 'Tab'){ e.preventDefault(); return true; }
+  return false;
+}
+if (window.ResizeObserver){ const ro2 = new ResizeObserver(() => { layoutDirty = true; }); ro2.observe($('edSide')); }
+window.__mlEd = {
+  newStage(){ const r = edNewRec(); const l = edLoadAll(); l.unshift(r); edSaveAll(l); closeAllOv(); edOpen(r); return r.id; },
+  open: id => { const r = edLoadAll().find(x => x.id === id); if (r){ closeAllOv(); edOpen(r); } return !!r; },
+  rec: () => JSON.parse(JSON.stringify(ED.rec)), list: () => edLoadAll(),
+  set(o){ Object.assign(ED.rec, JSON.parse(JSON.stringify(o))); ED.selEb = null; edCommit(false); },
+  tool: edSetTool, layer: edSetLayer, mode: edSetMode, prop: edSetProp, resize: edResize, undo: edUndo, play: edPlay, back: edBackFromTest,
+  selectAt: p => { const eb = edAt(p); edSelectEb(eb); return !!eb; },
+  cellScreen(p){ const v = cellCenter(p, new THREE.Vector3()); v.y = p[1] + 0.02; v.project(camera); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight }; },
+  state: () => ({ mode, edMode: ED.mode, layer: ED.layer, tool: ED.tool, sel: ED.selEb && ED.selEb.t, n: ED.rec && ED.rec.blocks.length, err: ED.err, par: ED.par, status: $('edStatus').textContent,
+    info: $('edTestInfo').textContent, share: !$('edShare').classList.contains('hidden'), code: $('edCode').textContent, play: !$('edPlay').disabled, editing: document.body.classList.contains('editing'),
+    lit: sim ? level.blocks.filter(b => b.type === 'G' && sim.goalIn.get(b) === b.color).length : 0, jam: sim ? sim.jam.size : 0, hidden: level ? level.blocks.filter(b => !b.obj.visible).length : 0, grid: edGrid.visible }),
+  load: loadCustomCode, sig: edSig, issues: () => edIssues(ED.rec.size, ED.rec.blocks)
+};
+
 document.body.classList.toggle('newbie', newbie());
 /* idle backdrop for the title */
 (function(){ const hand = CAMPAIGN.filter(c => !c.gen); const L = prepare(descFromSpec(hand[Object.keys(save.cleared).length % hand.length]), 999, [1, 2]); if (L){ L.backdrop = true; buildLevel(L); } })();
 frame();
+bootHash(); window.addEventListener('hashchange', bootHash);
 
 /* test / debug hooks */
 window.__ml = {
