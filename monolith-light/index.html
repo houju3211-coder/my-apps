@@ -707,14 +707,14 @@ const CAMPAIGN = [
   { id: 'sougo1', ch: '応用', t: '総合 Ⅰ', d: '分岐した光と、連動する二枚の鏡。スリット石の向きが、通れる道を絞る。', gen: 'SOUGO1' },
   { id: 'sougo2', ch: '応用', t: '総合 Ⅱ', d: '二色を混ぜ、ダイクロイックで選り分ける。センサーが光を受けると、鏡が溝を滑る。', gen: 'SOUGO2' },
   { id: 'sougo3', ch: '応用', t: '総合 Ⅲ', d: '最後の部屋。導光ポータル、せり上がる柱、表と裏を使う鏡。', gen: 'SOUGO3' },
-  { id: 'ex01', ch: 'EX', t: '目覚める塔', d: '一階の一本の赤から始まる。センサーが光を受けるたびに、眠る光源が灯り、鏡の柱がせり上がり、塔が下から上へ目覚めていく。並行する青の道は、最初の目覚めで門が開く。', size: [7,3,7], scr: [1,2],
+  { id: 'ex01', ch: 'EX', t: '目覚める塔', d: '一階の一本の赤から始まる。センサーが光を受けるたびに、眠る光源が灯り、鏡の柱がせり上がり、塔が下から上へ目覚めていく。並行する青の道は、最初の目覚めで門が開く。', size: [7,3,7], scr: [2,3],
     b: [['E',0,0,0,'+x',1], ['M',3,0,0,'+x-z'], ['N',3,0,2,1],
         ['E',6,0,4,'-x',2,{ act: 1 }], ['M',3,0,4,'+x+y'], ['M',3,1,4,'+y+z'], ['N',3,1,1,2],
         ['E',0,0,6,'+x',4], ['T',3,0,6,1], ['M',5,0,6,'+x+z'], ['G',5,0,5,4],
         ['E',0,2,1,'+x',1], ['M',1,1,1,'+x-z',{ mv: [2, [1,2,1]] }], ['N',1,2,4,3],
         ['E',6,2,6,'-x',2,{ act: 3 }], ['M',3,2,6,'+x-z'], ['G',3,2,4,2],
         ['W',5,0,2], ['W',1,0,3], ['M',5,1,3,null]] },
-  { id: 'ex02', ch: 'EX', t: '分光と再会', d: '赤・緑・青を一度白に混ぜ、青だけを抜いてセンサーへ。残る黄をさらに赤と緑に分け、赤は両面鏡の裏を、緑は開いた門をくぐって、最上層のプリズムで再び出会う。', size: [7,3,7], scr: [1,2],
+  { id: 'ex02', ch: 'EX', t: '分光と再会', d: '赤・緑・青を一度白に混ぜ、青だけを抜いてセンサーへ。残る黄をさらに赤と緑に分け、赤は両面鏡の裏を、緑は開いた門をくぐって、最上層のプリズムで再び出会う。', size: [7,3,7], scr: [2,3],
     b: [['E',0,0,3,'+x',1], ['P',1,0,3,'+x'], ['E',1,0,0,'+z',2], ['E',1,0,6,'-z',4],
         ['D',2,0,3,'+x-y',4], ['M',2,1,3,'+y+z'], ['N',2,1,0,1],
         ['D',3,0,3,'+x-y',1], ['M',3,1,3,'+y-z'], ['M',3,1,6,'+x+z'], ['M',2,1,6,'+x-z'],
@@ -725,7 +725,15 @@ const CAMPAIGN = [
     b: [['E',0,0,3,'-z',1], ['M',0,0,1,'+x+z'], ['M',3,0,1,'+x-z',{ link: 1 }], ['E',6,0,3,'-z',4], ['M',6,0,1,'+x-z'], ['N',3,0,0,1],
         ['A',3,0,4,'+z',1], ['A',2,2,5,'-x',1], ['P',0,2,5,'+z'], ['G',0,2,6,3],
         ['E',6,1,3,'-z',2], ['M',6,1,1,'+x-z'], ['M',2,1,1,'+x+z',{ link: 1, mv: [1, [0,1,1]] }], ['M',0,1,5,'+y-z'],
-        ['W',2,1,4], ['W',5,0,4], ['W',4,2,2], ['M',5,2,5,null], ['M',4,1,5,null]] }
+        ['W',2,1,4], ['W',5,0,4], ['W',4,2,2], ['M',5,2,5,null], ['M',4,1,5,null]] },
+  { id: 'ex04', ch: 'EX', t: '大伽藍の均衡', d: '一本の赤から始まる大伽藍。プリズムに集まる色が増えるたび、赤と青のダイクロイックが光を選り分け、三つのセンサーが順に目覚める。緑は柱をせり上げ、青はポータルで最上層へ。最後に灯る赤は、溝を滑る鏡、双子の片割れ、両面鏡の裏を経て結晶へ。', size: [8,3,8], scr: [2,3], seed: 7,
+    b: [['E',0,0,3,'+x',1], ['M',1,0,3,'+x-y'], ['M',1,1,3,'+x-y'], ['P',2,1,3,'+x'], ['E',2,1,0,'+z',2,{ act: 1 }],
+        ['E',5,1,6,'-x',4], ['M',2,0,6,'+x-z',{ mv: [2, [2,1,6]] }],
+        ['D',4,1,3,'+x-z',1], ['L',4,1,4,'x'], ['N',4,1,5,1],
+        ['D',6,1,3,'+x+z',4], ['N',7,1,3,2], ['A',6,1,1,'-z',1],
+        ['A',0,2,2,'+x',1], ['M',2,2,2,'+x-z'], ['M',2,2,5,'+x-z',{ link: 1 }], ['N',4,2,5,3],
+        ['E',7,2,6,'-x',1,{ act: 3 }], ['M',5,2,7,'+x-z',{ mv: [3, [5,2,6]] }], ['M',5,2,2,'+x-z',{ link: 1 }], ['L',5,2,4,'x'], ['G',2,2,0,1],
+        ['M',6,2,4,null], ['M',1,0,6,null], ['W',3,1,1], ['W',6,0,5], ['W',3,2,6], ['W',0,1,5]] }
 ];
 /* the campaign before the re-ordering: every room keeps the scramble seed it had then, and a room that was
    open in an old save stays open (its old predecessor cleared). Removed rooms keep their records in the save. */
@@ -881,27 +889,47 @@ function addSlits(L, R, n){
 }
 /* generator versions: 1 = the original rules (old shared codes keep decoding to the same rooms);
    2 = colour mixes balanced (white about 30%), the switch output chosen by the caller and counted,
-       MONUMENT may use one sliding mirror, and every mover passes a jam check. */
-const GEN_VER = 2;
+       MONUMENT may use one sliding mirror, and every mover passes a jam check.
+   3 = MONUMENT only (STANDARD stays on 2): 7-8 wide boards, 3-4 light paths, 4-6 decoys, scramble 2-3 per group,
+       par >= 12, a switch in every room (sometimes a two-stage relay: switch 1 opens / wakes the light of switch 2),
+       and 1-2 of the chosen optical gimmicks placed twice (2nd copy only if it fits). */
+const GEN_VER = 3;
+const STD_VER = 2;
+const DUP_KINDS = ['portal', 'dichroic', 'prism', 'split', 'linked', 'slit'];
+const V3_PAR_MAX = 28;   // v3 depth comes from relays / doubled gimmicks, not from a long rotation chore   // STANDARD endless keeps generating exactly the v2 rooms
 const SENSOR_KINDS = ['gate', 'activate', 'slide', 'lift'];
 /* jam check: with every output at rest the switch must already see its light, so a mover can never
    cut its own trigger or start a loop; the solved state must also settle without flipping. */
-function moverJamFree(L){
+function moverJamFree(L, staged){
   const mvs = L.blocks.filter(b => b.mv); if (!mvs.length) return true;
   const keep = L.blocks.map(b => b.ori); for (const b of L.blocks) if (b.sol) b.ori = b.solOri;
-  const r0 = simulate(L, new Set()), r1 = simulate(L);
+  const r1 = simulate(L);
+  // v3 relays: the earlier (non-moving) stages are in their solved state, every mover rests — its switch must already be lit
+  const base = staged ? new Set([...r1.active].filter(g => !mvs.some(m => m.mv.gid === g))) : new Set();
+  const r0 = simulate(L, base);
   L.blocks.forEach((b, i) => { b.ori = keep[i]; });
   const lit = L.blocks.filter(b => b.type === 'N' && mvs.some(m => m.mv.gid === b.gid)).every(n => r0.sensorIn.get(n));
   return lit && r1.jam.size === 0 && mvs.every(m => r1.active.has(m.mv.gid));
 }
-function genOnce(seed, at, diff, gims, wantTwo, big, ver){
+function relayOK(L){
+  const keep = L.blocks.map(b => b.ori); for (const b of L.blocks) if (b.sol) b.ori = b.solOri;
+  const r0 = simulate(L, new Set()), r1 = simulate(L), r2 = L.relay ? simulate(L, new Set([1])) : null; L.blocks.forEach((b, i) => { b.ori = keep[i]; });
+  const sens = L.blocks.filter(b => b.type === 'N'); if (!sens.length) return false;
+  if (r1.jam.size || !sens.every(n => r1.active.has(n.gid) && r1.sensorIn.get(n))) return false;
+  if (L.relay){ const s1 = sens.find(n => n.gid === 1), s2 = sens.find(n => n.gid === 2);   // switch 2 must really wait for switch 1
+    if (!s1 || !s2 || !r0.sensorIn.get(s1) || r0.sensorIn.get(s2) || !r2.sensorIn.get(s2)) return false; }
+  return true;
+}
+function genOnce(seed, at, diff, gims, wantTwo, big, ver, dups){
   ver = ver || 1;
   const R = mulberry(seed * 31 + at * 977 + 7);
-  const desc = tryGen(R, diff, gims, big ? 3 : wantTwo ? 2 : 1, big, ver); if (!desc) return null;
-  const L = prepare(desc, seed * 13 + at, big ? [1, 2] : [1, diff >= 4 ? 3 : 2]);
-  if (L) L.sensorKind = desc.sensorKind;
-  if (L && gims.includes('slit') && !addSlits(L, R, big ? ri3(R, 2, 3) : ri3(R, 1, 2))) return null;
-  if (L && ver >= 2 && !moverJamFree(L)) return null;
+  const v3 = big && ver >= 3;
+  const desc = tryGen(R, diff, gims, big ? 3 : wantTwo ? 2 : 1, big, ver, dups); if (!desc) return null;
+  const L = prepare(desc, seed * 13 + at, v3 ? [2, 3] : big ? [1, 2] : [1, diff >= 4 ? 3 : 2]);
+  if (L){ L.sensorKind = desc.sensorKind; if (v3){ L.relay = desc.relay || null; L.dups = desc.dups || []; L.dupTried = desc.dupTried || []; } }
+  if (L && gims.includes('slit') && !addSlits(L, R, v3 && L.dups.includes('slit') ? ri3(R, 4, 5) : big ? ri3(R, 2, 3) : ri3(R, 1, 2))) return null;
+  if (L && ver >= 2 && !moverJamFree(L, v3)) return null;
+  if (L && v3 && !relayOK(L)) return null;
   return L;
 }
 /* which switch output to ask for: the kind seen least often so far (ties at random). MONUMENT: no lift. */
@@ -910,64 +938,73 @@ function pickSensorKind(R, counts, big){
   return (big ? ['gate', 'activate', 'slide'] : SENSOR_KINDS).map(k => [k, (counts['k:' + k] || 0) + R() * 0.9]).sort((x, y) => x[1] - y[1])[0][0];
 }
 function generate(seed, diff, forced, opts){
-  opts = opts || {}; const big = !!opts.big, ver = opts.ver || GEN_VER;
+  opts = opts || {}; const big = !!opts.big, ver = opts.ver || (big ? GEN_VER : STD_VER), v3 = big && ver >= 3;
   const R0 = mulberry(seed ^ 0x5bd1e995);
   let gims = forced ? forced.slice() : big ? pickMonument(R0, opts.counts) : pickGimmicks(R0, diff, opts.counts);
-  const sensorExtra = big && !forced && R0() < 0.4;   // MONUMENT: sometimes one switch (gate / wake-up / one slide), not counted
+  const sensorExtra = big && !forced && (v3 || R0() < 0.4);   // MONUMENT: a switch (gate / wake-up / one slide), not counted — v3: every room
+  const wantRelay = v3 && sensorExtra && R0() < 0.5;          // v3: about half the rooms ask for a two-stage relay
+  // v3: 1-2 of the chosen optical gimmicks are asked for twice (kept in the board code); a copy that does not fit is dropped late
+  const dupPick = v3 ? gims.filter(g => DUP_KINDS.includes(g)).map(g => [g, R0()]).sort((x, y) => x[1] - y[1]).map(x => x[0]).slice(0, R0() < 0.5 ? 1 : 2) : [];
   const kindPick = ver >= 2 && (gims.includes('sensor') || sensorExtra) && !gims.some(g => SENSOR_KINDS.includes(g)) ? pickSensorKind(R0, opts.counts, big) : null;
   if (kindPick && gims.includes('sensor')) gims.push(kindPick);   // the kind is relaxed first if it does not fit
   // not a gimmick, but most rooms try to make one mirror work on both faces (MONUMENT: always)
   const wantTwo = opts.needTwoSided || big || (!forced && diff >= 2 && R0() < 0.65);
-  const maxAt = big ? 2600 : 1500, relaxAt = big ? 900 : 700, twoUntil = big ? 700 : 200, minGims = big ? 3 : 0;
+  const maxAt = v3 ? 4000 : big ? 2600 : 1500, relaxAt = v3 ? 1500 : big ? 900 : 700, twoUntil = big ? 700 : 200, minGims = big ? 3 : 0;
   // relax in order: first the (uncounted) two-sided preference, much later a gimmick itself
   for (let at = 0; at < maxAt; at++){
     if (!forced && at > 0 && at % relaxAt === 0 && gims.length > minGims) gims = gims.slice(0, -1);   // drop the most-seen
-    const g2 = sensorExtra && at < 1300 ? [...gims, 'sensor', ...(kindPick && at < 900 ? [kindPick] : [])] : gims;
-    const L = genOnce(seed, at, diff, g2, wantTwo, big, ver);
-    if (!L || L.par < (big ? 6 : 2)) continue;
-    const have = gimmicksPresent(L), twoSided = have.delete('twoSided'), opt = g2.filter(g => !SENSOR_KINDS.includes(g));
+    const g2 = sensorExtra && (v3 || at < 1300) ? [...gims, 'sensor', ...(kindPick && at < 900 ? [kindPick] : []), ...(wantRelay && at < 2500 ? ['relay'] : [])] : gims;
+    const L = genOnce(seed, at, diff, g2, wantTwo, big, ver, dupPick);
+    if (!L || L.par < (v3 ? 12 : big ? 6 : 2) || (v3 && L.par > V3_PAR_MAX) || (g2.includes('relay') && !L.relay)) continue;
+    if (v3 && at < 1200 && L.dupTried.some(g => !L.dups.includes(g))) continue;   // early attempts insist on the second copies; later ones accept a single
+    const have = gimmicksPresent(L), twoSided = have.delete('twoSided'), opt = g2.filter(g => !SENSOR_KINDS.includes(g) && g !== 'relay');
     if (!twoSided && (opts.needTwoSided || (wantTwo && at < twoUntil))) continue;
     if (opt.every(g => have.has(g)) && [...have].every(g => opt.includes(g))){
-      L.gimmicks = [...have]; L.twoSided = twoSided; L.big = big; L.genInfo = { seed, diff, at, gims: g2, wantTwo, big, ver }; return L; }
+      L.gimmicks = [...have]; L.twoSided = twoSided; L.big = big; L.genInfo = { seed, diff, at, gims: g2, wantTwo, big, ver, ...(v3 ? { dups: dupPick.filter(g => g2.includes(g)) } : {}) }; return L; }
   }
   const L = prepare(descFromSpec(FALLBACK_ROOM), 1, [1, 2]); L.gimmicks = []; L.fallback = true; return L;
 }
-const GIM_CH = { split: 'S', prism: 'C', linked: 'L', portal: 'P', dichroic: 'D', sensor: 'W', slit: 'X', gate: 'G', activate: 'A', slide: 'R', lift: 'U' };
+const GIM_CH = { split: 'S', prism: 'C', linked: 'L', portal: 'P', dichroic: 'D', sensor: 'W', slit: 'X', gate: 'G', activate: 'A', slide: 'R', lift: 'U', relay: 'Y' };
 function boardCode(info){
   const g = info.gims.map(x => GIM_CH[x]).sort().join('');
-  return `${info.big ? 'M' : 'S'}${info.diff}-${info.seed.toString(36)}-${info.at.toString(36)}-${g}${info.wantTwo ? '+' : ''}${(info.ver || 1) >= 2 ? '-V' + info.ver : ''}`.toUpperCase();
+  const dd = (info.dups || []).map(x => GIM_CH[x]).sort().join('');
+  return `${info.big ? 'M' : 'S'}${info.diff}-${info.seed.toString(36)}-${info.at.toString(36)}-${g}${info.wantTwo ? '+' : ''}${(info.ver || 1) >= 2 ? '-V' + info.ver : ''}${dd ? '-' + dd : ''}`.toUpperCase();
 }
 function fromBoardCode(code){
-  const m = /^([SM])([1-6])-([0-9A-Z]+)-([0-9A-Z]+)-([SCLPDWXGARU]*)(\+?)(?:-V(\d))?$/i.exec(String(code).trim().replace(/\s+/g, ''));
+  const m = /^([SM])([1-6])-([0-9A-Z]+)-([0-9A-Z]+)-([SCLPDWXGARUY]*)(\+?)(?:-V(\d))?(?:-([SCLPDX]+))?$/i.exec(String(code).trim().replace(/\s+/g, ''));
   if (!m) return null;
   const big = m[1].toUpperCase() === 'M', diff = +m[2], seed = parseInt(m[3], 36), at = parseInt(m[4], 36);
   const rev = {}; for (const k in GIM_CH) rev[GIM_CH[k]] = k;
   const gims = [...m[5].toUpperCase()].map(c => rev[c]); const wantTwo = m[6] === '+', ver = m[7] ? +m[7] : 1;
-  if (!isFinite(seed) || !isFinite(at) || ver > GEN_VER || (ver < 2 && gims.some(g => SENSOR_KINDS.includes(g)))) return null;
-  return genFromInfo({ seed, diff, at, gims, wantTwo, big, ver });
+  const dups = m[8] ? [...m[8].toUpperCase()].map(c => rev[c]) : [];
+  if (dups.length && (ver < 3 || !big)) return null;
+  if (!isFinite(seed) || !isFinite(at) || ver > GEN_VER || (ver < 2 && gims.some(g => SENSOR_KINDS.includes(g))) || (ver < 3 && gims.includes('relay'))) return null;
+  return genFromInfo({ seed, diff, at, gims, wantTwo, big, ver, ...(dups.length || (big && ver >= 3) ? { dups } : {}) });
 }
 function genFromInfo(info){
-  const L = genOnce(info.seed, info.at, info.diff, info.gims, info.wantTwo, info.big, info.ver); if (!L) return null;
+  const L = genOnce(info.seed, info.at, info.diff, info.gims, info.wantTwo, info.big, info.ver, info.dups); if (!L) return null;
   const have = gimmicksPresent(L), twoSided = have.delete('twoSided');
   L.gimmicks = [...have]; L.twoSided = twoSided; L.big = !!info.big; L.genInfo = Object.assign({}, info);
   return L;
 }
-function tryGen(R, diff, gims, minPaths, big, ver){
+function tryGen(R, diff, gims, minPaths, big, ver, dupReq){
   ver = ver || 1;
   const has = g => gims.includes(g);
   const ri = (a, b) => a + Math.floor(R() * (b - a + 1)); const pick = a => a[Math.floor(R() * a.length)];
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const H = big ? 3 : diff <= 1 ? 1 : diff <= 3 ? 2 : 3;
-  const W = big ? ri(6, 7) : ri(4, diff >= 4 ? 6 : 5) + (has('portal') || has('sensor') ? 1 : 0), D = big ? ri(6, 7) : ri(4, diff >= 4 ? 6 : 5);
+  const v3 = big && ver >= 3;
+  const W = v3 ? ri(7, 8) : big ? ri(6, 7) : ri(4, diff >= 4 ? 6 : 5) + (has('portal') || has('sensor') ? 1 : 0), D = v3 ? ri(7, 8) : big ? ri(6, 7) : ri(4, diff >= 4 ? 6 : 5);
   const blocks = [], occ = new Map(), lanes = new Set();
   const K = p => p.join(','); const inB = p => p[0] >= 0 && p[0] < W && p[1] >= 0 && p[1] < H && p[2] >= 0 && p[2] < D;
   const add = b => { occ.set(K(b.pos), b); blocks.push(b); return b; };
   const free = p => inB(p) && !occ.has(K(p)) && !lanes.has(K(p));
   const dirs = H > 1 ? DIRV : DIRV.filter(d => d[1] === 0), hdirs = DIRV.filter(d => d[1] === 0);
   const randFree = () => { for (let i = 0; i < 60; i++){ const p = [ri(0, W - 1), ri(0, H - 1), ri(0, D - 1)]; if (free(p)) return p; } return null; };
-  let portalLeft = has('portal') ? 1 : 0, reuseOK = false, curRec = null; const recs = [];
+  const dup = new Set(v3 ? (dupReq || []).filter(has) : []);   // v3: gimmicks asked for twice — each second copy is tried once, kept single if it does not fit
+  let portalLeft = has('portal') ? (dup.has('portal') ? 2 : 1) : 0, pairId = 1, reuseOK = false, curRec = null; const recs = [];
   const laneAdd = q => { lanes.add(K(q)); if (curRec) curRec.lanes.push(q); };
-  const dMode = has('dichroic') ? (has('prism') ? 'sep' : 'cross') : null; let dLeft = dMode === 'cross' ? 1 : 0, crossOK = false; const dList = [];
+  const dMode = has('dichroic') ? (has('prism') ? 'sep' : 'cross') : null; let dLeft = (dMode === 'cross' ? 1 : 0) + (dup.has('dichroic') ? 1 : 0), crossOK = false; const dList = [];
   // a dichroic cell is transparent for beams that contain none of its target colour
   const passable = (o, color) => o && o.type === 'D' && color && (color & o.tc) === 0;
   const blocked = (c, color) => occ.has(K(c)) && !passable(occ.get(K(c)), color);
@@ -1025,8 +1062,8 @@ function tryGen(R, diff, gims, minPaths, big, ver){
               const fB = pick(hdirs), out = [fB[0] * dd, 0, fB[2] * dd], q = vadd(bp, out);
               if (!inB(q) || occ.has(K(q)) || veq(q, nx)) continue;
               for (const q2 of cells) laneAdd(q2);
-              add({ type: 'A', pos: nx, fixed: true, sol: fA, pair: 1 }); add({ type: 'A', pos: bp, fixed: true, sol: fB, pair: 1 });
-              portalLeft--; cur = bp; d = out; placed = true;
+              add({ type: 'A', pos: nx, fixed: true, sol: fA, pair: pairId }); add({ type: 'A', pos: bp, fixed: true, sol: fB, pair: pairId });
+              portalLeft--; pairId++; cur = bp; d = out; placed = true;
             }
             if (placed){ done = true; break; }
           }
@@ -1048,64 +1085,102 @@ function tryGen(R, diff, gims, minPaths, big, ver){
   }
   const emitterEnd = c => (cell, d) => { const e = add({ type: 'E', pos: cell, fixed: true, sol: vneg(d), color: c }); if (curRec) curRec.emitter = e; return e; };
   const goalEnd = c => (cell) => add({ type: 'G', pos: cell, fixed: true, color: c });
-  const nMir = () => big ? ri(3, 5) : ri(diff <= 1 ? 1 : 2, diff <= 2 ? 2 : diff <= 4 ? 3 : 4);
-  const plan = [];
+  const nMir = () => v3 ? ri(2, 4) : big ? ri(3, 5) : ri(diff <= 1 ? 1 : 2, diff <= 2 ? 2 : diff <= 4 ? 3 : 4);
+  const plan = [], optional = new Set(); let chainFallback = null;   // optional plan items (v3 second copies) are rolled back if they fail
   if (has('prism')) plan.push(dMode === 'sep' ? 'prismSep' : ver >= 2 ? (R() < 0.55 ? 'prism3' : 'prism2') : diff >= 6 ? 'prism3' : 'prism2');   // v2: white ~30%, two-colour mixes the rest
+  if (v3 && dup.has('prism')){
+    if (dMode === 'sep'){ plan.push('prismLite'); optional.add(plan.length - 1); }   // a second, compact two-colour prism
+    else { chainFallback = plan[plan.length - 1]; plan[plan.length - 1] = 'prismChain'; }   // two prisms in series: (a+b) then +c → white
+  }
   if (has('split')) plan.push('split');
-  const want = Math.max(minPaths || 1, big ? 3 : diff >= 4 || dMode === 'cross' ? 2 : 1);   // a 2nd light path lets mirrors be used on both faces / cross a dichroic
-  while (plan.length < want) plan.push('path');
+  if (v3 && dup.has('split')){ plan.push('splitMore'); optional.add(plan.length - 1); }   // second splitter on a path that already exists
+  const want = Math.max(minPaths || 1, big ? (v3 ? ri(3, 4) : 3) : diff >= 4 || dMode === 'cross' ? 2 : 1);   // a 2nd light path lets mirrors be used on both faces / cross a dichroic
+  while (plan.length - optional.size < want) plan.push('path');
   if (has('sensor') && !plan.includes('path')) plan.push('path');
   const usedColors = [];
-  for (let oi = 0; oi < plan.length; oi++){
-    const kind = plan[oi]; reuseOK = oi > 0; crossOK = oi > 0;
-    const g = randFree(); if (!g) return null;
+  const checkpoint = () => ({ nb: blocks.length, occ: new Map(occ), lanes: new Set(lanes), nrec: recs.length, nd: dList.length, nc: usedColors.length,
+    portalLeft, dLeft, pairId, sides: blocks.filter(b => b.sides).map(b => [b, new Set(b.sides), b.type]) });
+  const rollback = c => { blocks.length = c.nb; occ.clear(); for (const [k, v] of c.occ) occ.set(k, v); lanes.clear(); for (const k of c.lanes) lanes.add(k);
+    recs.length = c.nrec; dList.length = c.nd; usedColors.length = c.nc; portalLeft = c.portalLeft; dLeft = c.dLeft; pairId = c.pairId; curRec = null;
+    for (const [b, sd, t] of c.sides){ b.sides = sd; b.type = t; } };
+  function buildItem(kind){
+    const g = randFree(); if (!g) return false;
     if (kind === 'path' || kind === 'split'){
       const c = pick([1, 2, 4].filter(x => !usedColors.includes(x)).concat(usedColors.length > 2 ? [1] : []));
       usedColors.push(c);
       add({ type: 'G', pos: g, fixed: true, color: c });
       const mirrors = [];
-      curRec = { kind, lanes: [], mirrors, emitter: null }; recs.push(curRec);
+      curRec = { kind, lanes: [], mirrors, emitter: null, color: c }; recs.push(curRec);
       const okW = walk(g, pick(dirs), nMir(), emitterEnd(c), mirrors, c); curRec = null;
-      if (!okW) return null;
+      if (!okW) return false;
       if (kind === 'split'){
-        const cand = mirrors.filter(m => m.type === 'M' && m.sides.size === 1); if (!cand.length) return null;
+        const cand = mirrors.filter(m => m.type === 'M' && m.sides.size === 1); if (!cand.length) return false;
         const sp = pick(cand); sp.type = 'S';
-        if (!walk(sp.pos, sp.fwdIn, ri(0, 2), goalEnd(c), null, c)) return null;
+        if (!walk(sp.pos, sp.fwdIn, ri(0, 2), goalEnd(c), null, c)) return false;
       }
     } else if (kind === 'prismSep'){
       // separation: emitters → prism → (mix) → dichroic → target colour turns, the rest goes straight
       const pair = pick([[1, 2], [2, 4], [1, 4]]); const [a, b2] = R() < 0.5 ? pair : [pair[1], pair[0]];
-      const dp = randFree(); if (!dp) return null;
+      const dp = randFree(); if (!dp) return false;
       const din = pick(dirs), rr = pick(dirs.filter(v => vdot(v, din) === 0));
       add({ type: 'D', pos: dp, fixed: false, sol: vsub(din, rr), tc: a });
-      if (!walk(dp, rr, ri(0, 1), goalEnd(a), null, a)) return null;
-      if (!walk(dp, din, ri(0, 1), goalEnd(b2), null, b2)) return null;
+      if (!walk(dp, rr, ri(0, 1), goalEnd(a), null, a)) return false;
+      if (!walk(dp, din, ri(0, 1), goalEnd(b2), null, b2)) return false;
       let prism = null;
-      if (!walk(dp, vneg(din), ri(0, 1), (cell, d) => { prism = add({ type: 'P', pos: cell, fixed: false, sol: vneg(d) }); }, null, a | b2)) return null;
+      if (!walk(dp, vneg(din), ri(0, 1), (cell, d) => { prism = add({ type: 'P', pos: cell, fixed: false, sol: vneg(d) }); }, null, a | b2)) return false;
       const used = [];
       for (const c of [a, b2]){
         const opts = dirs.filter(e => !veq(e, prism.sol) && !used.some(u => veq(u, e)));
-        if (!opts.length) return null; const e = pick(opts); used.push(e);
-        if (!walk(prism.pos, e, ri(1, 2), emitterEnd(c), null, c)) return null;
+        if (!opts.length) return false; const e = pick(opts); used.push(e);
+        if (!walk(prism.pos, e, ri(1, 2), emitterEnd(c), null, c)) return false;
+      }
+    } else if (kind === 'splitMore'){
+      const cand = shuffle(recs.filter(r => r.color).flatMap(r => r.mirrors.filter(m => m.type === 'M' && m.sides.size === 1).map(m => [m, r.color])));
+      for (const [sp, c] of cand){ const cp = checkpoint(); sp.type = 'S';
+        if (walk(sp.pos, sp.fwdIn, ri(0, 1), goalEnd(c), null, c)) return true; rollback(cp); }
+      return false;
+    } else if (kind === 'prismChain'){
+      const [ca, cb, cc] = shuffle([1, 2, 4]);
+      add({ type: 'G', pos: g, fixed: true, color: 7 });
+      let p2 = null, p1 = null;
+      if (!walk(g, pick(dirs), ri(0, 1), (cell, d) => { p2 = add({ type: 'P', pos: cell, fixed: false, sol: vneg(d) }); }, null, 7)) return false;
+      const used = [], free2 = () => dirs.filter(e => !veq(e, p2.sol) && !used.some(u => veq(u, e)));
+      let o = free2(); if (!o.length) return false; let e = pick(o); used.push(e);
+      if (!walk(p2.pos, e, ri(0, 1), (cell, d) => { p1 = add({ type: 'P', pos: cell, fixed: false, sol: vneg(d) }); }, null, ca | cb)) return false;
+      o = free2(); if (!o.length) return false; e = pick(o); used.push(e);
+      if (!walk(p2.pos, e, ri(0, 1), emitterEnd(cc), null, cc)) return false;
+      const used1 = [];
+      for (const c of [ca, cb]){
+        const o1 = dirs.filter(e1 => !veq(e1, p1.sol) && !used1.some(u => veq(u, e1)));
+        if (!o1.length) return false; const e1 = pick(o1); used1.push(e1);
+        if (!walk(p1.pos, e1, ri(0, 1), emitterEnd(c), null, c)) return false;
       }
     } else {
-      const cols = kind === 'prism3' ? [1, 2, 4] : pick([[1, 2], [2, 4], [1, 4]]);
+      const cols = kind === 'prism3' ? [1, 2, 4] : pick([[1, 2], [2, 4], [1, 4]]), lite = kind === 'prismLite';
       add({ type: 'G', pos: g, fixed: true, color: cols.reduce((a, b) => a | b, 0) });
       let prism = null;
-      if (!walk(g, pick(dirs), ri(0, 2), (cell, d) => { prism = add({ type: 'P', pos: cell, fixed: false, sol: vneg(d) }); }, null, cols.reduce((a, b) => a | b, 0))) return null;
+      if (!walk(g, pick(dirs), lite ? ri(0, 1) : ri(0, 2), (cell, d) => { prism = add({ type: 'P', pos: cell, fixed: false, sol: vneg(d) }); }, null, cols.reduce((a, b) => a | b, 0))) return false;
       const used = [];
       for (const c of cols){
         const opts = dirs.filter(e => !veq(e, prism.sol) && !used.some(u => veq(u, e)));
-        if (!opts.length) return null; const e = pick(opts); used.push(e);
-        if (!walk(prism.pos, e, ri(1, diff >= 6 ? 3 : 2), emitterEnd(c), null, c)) return null;
+        if (!opts.length) return false; const e = pick(opts); used.push(e);
+        if (!walk(prism.pos, e, lite ? ri(0, 1) : ri(1, diff >= 6 ? 3 : 2), emitterEnd(c), null, c)) return false;
       }
     }
+    return true;
+  }
+  for (let oi = 0; oi < plan.length; oi++){
+    const kind = plan[oi]; reuseOK = oi > 0; crossOK = oi > 0;
+    if (!optional.has(oi) && kind !== 'prismChain'){ if (!buildItem(kind)) return null; continue; }
+    const cp = checkpoint(); if (buildItem(kind)) continue;
+    rollback(cp); if (kind === 'prismChain' && !buildItem(chainFallback)) return null;   // second copy did not fit: carry on with one
   }
   /* ---- light-sensitive switch (single stage only: one sensor drives one output, so it can never chain or jam in the solution)
      the output is attached to a finished light path; the sensor gets its own independent light path built afterwards. */
-  let sensorKind = null;
+  let sensorKind = null, relayDone = null;
   if (has('sensor')){
     const main = recs.find(r => r.kind === 'path'); if (!main) return null;
+    const relay = v3 && has('relay'), gOut = relay ? 2 : 1;   // v3 relay: switch 1 opens / wakes the light of switch 2, which drives the output
     const RES = { type: 'X' };                     // reserved cell: rails / destinations stay empty
     const others = new Set(recs.filter(r => r !== main).flatMap(r => r.lanes.map(K)));
     const want = SENSOR_KINDS.find(has);   // v2: the caller names the output kind (balanced by counts)
@@ -1115,9 +1190,9 @@ function tryGen(R, diff, gims, minPaths, big, ver){
       if (kind === 'gate'){
         const cand = shuffle(main.lanes.filter(q => !others.has(K(q)) && !occ.has(K(q))));
         if (!cand.length) continue;
-        add({ type: 'T', pos: cand[0], fixed: true, gid: 1 }); sensorKind = kind; break;
+        add({ type: 'T', pos: cand[0], fixed: true, gid: gOut }); sensorKind = kind; break;
       }
-      if (kind === 'activate'){ if (!main.emitter) continue; main.emitter.act = 1; sensorKind = kind; break; }
+      if (kind === 'activate'){ if (!main.emitter) continue; main.emitter.act = gOut; sensorKind = kind; break; }
       // movers: a mirror of the main path rests elsewhere and moves into its working cell while the sensor is lit
       const mbs = shuffle(main.mirrors.filter(m => m.type === 'M' && m.sides && m.sides.size === 1));
       let done = false;
@@ -1128,7 +1203,7 @@ function tryGen(R, diff, gims, minPaths, big, ver){
           for (let i = 1; i <= n; i++){ const c = vadd(mb.pos, h.map(x => x * i)); if (!free(c)){ ok = false; break; } cells.push(c); }
           if (!ok) continue;
           const target = mb.pos, rest = cells[cells.length - 1];
-          occ.delete(K(target)); mb.mv = { gid: 1, to: target.slice() }; mb.pos = rest; occ.set(K(rest), mb);
+          occ.delete(K(target)); mb.mv = { gid: gOut, to: target.slice() }; mb.pos = rest; occ.set(K(rest), mb);
           occ.set(K(target), RES); for (const c of cells.slice(0, -1)) occ.set(K(c), RES);
           done = true; break;
         }
@@ -1139,9 +1214,24 @@ function tryGen(R, diff, gims, minPaths, big, ver){
     if (!sensorKind) return null;
     // the sensor's own light path: built after the outputs, never through reserved cells or moving blocks
     const np = randFree(); if (!np) return null;
-    add({ type: 'N', pos: np, fixed: true, gid: 1 });
+    add({ type: 'N', pos: np, fixed: true, gid: gOut });
     reuseOK = false; crossOK = false;
-    if (!walk(np, pick(dirs), ri(1, 2), emitterEnd(pick([1, 2, 4])), null, 0)) return null;
+    const sRec = v3 ? { kind: 'sensor', lanes: [], mirrors: [], emitter: null } : null; if (sRec){ curRec = sRec; recs.push(sRec); }
+    const okS = walk(np, pick(dirs), ri(1, 2), emitterEnd(pick([1, 2, 4])), null, 0); curRec = null;
+    if (!okS) return null;
+    if (relay){   // stage 1 acts on the light path of switch 2; if it does not fit, the room keeps a single switch
+      const cp = checkpoint(), others1 = new Set(recs.filter(r => r !== sRec).flatMap(r => r.lanes.map(K))); let k1 = null;
+      for (const k of shuffle(['gate', 'activate'])){
+        if (k === 'gate'){ const cand = shuffle(sRec.lanes.filter(q => !others1.has(K(q)) && !occ.has(K(q)))); if (!cand.length) continue;
+          add({ type: 'T', pos: cand[0], fixed: true, gid: 1 }); k1 = k; break; }
+        if (sRec.emitter){ sRec.emitter.act = 1; k1 = k; break; }
+      }
+      const np1 = k1 && randFree(); let ok1 = false;
+      if (np1){ add({ type: 'N', pos: np1, fixed: true, gid: 1 }); ok1 = walk(np1, pick(dirs), ri(1, 2), emitterEnd(pick([1, 2, 4])), null, 0); }
+      if (ok1) relayDone = k1;
+      else { rollback(cp); if (sRec.emitter) delete sRec.emitter.act;
+        for (const b of blocks){ if (b.gid === 2) b.gid = 1; if (b.act === 2) b.act = 1; if (b.mv && b.mv.gid === 2) b.mv.gid = 1; } }
+    }
   }
   if (has('linked')){
     const cand = shuffle(blocks.filter(b => b.type === 'M' && b.sol && !b.mv));
@@ -1150,12 +1240,22 @@ function tryGen(R, diff, gims, minPaths, big, ver){
       if (hingeAxis(cand[i].sol) === hingeAxis(cand[j].sol)){ pair = [cand[i], cand[j]]; break; }
     if (!pair) return null;
     pair[0].link = pair[1].link = 1;
+    if (dup.has('linked')){   // a second linked pair, only if one fits
+      const rest = cand.filter(b => !b.link); let p2 = null;
+      for (let i = 0; i < rest.length && !p2; i++) for (let j = i + 1; j < rest.length; j++)
+        if (hingeAxis(rest[i].sol) === hingeAxis(rest[j].sol)){ p2 = [rest[i], rest[j]]; break; }
+      if (p2) p2[0].link = p2[1].link = 2;
+    }
   }
-  const nDecoy = big ? ri(2, 4) : ri(diff >= 3 ? 1 : 0, Math.min(2, diff));
-  for (let i = 0; i < nDecoy; i++){ const p = randFree(); if (p) add({ type: 'M', pos: p, fixed: false, sol: null }); }
-  const nWall = big ? ri(3, 6) : ri(1, 2 + Math.floor(diff / 2));
+  const nDecoy = v3 ? ri(4, 6) : big ? ri(2, 4) : ri(diff >= 3 ? 1 : 0, Math.min(2, diff));   // v3: unused mirrors, and slit stones when slits are in play
+  for (let i = 0; i < nDecoy; i++){ const p = randFree(); if (p) add(v3 && has('slit') && R() < 0.4 ? { type: 'L', pos: p, fixed: true, slit: ri(0, 2), sol: null, color: 0 } : { type: 'M', pos: p, fixed: false, sol: null }); }
+  const nWall = v3 ? ri(4, 7) : big ? ri(3, 6) : ri(1, 2 + Math.floor(diff / 2));
   for (let i = 0; i < nWall; i++){ const p = randFree(); if (p) add({ type: 'W', pos: p, fixed: true }); }
-  return { size: [W, H, D], blocks, sensorKind };
+  if (!v3) return { size: [W, H, D], blocks, sensorKind };
+  const n = t => blocks.filter(b => b.type === t).length;
+  const dups = [...dup].filter(g => g === 'slit' || (g === 'portal' && pairId > 2) || (g === 'dichroic' && n('D') > 1) || (g === 'prism' && n('P') > 1)
+    || (g === 'split' && n('S') > 1) || (g === 'linked' && blocks.some(b => b.link === 2)));
+  return { size: [W, H, D], blocks, sensorKind, relay: relayDone, dups, dupTried: [...dup] };
 }
 
 /* =====================================================================
@@ -2636,7 +2736,9 @@ function updateCaption(){
     : `<small>${ev().label}</small>${level.shared ? '共有盤面' : 'No.' + String(ev().n).padStart(2, '0')}`;
   $('caption').dataset.sub = isC ? 'CAMPAIGN · ' + (exN ? '大構成' : CAMPAIGN[stageIdx].ch) : level.big ? 'MONUMENT · 自動生成' : 'ENDLESS · 自動生成';
   if (isC) $('capText').textContent = CAMPAIGN[stageIdx].d;
-  else { const gm = (level.gimmicks || []).map(g => GIMMICK_NAMES[g] + (g === 'sensor' && level.sensorKind ? `（${SENSOR_KIND_NAMES[level.sensorKind]}）` : ''));
+  else { const gm = (level.gimmicks || []).map(g => GIMMICK_NAMES[g] + (g === 'sensor' && level.sensorKind
+        ? (level.relay ? `（2段リレー：${SENSOR_KIND_NAMES[level.relay]}→${SENSOR_KIND_NAMES[level.sensorKind]}）` : `（${SENSOR_KIND_NAMES[level.sensorKind]}）`)
+        : (level.dups || []).includes(g) ? '×2' : ''));
     $('capText').textContent = level.big ? `大型の自動生成。必ず解ける。ギミック：${gm.join('・')}（光学ギミック3〜4種）`
       : `自動生成された光路。必ず解ける。ギミック：${gm.length ? gm.join('・') : 'なし'}（一部屋につき最大${ENDLESS_MAX_GIMMICKS}種）`; }
   $('mv').textContent = moves; $('par').textContent = level.par; if (moves > 0) hideNewEl();
@@ -3418,17 +3520,19 @@ window.__ml = {
   relaxRate(diff, kind, n){ const counts = {}; for (const g of Object.keys(GIMMICK_NAMES)) counts[g] = g === kind ? 0 : 99;
     let relaxed = 0; const t0 = performance.now(); for (let i = 0; i < n; i++){ const L = generate(i * 104729 + 5, diff, null, { counts }); if (!(L.gimmicks || []).includes(kind)) relaxed++; }
     return { diff, kind, n, relaxed, ms: Math.round(performance.now() - t0) }; },
-  monumentSim(N){ const counts = {}; let ok = 0, fallback = 0, jams = 0, init = 0, maxMs = 0, sensor = 0, codeOK = 0; const sizes = {}, gcount = {}; const t0 = performance.now();
+  monumentSim(N){ const counts = {}; let ok = 0, fallback = 0, jams = 0, init = 0, maxMs = 0, sensor = 0, codeOK = 0, relayN = 0; const sizes = {}, gcount = {}, dupN = {}, pars = []; const t0 = performance.now();
     for (let n = 1; n <= N; n++){ const t1 = performance.now(); const L = generate(n * 104729 + 17, 6, null, { big: true, counts }); maxMs = Math.max(maxMs, performance.now() - t1);
       if (L.fallback){ fallback++; continue; }
       for (const g of L.gimmicks) if (g !== 'sensor') counts[g] = (counts[g] || 0) + 1; if (L.gimmicks.includes('sensor')) sensor++;
       if (L.sensorKind){ counts['k:' + L.sensorKind] = (counts['k:' + L.sensorKind] || 0) + 1; }
+      if (L.relay) relayN++; for (const g of L.dups || []) dupN[g] = (dupN[g] || 0) + 1; pars.push(L.par);
       const k = L.gimmicks.filter(g => g !== 'sensor').length; gcount[k] = (gcount[k] || 0) + 1; sizes[L.size.join('x')] = (sizes[L.size.join('x')] || 0) + 1;
       if (simulate(L).solved) init++;
       const code = boardCode(L.genInfo); const L2 = fromBoardCode(code);
       if (L2 && L2.blocks.length === L.blocks.length && L2.blocks.every((b, i) => b.type === L.blocks[i].type && b.pos.join() === L.blocks[i].pos.join() && b.init === L.blocks[i].init)) codeOK++;
       for (const b of L.blocks) b.ori = b.solOri; const r = simulate(L); if (r.solved) ok++; if (r.jam.size) jams++; }
-    return { N, ok, initSolved: init, fallback, jams, codeOK, counts, gimmicksPerRoom: gcount, withSensor: sensor, sizes, avgMs: Math.round((performance.now() - t0) / N), maxMs: Math.round(maxMs) }; },
+    return { N, ok, initSolved: init, fallback, jams, codeOK, counts, gimmicksPerRoom: gcount, withSensor: sensor, relay: relayN, doubled: dupN, parMin: Math.min(...pars), parMax: Math.max(...pars),
+      parMedian: pars.sort((a, b) => a - b)[pars.length >> 1], sizes, avgMs: Math.round((performance.now() - t0) / N), maxMs: Math.round(maxMs) }; },
   jamSample(id, n){ // random orientation states: jams, and movers that can change their own (or an upstream) trigger
     const i = CAMPAIGN.findIndex(c => c.id === id); const L = buildStage(i); const groups = rotGroups(L.blocks);
     const rels = groups.map(g => g.map(b => mmul(mT(ORIS[g[0].init]), ORIS[b.init]))); const R = mulberry(77);
